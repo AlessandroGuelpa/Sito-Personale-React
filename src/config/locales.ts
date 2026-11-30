@@ -36,6 +36,7 @@ export const notFoundRoutes = { it: "/404", en: "/en/404" } as const;
 const inventoryArticleId = "shopify-inventario-scritture-concorrenti";
 
 export const translatedArticleSlugs = {
+  "circuito-rc-costante-tempo-condensatore": "rc-circuit-capacitor-charging-time",
   "perdite-acqua-contatore": "find-water-leak-water-meter",
   "luna-distanza-laser-retroriflettori": "lunar-laser-ranging-retroreflectors",
   "react-localstorage-sincronizzare-schede": "react-localstorage-sync-browser-tabs",

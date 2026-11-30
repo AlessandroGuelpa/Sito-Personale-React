@@ -21,6 +21,57 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "circuito-rc-costante-tempo-condensatore",
+    title: "Circuito RC: come calcolare il tempo di carica di un condensatore",
+    date: "2026-11-30",
+    category: "ingegneria",
+    hub: "scienza-passioni",
+    icon: "⚡",
+    excerpt: "Calcola la costante di tempo di un circuito RC, trova quando il condensatore supera 4 V e verifica come cambia la carica quando colleghi uno strumento.",
+    tags: ["Elettrotecnica", "Circuiti RC", "Condensatori", "Misure elettriche"],
+    content: `
+In un circuito RC, la costante di tempo τ = R × C indica quanto velocemente cambia la tensione ai capi del condensatore. Dopo una costante di tempo, la tensione ha percorso circa il 63,2% della distanza tra il valore iniziale e quello finale. Se vuoi sapere quando il circuito supera una soglia precisa, ti servono anche quei due valori.
+
+## Caricare un condensatore da 100 µF con 5 V
+
+Immagina un interruttore che applichi di colpo 5 V a una resistenza da 10 kΩ, collegata a un condensatore da 100 µF. L’altra armatura del condensatore è a massa e la tensione iniziale è zero. Misuriamo la tensione sul nodo tra resistenza e condensatore. Nel modello ideale il generatore mantiene 5 V, il condensatore non disperde carica e lo strumento ha un’impedenza abbastanza alta da poterla trascurare.
+
+All’inizio tutti i 5 V cadono sulla resistenza. La corrente di carica è quindi 5 V diviso 10 kΩ, cioè 0,5 mA. Mentre la tensione sul condensatore sale, resta sempre meno tensione ai capi della resistenza. La corrente cala e il condensatore si carica più lentamente. Questo spiega la forma della curva.
+
+Converti 10 kΩ in 10.000 Ω e 100 µF in 0,0001 F. Il prodotto fa **1 secondo**. Per calcolare la tensione in un istante qualsiasi, moltiplica il valore finale per la frazione di carica raggiunta. Con il condensatore inizialmente scarico, la formula è:
+
+$$
+V_C(t) = 5\\,(1 - e^{-t/\\tau})
+$$
+
+| Tempo dall’accensione | Tensione sul condensatore |
+| --- | ---: |
+| 0,5 s | 1,97 V |
+| 1 s | 3,16 V |
+| 2 s | 4,32 V |
+| 5 s | 4,97 V |
+
+Se un ingresso ideale scatta a 4 V, ti interessa l’80% del valore finale. Risolvendo l’equazione si ottiene t = −τ × ln(0,2), cioè **circa 1,61 s**. Il tempo di attesa dipende dalla soglia scelta.
+
+## Quando lo strumento cambia la curva
+
+Supponi di collegare al nodo uno strumento con resistenza d’ingresso di soli 10 kΩ e di poter trascurare la sua capacità d’ingresso. Quella resistenza si trova in parallelo al condensatore. Quando il transitorio è finito, il condensatore ideale non conduce corrente continua e le due resistenze uguali formano un partitore. Il valore finale diventa **2,5 V**. La soglia di 4 V è quindi irraggiungibile.
+
+Anche la costante di tempo cambia. Per calcolare la resistenza vista dal condensatore nel modello, sostituisci il generatore ideale di tensione con un cortocircuito. Dal nodo verso massa appaiono due resistenze da 10 kΩ in parallelo, che equivalgono a 5 kΩ. Moltiplicando per 100 µF ottieni **0,5 s**. Dopo mezzo secondo il nodo arriva a circa 1,58 V, il 63,2% di 2,5 V. La curva si assesta prima, ma a una tensione più bassa.
+
+## Verifica la stima in due passaggi
+
+In un simulatore, imposta un gradino da 0 a 5 V con il condensatore inizialmente scarico e registra la tensione al nodo per almeno cinque secondi. Fai due prove, prima con il solo condensatore sul nodo e poi con 10 kΩ in parallelo. Usa un passo di simulazione massimo di 10 ms e confronta sia il valore a fine prova sia il tempo in cui la curva supera il 63,2% del valore finale previsto. Dovresti trovare circa 1 s nella prima prova e 0,5 s nella seconda.
+
+Su un circuito reale annota anche la tolleranza dei componenti e l’impedenza dello strumento. Come nell’[analisi dell’incertezza di misura](/blog/misure-incertezza-cifre-decimali), quelle condizioni aiutano a spiegare quanto puoi fidarti dei decimali. Se il tempo misurato diverge dal previsto, controlla prima la tensione a regime. Una differenza lì può segnalare un carico che il calcolo iniziale aveva trascurato.
+
+**Fonti**
+
+- [OpenStax, Rice University — carica del condensatore e costante di tempo nei circuiti RC](https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits)
+- [Tektronix — come la sonda dell’oscilloscopio modifica la misura](https://www.tek.com/en/documents/application-note/how-oscilloscope-probes-affect-your-measurement)
+`,
+  },
+  {
     id: "perdite-acqua-contatore",
     title: "Come trovare una perdita d’acqua con il contatore",
     date: "2026-11-27",

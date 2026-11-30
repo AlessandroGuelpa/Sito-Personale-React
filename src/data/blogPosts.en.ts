@@ -13,6 +13,12 @@ export const englishBlogMetadata: Record<
   keyof typeof translatedArticleSlugs,
   EnglishArticleMetadata
 > = {
+  "circuito-rc-costante-tempo-condensatore": {
+    title: "RC Circuits: How to Calculate Capacitor Charging Time",
+    date: "2026-11-30",
+    excerpt: "Calculate the RC time constant, find when a capacitor crosses 4 V, and see how the charging curve changes when you connect a measuring instrument.",
+    tags: ["Electrical engineering", "RC circuits", "Capacitors", "Electrical measurements"],
+  },
   "perdite-acqua-contatore": {
     title: "How to Find a Water Leak with Your Water Meter",
     date: "2026-11-27",
