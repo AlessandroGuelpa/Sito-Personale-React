@@ -51,6 +51,8 @@ test("specific tag links stay usable and switching category resets tag and pagin
 test("the English archive paginates, searches and links to the equivalent Italian article", async ({
   page,
 }) => {
+  const italianArticlePath = "/blog/fatica-metalli-carichi-ciclici";
+
   await page.goto("/en/blog");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("article")).toHaveCount(12);
@@ -77,8 +79,10 @@ test("the English archive paginates, searches and links to the equivalent Italia
     })
     .click();
   await expect(page).toHaveURL(/\/en\/blog\/metal-fatigue-cyclic-loading$/);
-  await page.getByRole("link", { name: "Read in Italian" }).click();
-  await expect(page).toHaveURL(/\/blog\/fatica-metalli-carichi-ciclici$/);
+  const italianArticleLink = page.getByRole("link", { name: "Read in Italian" });
+  await expect(italianArticleLink).toHaveAttribute("href", italianArticlePath);
+  await italianArticleLink.click();
+  await expect(page).toHaveURL(italianArticlePath);
   await expect(page.locator("html")).toHaveAttribute("lang", "it");
 });
 
