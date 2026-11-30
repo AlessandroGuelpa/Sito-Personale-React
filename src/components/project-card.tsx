@@ -63,6 +63,8 @@ export function ProjectCard({
             height={1243}
             width={1248}
           />
+        ) : project.id === "rhuna-studio" ? (
+          <img alt="" decoding="async" loading="lazy" src="/projects/rhuna-studio.svg" width={1200} height={760} />
         ) : project.cover === "ballerini" ? (
           <img
             alt=""
