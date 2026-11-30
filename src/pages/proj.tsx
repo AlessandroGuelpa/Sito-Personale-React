@@ -22,7 +22,7 @@ const filters = [
 
 const projectsCopy = {
   it: {
-    title: "Portfolio di progetti Shopify, React e Rails",
+    title: "Progetti Shopify, React e Rails",
     description:
       "Prova Shopify Mapper per preparare CSV e scopri Launch Tracker in React e Rails. Ogni progetto spiega il problema e le scelte tecniche.",
     heading: "Progetti, con il codice dietro.",
@@ -40,7 +40,7 @@ const projectsCopy = {
     contact: "Contattami",
   },
   en: {
-    title: "Shopify, React and Rails Portfolio Projects",
+    title: "Shopify, React and Rails Projects",
     description:
       "Try Shopify Mapper to prepare CSV imports and explore Launch Tracker, built with React and Rails. See how I designed and built each project.",
     heading: "Projects and the code behind them.",
