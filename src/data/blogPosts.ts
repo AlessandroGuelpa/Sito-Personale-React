@@ -21,6 +21,78 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "rhuna-studio-case-study",
+    title: "RHUNA STUDIO: automazione editoriale Instagram con AI e serverless",
+    seoTitle: "RHUNA STUDIO: automazione Instagram con AI e serverless",
+    seoDescription: "Case study di RHUNA STUDIO: workflow editoriale con ChatGPT, Supabase, Vercel Cron e Meta Graph API, senza nuove API AI a pagamento.",
+    date: "2026-11-30",
+    category: "sviluppo-software",
+    hub: "react-frontend",
+    icon: "💻",
+    excerpt: "Un caso studio full-stack: fotografie private, AI review strutturata, approvazione umana e pubblicazione Instagram tramite una coda serverless.",
+    tags: ["Case Study", "JavaScript", "Supabase", "Serverless", "AI", "Instagram"],
+    coverImage: "/projects/rhuna-studio.svg",
+    content: `
+RHUNA STUDIO nasce da un'esigenza concreta: documentare la crescita, l'educazione e le attività all'aperto di Rhuna, la mia femmina di Pastore Belga Malinois, senza trasformare la gestione del profilo Instagram in un secondo lavoro. Volevo organizzare le fotografie, preparare i testi e programmare le pubblicazioni in un unico ambiente, mantenendo la decisione finale su ogni contenuto.
+
+Il risultato è una piattaforma privata full-stack sviluppata con JavaScript, Node.js, Supabase e Vercel, integrata con ChatGPT e Meta Graph API. La prima pubblicazione sul profilo è stata confermata il 30 novembre 2026.
+
+![Rappresentazione grafica del workspace editoriale RHUNA STUDIO](/projects/rhuna-studio.svg)
+
+## Obiettivi e vincoli
+
+Il progetto doveva essere utilizzabile sia da smartphone sia da desktop, gestire le fotografie senza renderle pubbliche prima dell'approvazione e ridurre i passaggi tra strumenti diversi. Un altro vincolo era evitare nuovi abbonamenti o chiamate a pagamento a un'API di intelligenza artificiale.
+
+Ho quindi separato il lavoro editoriale, che richiede giudizio umano, dalle operazioni ripetitive che possono essere affidate al software. La valutazione AI è una proposta, non un'autorizzazione alla pubblicazione.
+
+## Architettura full-stack
+
+Il frontend è realizzato in HTML, CSS e JavaScript senza framework. Le funzioni serverless Node.js su Vercel gestiscono le richieste, l'autenticazione e le operazioni sulle piattaforme esterne. Supabase fornisce PostgreSQL per i metadati editoriali e uno storage privato per i media.
+
+| Componente | Responsabilità |
+| --- | --- |
+| JavaScript e Node.js | Interfaccia e logica applicativa |
+| PostgreSQL e Supabase | Metadati, stati e archivio multimediale |
+| ChatGPT | Valutazione delle immagini e proposte editoriali |
+| Vercel Cron | Avvio della pubblicazione programmata |
+| Meta Graph API | Pubblicazione su Instagram e statistiche disponibili |
+
+L'upload avviene soltanto dopo la selezione esplicita dei file. Per i DNG compatibili, il browser estrae e converte l'anteprima incorporata in JPEG; non è uno sviluppo RAW completo. Le immagini vengono conservate nello storage privato e consultate tramite URL temporanei.
+
+## Integrare l'AI senza un'API a consumo
+
+Il gestionale genera una tavola numerata con un massimo di cinque fotografie e un prompt contenente gli identificativi e le revisioni dei media. Il passaggio a ChatGPT avviene manualmente, utilizzando l'abbonamento già disponibile.
+
+L'output richiesto è un JSON strutturato con punteggio da 0 a 100, motivazione, format editoriale, caption, hook e hashtag. L'importazione verifica che la valutazione corrisponda al contenuto e alla sua revisione. Il risultato rimane una proposta modificabile.
+
+Questo approccio evita una nuova dipendenza da un servizio AI a consumo, al prezzo di un passaggio manuale. Non è un sistema di generazione e pubblicazione autonoma.
+
+## Una coda interna, non la programmazione nativa di Instagram
+
+Il workflow distingue la bozza, l'approvazione e l'autorizzazione alla pubblicazione. Il calendario conserva la data e la coda interna stabilisce quali contenuti possono essere inviati a Meta. Il post non compare nella sezione dei programmati nativi di Instagram: al momento dell'esecuzione, lo scheduler crea il container multimediale e richiede la pubblicazione tramite Graph API.
+
+L'orario configurato è indicativamente le 16:30 italiane, con due esecuzioni stagionali UTC per gestire l'ora legale. Il piano gratuito di Vercel non garantisce il minuto esatto.
+
+## Concorrenza, sicurezza e gestione degli errori
+
+Il contenuto programmato è associato a una revisione approvata. Se la revisione cambia o una pubblicazione è già in corso, l'operazione non deve sovrascrivere uno stato più recente. L'aggiornamento della programmazione utilizza una scrittura condizionata alla versione corrente e un vincolo di unicità per lo slot. È lo stesso tipo di problema affrontato nell'approfondimento sulle [scritture concorrenti di inventario](/blog/shopify-inventario-scritture-concorrenti).
+
+Prima della pubblicazione viene verificata l'identità dell'account di destinazione. Le credenziali rimangono lato server; l'accesso al gestionale usa una sessione firmata con cookie HttpOnly, Secure e SameSite.
+
+Un errore dopo una chiamata esterna non dimostra che l'operazione sia fallita: Meta potrebbe aver ricevuto la richiesta senza restituire la risposta attesa. Per questo gli esiti incerti richiedono verifica manuale, invece di un nuovo tentativo automatico che potrebbe duplicare il post. Il tema è approfondito nell'articolo su [retry, backoff e jitter](/blog/retry-backoff-jitter-integrazioni).
+
+## Risultati e limiti del primo collaudo
+
+La versione 0.9 è stata distribuita in produzione e il primo post Instagram è stato confermato il 30 novembre 2026. L'archivio, il calendario e la pipeline di approvazione sono implementati; la pubblicazione osservata conferma l'esito finale, ma non certifica ancora l'affidabilità dello scheduler nel tempo. I log disponibili non permettono di ricostruire integralmente quella prima esecuzione.
+
+Per l'MVP sono stati utilizzati i piani gratuiti dell'infrastruttura e un abbonamento ChatGPT già esistente, senza chiamate API AI a pagamento. Il costo incrementale previsto è quindi pari a zero entro le quote dei servizi; non comprende il tempo di sviluppo né l'abbonamento esistente.
+
+I prossimi passi sono il registro persistente delle esecuzioni, la riconciliazione degli esiti incerti, la gestione controllata dei tentativi di recupero e la misurazione del tempo realmente risparmiato.
+
+RHUNA STUDIO rimane un progetto privato. Questo caso studio documenta le scelte tecniche e i compromessi, senza esporre credenziali, sorgente o fotografie riservate. Torna alla [scheda progetto](/project#rhuna-studio) per consultare lo stack e gli altri lavori del portfolio.
+`,
+  },
+  {
     id: "circuito-rc-costante-tempo-condensatore",
     title: "Circuito RC: come calcolare il tempo di carica di un condensatore",
     date: "2026-11-30",
