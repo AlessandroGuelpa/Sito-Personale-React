@@ -36,6 +36,7 @@ for (const [it, en] of [
   alternatesByRoute.set(en, alternates);
 }
 const titles = new Set();
+const archiveDescriptions = new Map();
 const checkedAssets = new Set();
 for (const route of [...routes, ...errorFiles.keys()]) {
   const file = errorFiles.get(route) ?? (route === "/" ? "index.html" : `${route.slice(1)}.html`);
@@ -48,6 +49,21 @@ for (const route of [...routes, ...errorFiles.keys()]) {
   assert(title, `Missing title: ${route}`);
   assert(!titles.has(title), `Duplicate title: ${route}`);
   titles.add(title);
+  const isArchive = englishArchive || route === "/blog" ||
+    route.startsWith("/blog/page/") || route.startsWith("/blog/temi/");
+  if (isArchive || route === "/project" || route === "/en/projects") {
+    assert(title.length <= 60, `Archive/portfolio title exceeds 60 characters: ${route} (${title.length})`);
+  }
+  if (isArchive) {
+    const tags = [...head.matchAll(/<meta\b[^>]*\bname="description"[^>]*>/gi)];
+    assert.equal(tags.length, 1, `Description count: ${route}`);
+    const description = tags[0][0].match(/\bcontent="([^"]+)"/)?.[1];
+    assert(description?.trim(), `Empty archive description: ${route}`);
+    assert(!archiveDescriptions.has(description), `Duplicate archive description: ${route} and ${archiveDescriptions.get(description)}`);
+    archiveDescriptions.set(description, route);
+    const page = route.match(/\/page\/(\d+)$/)?.[1];
+    if (page) assert(description.startsWith(`${english ? "Page" : "Pagina"} ${page} · `), `Missing page number in archive description: ${route}`);
+  }
   const canonical = head.match(/<link\b[^>]*\brel="canonical"[^>]*>/g) ?? [];
   assert.equal(canonical.length, 1, `Canonical count: ${route}`);
   assert.equal(

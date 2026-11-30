@@ -106,6 +106,24 @@ const archiveCopy = {
   },
 };
 
+// Short SEO labels preserve the full editorial headings used in the UI.
+const archiveSeoTitles = {
+  it: {
+    all: "Blog · Appunti dal codice",
+    "shopify-integrazioni": "Shopify, API e ERP",
+    "react-frontend": "React e JavaScript",
+    "rails-backend": "Ruby on Rails e backend",
+    "scienza-passioni": "Scienza, ingegneria e spazio",
+  },
+  en: {
+    all: "Blog · Development and Science",
+    "shopify-integrazioni": "Shopify API and ERP",
+    "react-frontend": "React and JavaScript",
+    "rails-backend": "Ruby on Rails and Backend",
+    "scienza-passioni": "Science, Engineering and Space",
+  },
+} as const;
+
 export function BlogArchive({
   posts,
   language,
@@ -216,7 +234,24 @@ export function BlogArchive({
     resultsHeading.current?.scrollIntoView({ block: "start" });
   }
 
-  const title = `${hub?.title ?? copy.title}${page > 1 ? ` · ${copy.page} ${page}` : ""}`;
+  // Metadata describes the canonical unfiltered archive, not transient filters.
+  const title = `${archiveSeoTitles[language][hubSlug ?? "all"]}${canonicalPage > 1 ? ` · ${copy.page} ${canonicalPage}` : ""}`;
+  const baseDescription = hub?.description ?? copy.description;
+  const canonicalPosts = allHubPosts.slice(
+    (canonicalPage - 1) * BLOG_PAGE_SIZE,
+    canonicalPage * BLOG_PAGE_SIZE,
+  );
+  const firstTopic = canonicalPosts[0]?.tags.find((tag) => tag.trim());
+  const pageDescription = canonicalPage > 1
+    ? `${copy.page} ${canonicalPage} · ${baseDescription}`
+    : baseDescription;
+  const topicSuffix = firstTopic
+    ? (english ? ` Includes ${firstTopic}.` : ` Include ${firstTopic}.`)
+    : "";
+  const description =
+    canonicalPage > 1 && (pageDescription + topicSuffix).length <= 160
+      ? pageDescription + topicSuffix
+      : pageDescription;
 
   return (
     <DefaultLayout
@@ -225,7 +260,7 @@ export function BlogArchive({
     >
       <PageSeo
         alternatePaths={alternatePaths}
-        description={hub?.description ?? copy.description}
+        description={description}
         language={language}
         path={canonicalPath}
         schema={
@@ -245,7 +280,7 @@ export function BlogArchive({
                     "@type": "CollectionPage",
                     name: hub.title,
                     url: sitePageUrl(canonicalPath),
-                    description: hub.description,
+                    description,
                     inLanguage: language,
                   },
                 ],
