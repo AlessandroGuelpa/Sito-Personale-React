@@ -13,6 +13,21 @@ export const englishBlogMetadata: Record<
   keyof typeof translatedArticleSlugs,
   EnglishArticleMetadata
 > = {
+  "rhuna-studio-case-study": {
+    "title": "RHUNA STUDIO: AI-Assisted Instagram Publishing with Serverless",
+    "seoTitle": "RHUNA STUDIO: AI-Assisted Instagram Publishing",
+    "seoDescription": "A full-stack case study on private media, ChatGPT-assisted review, Supabase, Vercel Cron and the Meta Graph API, with no paid AI API calls.",
+    "date": "2026-11-30",
+    "excerpt": "A full-stack case study: private media, structured AI review, human approval and Instagram publishing through a serverless queue.",
+    "tags": [
+      "Case Study",
+      "JavaScript",
+      "Supabase",
+      "Serverless",
+      "AI",
+      "Instagram"
+    ]
+  },
   "circuito-rc-costante-tempo-condensatore": {
     title: "RC Circuits: How to Calculate Capacitor Charging Time",
     date: "2026-11-30",
