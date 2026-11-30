@@ -95,7 +95,7 @@ export const projects: Project[] = [
     approach:
       "HTML, CSS e JavaScript senza framework. Il configuratore aggiorna immagini e prezzo, mentre il carrello dimostrativo gestisce quantità, accessori e persistenza nel browser.",
     outcome:
-      "La demo su Vercel permette di provare tre finiture, tre cinturini e il carrello. Il codice è pubblico su GitHub.",
+      "La demo su Vercel permette di provare tre finiture, tre cinturini e il carrello.",
     english: {
       title: "fēnix X — Beyond the Trail",
       kind: "Independent e-commerce concept",
@@ -106,7 +106,7 @@ export const projects: Project[] = [
       approach:
         "Built with vanilla HTML, CSS and JavaScript. The configurator updates the preview and price, and the demo cart handles quantities, accessories and browser storage.",
       outcome:
-        "The Vercel demo lets you try three finishes, three straps and the cart. The source code is public on GitHub.",
+        "The Vercel demo lets you try three finishes, three straps and the cart.",
     },
     stack: ["HTML", "CSS", "JavaScript", "Vercel"],
     categories: ["web"],
@@ -116,11 +116,6 @@ export const projects: Project[] = [
         label: "Prova la demo",
         englishLabel: "Try the demo",
         href: "https://fenix-x-concept.vercel.app/",
-      },
-      {
-        label: "Codice sorgente",
-        englishLabel: "Source code",
-        href: "https://github.com/AlessandroGuelpa/fenix-x-concept",
       },
     ],
   },
