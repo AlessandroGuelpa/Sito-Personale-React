@@ -12,12 +12,41 @@ export interface Project extends ProjectCopy {
   english: ProjectCopy & { title?: string };
   stack: string[];
   categories: string[];
-  cover: "mapper" | "fenix" | "launch" | "ballerini" | "portfolio" | "vehrt" | "tenstepsdown";
+  cover: "mapper" | "fenix" | "launch" | "ballerini" | "portfolio" | "vehrt" | "tenstepsdown" | "rhuna";
   featured?: boolean;
   links: { label: string; englishLabel: string; href: string }[];
 }
 
 export const projects: Project[] = [
+  {
+    id: "rhuna-studio",
+    title: "RHUNA STUDIO",
+    kind: "Progetto privato · Full stack & automazione",
+    description:
+      "Gestionale editoriale privato per Instagram: archivio multimediale, valutazione assistita da ChatGPT, calendario e pubblicazione programmata.",
+    problem:
+      "Organizzare fotografie, caption e date senza perdere il controllo editoriale e senza introdurre costi per API AI.",
+    approach:
+      "Frontend JavaScript responsive, funzioni serverless su Vercel, PostgreSQL e storage privato Supabase. Il workflow integra ChatGPT tramite esportazione e importazione manuale, sessioni firmate e approvazione esplicita prima della pubblicazione via Meta Graph API.",
+    outcome:
+      "Il workspace è online e riservato. La coda interna, il calendario e il monitoraggio degli stati sono implementati; la pubblicazione automatica è in fase di collaudo. La copertina è una rappresentazione grafica, non uno screenshot di dati privati.",
+    english: {
+      kind: "Private project · Full stack & automation",
+      description:
+        "A private Instagram editorial workspace with a media library, ChatGPT-assisted review, a calendar and scheduled publishing.",
+      problem:
+        "Organise photographs, captions and publication dates while retaining editorial control and avoiding paid AI API calls.",
+      approach:
+        "A responsive JavaScript frontend, Vercel serverless functions, PostgreSQL and private Supabase storage. Manual ChatGPT export/import, signed sessions and explicit approval precede publishing through the Meta Graph API.",
+      outcome:
+        "The workspace is live and access-restricted. The internal queue, calendar and status monitoring are implemented; automated publishing is undergoing live testing. The cover is an illustrative graphic, not a screenshot containing private data.",
+    },
+    stack: ["JavaScript", "Node.js", "Supabase", "PostgreSQL", "Meta Graph API", "Vercel"],
+    categories: ["fullstack", "web"],
+    cover: "rhuna",
+    featured: true,
+    links: [],
+  },
   {
     id: "shopify-mapper",
     title: "Shopify Mapper",
