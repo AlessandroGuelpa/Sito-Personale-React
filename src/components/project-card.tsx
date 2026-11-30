@@ -138,6 +138,20 @@ export function ProjectCard({
             </details>
           )}
           <div className={`flex flex-wrap gap-x-5 gap-y-2 ${detailed ? "mt-6" : ""}`}>
+            {project.caseStudy && (
+              <Link
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-violet-700 hover:underline dark:text-violet-400"
+                to={project.caseStudy[language]}
+                onClick={() =>
+                  trackEvent("project_open", {
+                    project: project.id,
+                    destination: "case-study",
+                  })
+                }
+              >
+                {english ? "Read the case study" : "Leggi il caso studio"} <span aria-hidden="true">→</span>
+              </Link>
+            )}
             {project.links.map((link) => {
               const label = english ? link.englishLabel : link.label;
               const props = {
