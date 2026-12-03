@@ -171,8 +171,8 @@ const featured = home.match(
 assert(featured, "Home should showcase selected projects");
 assert.equal(
   (featured.match(/<article/g) || []).length,
-  3,
-  "Home should showcase 3 selected projects",
+  4,
+  "Home should showcase 4 selected projects",
 );
 assert(
   home.indexOf('aria-labelledby="featured-title"') <
