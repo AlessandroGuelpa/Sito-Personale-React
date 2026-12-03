@@ -21,6 +21,109 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "rails-stimulus-outlet-controller",
+    title: "Stimulus Outlet in Rails per collegare due controller",
+    date: "2026-12-02",
+    firstPublishedAt: "2026-12-03",
+    category: "sviluppo-software",
+    hub: "rails-backend",
+    icon: "🛤️",
+    excerpt: "Collega una toolbar Stimulus alla sua lista di ordini. Seleziona le righe abilitate e verifica cosa succede quando la lista è vuota, assente o sostituita.",
+    tags: ["Rails", "Stimulus", "Hotwire", "JavaScript"],
+    content: `
+Usa uno **Stimulus outlet** quando un controller deve chiamare un metodo di un altro controller e sai quale istanza deve ricevere il comando. Per esempio, una toolbar può selezionare tutti gli ordini in una lista che Rails rende in un’altra parte della pagina. La toolbar decide quando eseguire il comando. La lista decide quali checkbox può modificare.
+
+Un target, invece, identifica un elemento nel perimetro del proprio controller. Nell’esempio il target è la singola checkbox, mentre l’outlet è l’istanza del controller che gestisce la lista. Se ti serve prima un esempio di collegamento tra pulsante, action e target, parti dal [tutorial su controller, target e action di Stimulus in Rails](/blog/rails-stimulus-js-leggero).
+
+## Collega la toolbar alla lista degli ordini da evadere
+
+Nell’esempio ci sono tre ordini da evadere. Il 101 è già selezionato, il 102 è selezionabile e il 103 è disabilitato. C’è anche una seconda lista, con l’ordine 201. In una vista Rails con Stimulus già configurato, inserisci questo markup. La toolbar e le liste sono elementi fratelli.
+
+~~~html
+<div data-controller="bulk-toolbar"
+     data-bulk-toolbar-order-list-outlet="#pending-orders">
+  <button type="button" data-action="click->bulk-toolbar#selectAll">
+    Seleziona ordini da evadere
+  </button>
+  <p role="status" data-bulk-toolbar-target="status"></p>
+</div>
+
+<fieldset id="pending-orders" data-controller="order-list">
+  <legend>Da evadere</legend>
+  <label><input type="checkbox" data-order-list-target="order" checked> 101</label>
+  <label><input type="checkbox" data-order-list-target="order"> 102</label>
+  <label><input type="checkbox" data-order-list-target="order" disabled> 103</label>
+</fieldset>
+
+<fieldset id="archived-orders" data-controller="order-list">
+  <legend>Archiviati</legend>
+  <label><input type="checkbox" data-order-list-target="order"> 201</label>
+</fieldset>
+~~~
+
+Salva i due controller in \`app/javascript/controllers\`. Stimulus legge \`data-bulk-toolbar-order-list-outlet\` come un selettore CSS. Il selettore individua \`#pending-orders\`, che deve dichiarare \`data-controller="order-list"\`. Anche la lista degli archiviati usa quel controller, ma il suo ID la lascia fuori dal collegamento.
+
+~~~javascript
+// order_list_controller.js
+import { Controller } from "@hotwired/stimulus"
+
+export default class extends Controller {
+  static targets = ["order"]
+
+  selectAll() {
+    const selectable = this.orderTargets.filter(
+      (checkbox) => !checkbox.matches(":disabled")
+    )
+    selectable.forEach((checkbox) => {
+      checkbox.checked = true
+    })
+    return selectable.length
+  }
+}
+~~~
+
+~~~javascript
+// bulk_toolbar_controller.js
+import { Controller } from "@hotwired/stimulus"
+
+export default class extends Controller {
+  static outlets = ["order-list"]
+  static targets = ["status"]
+
+  selectAll() {
+    if (!this.hasOrderListOutlet) {
+      this.statusTarget.textContent = "Lista non disponibile."
+      return
+    }
+
+    const count = this.orderListOutlet.selectAll()
+    this.statusTarget.textContent = \`\${count} ordini selezionabili spuntati.\`
+  }
+}
+~~~
+
+Al clic, il 101 resta spuntato e il 102 si spunta. Il 103 e il 201 rimangono invariati. Il messaggio mostra **2**, il numero di ordini selezionabili che ora risultano spuntati. Include il 101, già spuntato prima del clic. Un secondo clic deve produrre lo stesso risultato. L’esempio modifica le checkbox nel browser. Inviare o salvare la selezione richiederebbe un passaggio esplicito dell’applicazione.
+
+## Verifica cosa succede quando la lista scompare
+
+Dopo aver provato il caso normale, rimuovi il fieldset \`#pending-orders\` dal pannello Elementi degli strumenti di sviluppo. Poi premi di nuovo il pulsante. Devi leggere «Lista non disponibile» senza errori in console. Il 201 deve restare deselezionato. Il controllo \`hasOrderListOutlet\` evita di accedere alla proprietà singolare quando manca l’istanza richiesta.
+
+Ora reinserisci lo stesso markup della lista, con lo stesso ID e con le selezioni iniziali. Attendi che compaia nel DOM e riprova il pulsante. Il 102 deve spuntarsi di nuovo. La toolbar legge l’outlet quando serve, quindi può operare sulla lista appena collegata. Questa prova è utile se una risposta Turbo sostituisce quel blocco durante l’uso della pagina. Se mantieni un riferimento al vecchio controller in una variabile, potresti continuare a operare sui nodi rimossi.
+
+Prova anche una lista presente ma vuota. Lascia il fieldset e il suo controller, poi rimuovi le tre checkbox. Il messaggio atteso è **0**. Il collegamento funziona, semplicemente la lista non contiene righe selezionabili. Se ogni elenco può comparire più volte nella stessa pagina, genera un ID univoco per ciascuna coppia di toolbar e lista e ripeti il test con due istanze.
+
+## Tieni il metodo della lista piccolo
+
+Fai chiamare alla toolbar un metodo come \`selectAll()\`. Così puoi cambiare il markup delle righe, o aggiungere una regola per escluderle, intervenendo nel controller che le gestisce. Assegnare \`checked\` via JavaScript non invia automaticamente un evento \`change\`. Se la pagina dipende da quell’evento per aggiornare altri dati, definisci e verifica anche quell’aggiornamento. Per chiudere la prova, usa tre casi ripetibili: una lista con righe miste, una lista vuota e una lista assente. I risultati attesi sono **2, 0 e «Lista non disponibile»**.
+
+**Fonti**
+
+- [Stimulus — riferimento agli outlet](https://stimulus.hotwired.dev/reference/outlets)
+- [Stimulus — riferimento ai target](https://stimulus.hotwired.dev/reference/targets)
+- [HTML Living Standard — comportamento delle checkbox](https://html.spec.whatwg.org/multipage/input.html#checkbox-state-(type=checkbox))
+`,
+  },
+  {
     id: "rhuna-studio-case-study",
     title: "RHUNA STUDIO: automazione editoriale Instagram con AI e serverless",
     seoTitle: "RHUNA STUDIO: automazione Instagram con AI e serverless",

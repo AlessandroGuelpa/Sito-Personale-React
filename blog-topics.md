@@ -15,7 +15,7 @@ Per la procedura completa leggere [docs/blog-publishing.md](docs/blog-publishing
 
 ## Stato
 
-Prossimo tema: 2
+Prossimo tema: 3
 
 ## Storico
 
@@ -84,6 +84,7 @@ La rotazione parte dal tema 1 già indicato nel registro precedente.
 | 2026-11-25 | 2026-11-25 | 2 — Coding | rails-stimulus-buone-pratiche | Buone pratiche Stimulus in Rails per timer, eventi e Turbo | extra |
 | 2026-11-27 | 2026-11-27 | 4 — Salvaguardia del pianeta | perdite-acqua-contatore | Come trovare una perdita d’acqua con il contatore | programmata |
 | 2026-11-30 | 2026-11-30 | 1 — Ingegneria generale | circuito-rc-costante-tempo-condensatore | Circuito RC: come calcolare il tempo di carica di un condensatore | programmata |
+| 2026-12-02 | 2026-12-02 | 2 — Coding | rails-stimulus-outlet-controller | Stimulus Outlet in Rails per collegare due controller | programmata |
 
 Le nuove esecuzioni aggiungono una riga con origine `programmata` e uscita
 odierna. Una riga programmata già presente per la data locale impedisce un

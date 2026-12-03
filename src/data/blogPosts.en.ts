@@ -13,6 +13,12 @@ export const englishBlogMetadata: Record<
   keyof typeof translatedArticleSlugs,
   EnglishArticleMetadata
 > = {
+  "rails-stimulus-outlet-controller": {
+    title: "Stimulus Outlets in Rails for Connecting Two Controllers",
+    date: "2026-12-02",
+    excerpt: "Connect a Stimulus toolbar to its order list. Select the enabled rows and check what happens when the list is empty, missing or replaced.",
+    tags: ["Rails", "Stimulus", "Hotwire", "JavaScript"],
+  },
   "rhuna-studio-case-study": {
     "title": "RHUNA STUDIO: AI-Assisted Instagram Publishing with Serverless",
     "seoTitle": "RHUNA STUDIO: AI-Assisted Instagram Publishing",
