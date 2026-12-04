@@ -13,6 +13,12 @@ export const englishBlogMetadata: Record<
   keyof typeof translatedArticleSlugs,
   EnglishArticleMetadata
 > = {
+  "orbita-nrho-capstone-comunicazioni-lunari": {
+    title: "CAPSTONE’s NRHO and Radio Links at the Lunar South Pole",
+    date: "2026-12-04",
+    excerpt: "Why CAPSTONE tested a near-rectilinear halo orbit and how range, terrain and link margin shape communications windows at the lunar south pole.",
+    tags: ["CAPSTONE", "Artemis", "Lunar orbits", "Communications"],
+  },
   "rails-stimulus-outlet-controller": {
     title: "Stimulus Outlets in Rails for Connecting Two Controllers",
     date: "2026-12-02",

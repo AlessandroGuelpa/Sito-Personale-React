@@ -36,6 +36,7 @@ export const notFoundRoutes = { it: "/404", en: "/en/404" } as const;
 const inventoryArticleId = "shopify-inventario-scritture-concorrenti";
 
 export const translatedArticleSlugs = {
+  "orbita-nrho-capstone-comunicazioni-lunari": "capstone-nrho-lunar-radio-links",
   "rails-stimulus-outlet-controller": "rails-stimulus-outlets-connect-controllers",
   "rhuna-studio-case-study": "rhuna-studio-case-study",
   "circuito-rc-costante-tempo-condensatore": "rc-circuit-capacitor-charging-time",

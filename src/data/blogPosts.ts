@@ -21,6 +21,48 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "orbita-nrho-capstone-comunicazioni-lunari",
+    title: "Orbita NRHO di CAPSTONE e comunicazioni al polo sud lunare",
+    date: "2026-12-04",
+    category: "spazio",
+    hub: "scienza-passioni",
+    icon: "🛰️",
+    excerpt: "Perché CAPSTONE ha testato una NRHO e come distanza, orizzonte e margine radio determinano le finestre di comunicazione al polo sud lunare.",
+    tags: ["CAPSTONE", "Artemis", "Orbite lunari", "Comunicazioni"],
+    content: `
+CAPSTONE ha provato un’orbita lunare molto allungata, la **NRHO** (*Near-Rectilinear Halo Orbit*). La geometria scelta favorisce la visibilità della Terra e permette di osservare la regione del polo sud lunare per lunghi tratti. Per comunicare con un rover, però, bisogna controllare anche la distanza dal sito e l’orizzonte locale. Una radio può avere il satellite in vista mentre riceve un segnale troppo debole per scaricare le immagini.
+
+CAPSTONE è stato il primo veicolo a operare in una NRHO cislunare. Ha caratterizzato l’orbita e sperimentato tecniche di navigazione e comunicazione per future missioni lunari, riducendo alcune incertezze per Artemis. Il test di volo ha riguardato un piccolo satellite. La disponibilità di un collegamento per uno specifico sito di superficie è un problema da calcolare a parte.
+
+## Che cosa cambia lungo la traiettoria
+
+In una traiettoria NRHO di riferimento pubblicata dalla NASA, il veicolo passa a circa **1.500 km** dalla superficie nel tratto più vicino e arriva a poco più di **70.000 km** nel più lontano. La forma può ricordare un’ellisse molto schiacciata. Nel modello, però, la traiettoria dipende dalla gravità della Terra e della Luna ed è associata alla regione di L2 del sistema Terra–Luna. È un L2 diverso da quello di Webb, come spiego nell’articolo sui [punti di Lagrange e l’orbita di Webb](/blog/punti-lagrange-equilibrio-instabile).
+
+Nella configurazione meridionale studiata per l’esplorazione lunare, il passaggio più vicino avviene dal lato del polo nord e il tratto lontano si estende verso sud. Il veicolo passa una parte consistente del giro nella regione lontana. Per un apparato al polo sud questa geometria può favorire finestre lunghe, anche quando il satellite è molto più lontano rispetto a un passaggio in orbita bassa.
+
+## Quanta potenza arriva al ricevitore?
+
+Prendi un collegamento radio ipotetico in spazio libero. Confronta due distanze effettive **fra le antenne**, 1.500 e 70.000 km. Uso i due valori per rappresentare l’escursione di scala. Le quote della traiettoria NASA sono distanze dalla superficie e, per un rover reale, la distanza fra antenne va calcolata dalle posizioni di entrambi nella stessa istantanea.
+
+Mantieni uguali frequenza, potenza trasmessa e guadagni delle antenne nelle direzioni reciproche. Poi dividi 70.000 per 1.500. Il percorso più lungo è circa **46,7 volte** quello breve. In spazio libero la potenza ricevuta varia con l’inverso del quadrato della distanza. Il rapporto vale quindi circa **2.180 a 1** a favore del collegamento corto, oppure **33,4 dB** di perdita aggiuntiva sul percorso lungo.
+
+Se nel caso vicino hai 40 dB di margine rispetto alla soglia del ricevitore, a parità di tutto il resto te ne restano circa 6,6 nel caso lontano. Se parti con 25 dB, scendi a circa −8,4 dB e il collegamento scende sotto la soglia adottata. Entrambi sono risultati dell’esempio. Per sapere che cosa accadrebbe in missione servono anche dati su antenne, puntamento, rumore, modalità radio e velocità richiesta.
+
+## Una prova prima di fissare la finestra di trasmissione
+
+Parti dalla posizione dell’antenna alla superficie e da una serie temporale delle posizioni del satellite. A ogni istante ricava distanza, azimut ed elevazione. Confronta l’elevazione con l’orizzonte del sito in quella direzione. Se una cresta arriva a 8° e il satellite appare a 5° nello stesso azimut, il collegamento diretto è occultato. Con la stessa cresta, un passaggio a 12° supera il primo controllo. A quel punto calcola il margine radio alla distanza effettiva.
+
+Ripeti il confronto per un giro completo e annota l’intervallo più lungo in cui il satellite è visibile **e** il margine soddisfa il requisito. Un passo temporale più fine attorno ai cambi di stato aiuta a stimare quando comincia e finisce la finestra utile. Se la finestra utile è troppo breve per inviare le immagini, confronta due modalità radio. Una velocità inferiore può estendere la finestra se il ricevitore richiede meno segnale, ma ogni immagine occupa più tempo. Calcola quanti dati riesci a trasferire in ciascun caso. È questa durata utile, insieme alla quantità trasmissibile, che serve per programmare il lavoro di superficie.
+
+**Fonti**
+
+- [NASA — missione CAPSTONE](https://www.nasa.gov/mission/capstone/)
+- [NASA — traiettoria NRHO di riferimento](https://fireballs.ndc.nasa.gov/mem_library/nrho.html)
+- [NASA Technical Reports Server — geometria della NRHO meridionale](https://ntrs.nasa.gov/citations/20200002475)
+- [ITU-R P.525-5 — attenuazione in spazio libero](https://www.itu.int/rec/R-REC-P.525-5-202411-I/en)
+`,
+  },
+  {
     id: "rails-stimulus-outlet-controller",
     title: "Stimulus Outlet in Rails per collegare due controller",
     date: "2026-12-02",
