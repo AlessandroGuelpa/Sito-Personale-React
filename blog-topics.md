@@ -15,7 +15,7 @@ Per la procedura completa leggere [docs/blog-publishing.md](docs/blog-publishing
 
 ## Stato
 
-Prossimo tema: 4
+Prossimo tema: 1
 
 ## Storico
 
@@ -86,6 +86,7 @@ La rotazione parte dal tema 1 già indicato nel registro precedente.
 | 2026-11-30 | 2026-11-30 | 1 — Ingegneria generale | circuito-rc-costante-tempo-condensatore | Circuito RC: come calcolare il tempo di carica di un condensatore | programmata |
 | 2026-12-02 | 2026-12-02 | 2 — Coding | rails-stimulus-outlet-controller | Stimulus Outlet in Rails per collegare due controller | programmata |
 | 2026-12-04 | 2026-12-04 | 3 — Spazio e Artemis | orbita-nrho-capstone-comunicazioni-lunari | Orbita NRHO di CAPSTONE e comunicazioni al polo sud lunare | programmata |
+| 2026-12-07 | 2026-12-07 | 4 — Salvaguardia del pianeta | batteria-rete-emissioni-rendimento | Quando una batteria di rete riduce le emissioni | programmata |
 
 Le nuove esecuzioni aggiungono una riga con origine `programmata` e uscita
 odierna. Una riga programmata già presente per la data locale impedisce un

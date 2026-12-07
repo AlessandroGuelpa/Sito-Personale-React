@@ -13,6 +13,12 @@ export const englishBlogMetadata: Record<
   keyof typeof translatedArticleSlugs,
   EnglishArticleMetadata
 > = {
+  "batteria-rete-emissioni-rendimento": {
+    title: "When Does a Grid Battery Reduce Emissions?",
+    date: "2026-12-07",
+    excerpt: "Calculate when a grid battery cuts emissions by accounting for round-trip losses and marginal emissions during charging and discharging.",
+    tags: ["Energy", "Batteries", "Emissions", "Electricity grid"],
+  },
   "orbita-nrho-capstone-comunicazioni-lunari": {
     title: "CAPSTONE’s NRHO and Radio Links at the Lunar South Pole",
     date: "2026-12-04",

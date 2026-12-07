@@ -21,6 +21,48 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "batteria-rete-emissioni-rendimento",
+    title: "Quando una batteria di rete riduce le emissioni",
+    date: "2026-12-07",
+    category: "ambiente",
+    hub: "scienza-passioni",
+    icon: "🔋",
+    excerpt: "Calcola quando una batteria riduce le emissioni della rete, tenendo conto delle perdite del ciclo e dei fattori marginali nelle ore di carica e scarica.",
+    tags: ["Energia", "Batterie", "Emissioni", "Rete elettrica"],
+    content: `
+Una batteria di rete può ridurre le emissioni se l’elettricità con cui si carica è abbastanza pulita da compensare le perdite del ciclo. Per fornire 10 kWh alla sera, una batteria con rendimento dell’80% deve assorbirne 12,5 in precedenza. Se la ricarica aggiunge più emissioni di quante ne evita la scarica, il ciclo aumenta le emissioni anche se sposta il consumo fuori dalle ore di punta.
+
+Qui considero una batteria che si carica dalla rete per fornire energia allo stesso carico più tardi. Il confronto riguarda le emissioni operative del sistema elettrico per un singolo ciclo. Per capire come si attribuiscono emissioni a un consumo, puoi partire dalla guida all’[intensità carbonica dell’elettricità per kWh](/blog/elettricita-intensita-carbonica). Per stimare l’effetto di una decisione sulla rete serve invece capire quale produzione cambia quando la batteria si carica e si scarica.
+
+## Confronta la stessa energia utile
+
+Supponi che un laboratorio abbia bisogno di 10 kWh fra le 19 e le 21. Può prelevarli direttamente dalla rete oppure usare una batteria caricata a mezzogiorno. Assumi rendimento di andata e ritorno dell’80%, misurato come energia erogata divisa per quella assorbita sullo stesso confine elettrico. La batteria parte e finisce il confronto allo stesso stato di carica. I valori che seguono sono ipotetici.
+
+Ipotizza che a mezzogiorno il prelievo aggiuntivo faccia aumentare le emissioni di 240 g CO₂e per kWh e che la scarica serale eviti 350 g CO₂e per kWh. Sono fattori marginali, cioè descrivono la risposta stimata del sistema a una piccola variazione della domanda. Con questi dati il confronto si fa così.
+
+1. Senza batteria, il laboratorio preleva 10 kWh la sera. Le emissioni aggiuntive sono 10 × 350 = 3.500 g CO₂e.
+2. Con la batteria, la rete fornisce 10 ÷ 0,80 = 12,5 kWh a mezzogiorno. Le emissioni aggiuntive sono 12,5 × 240 = 3.000 g CO₂e.
+3. Il ciclo risparmia quindi **0,5 kg CO₂e** rispetto al prelievo diretto, a parità di energia fornita al laboratorio.
+
+## Trova la soglia prima di programmare la ricarica
+
+Con lo stesso rendimento e lo stesso fattore serale, il pareggio arriva quando il fattore di ricarica vale 0,80 × 350, cioè **280 g CO₂e/kWh**. Sotto quella soglia il ciclo riduce le emissioni operative. Se a mezzogiorno il fattore sale a 300, le emissioni di ricarica diventano 3,75 kg e il ciclo aggiunge **0,25 kg CO₂e**, pur caricando in un’ora con un fattore inferiore a quello serale.
+
+Il risultato può cambiare anche dal lato della scarica. Se i 10 kWh possono essere consumati direttamente in un’altra fascia senza usare la batteria, valuta anche quello scenario. La [guida alla flessibilità della domanda elettrica](/blog/rete-elettrica-flessibilita-domanda) mostra come verificare quando spostare un carico senza perdere il servizio richiesto. Evitare il passaggio attraverso la batteria elimina le perdite di quell’operazione, se il carico può davvero cambiare orario.
+
+## Ripeti la verifica con letture e fattori orari
+
+Crea una riga per intervallo con data, ora, kWh assorbiti per caricare, kWh erogati e fattori marginali della stessa zona e dello stesso intervallo. Moltiplica i kWh assorbiti per il fattore di aumento delle emissioni e i kWh erogati per il fattore delle emissioni evitate, poi sottrai il secondo totale dal primo. Se i fattori sono in grammi, dividi per 1.000 per esprimere il risultato in chilogrammi. Verifica che il ciclo parta e finisca con la stessa carica: altrimenti una parte dell’energia può provenire da fuori del periodo analizzato.
+
+Se hai soltanto fattori medi orari, puoi stimare le emissioni attribuite ai consumi in quelle ore. Per dichiarare un risparmio di sistema serve una stima della produzione che cambia nelle due fasce, come in un modello di dispacciamento. Quando il risultato con fattori marginali è vicino al pareggio, rifai il calcolo con un rendimento più basso e con fattori meno favorevoli. Se il segno cambia, hai individuato le condizioni da verificare prima di attribuire un beneficio al ciclo.
+
+**Fonti**
+
+- [U.S. Energy Information Administration — rendimento di andata e ritorno dei sistemi di accumulo](https://www.eia.gov/todayinenergy/detail.php?id=46756)
+- [U.S. Environmental Protection Agency — domande e risposte su AVERT, accumulo e variazioni marginali](https://www.epa.gov/avert/avert-questions-and-answers)
+`,
+  },
+  {
     id: "orbita-nrho-capstone-comunicazioni-lunari",
     title: "Orbita NRHO di CAPSTONE e comunicazioni al polo sud lunare",
     date: "2026-12-04",
