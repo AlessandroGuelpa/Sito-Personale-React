@@ -36,6 +36,7 @@ export const notFoundRoutes = { it: "/404", en: "/en/404" } as const;
 const inventoryArticleId = "shopify-inventario-scritture-concorrenti";
 
 export const translatedArticleSlugs = {
+  "misurare-rendimento-batteria-kwh": "measure-battery-round-trip-efficiency",
   "batteria-rete-emissioni-rendimento": "grid-battery-emissions-round-trip-efficiency",
   "orbita-nrho-capstone-comunicazioni-lunari": "capstone-nrho-lunar-radio-links",
   "rails-stimulus-outlet-controller": "rails-stimulus-outlets-connect-controllers",

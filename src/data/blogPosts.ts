@@ -21,6 +21,48 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "misurare-rendimento-batteria-kwh",
+    title: "Come misurare il rendimento di una batteria dai kWh",
+    date: "2026-12-09",
+    category: "ingegneria",
+    hub: "scienza-passioni",
+    icon: "🔋",
+    excerpt: "Misura il rendimento di andata e ritorno con i kWh di carica, attesa e scarica. Verifica quali perdite include il contatore e come confrontare più cicli.",
+    tags: ["Batterie", "Misure elettriche", "Rendimento", "Accumulo energetico"],
+    content: `
+Per misurare il rendimento di andata e ritorno di una batteria, dividi i kWh restituiti al carico per i kWh assorbiti in un ciclo che parte e finisce allo stesso stato di carica. Definisci prima dove leggi i kWh e quali fasi conti. Misurare ai morsetti in corrente continua dà un risultato riferito alla batteria a quel confine. Misurare in corrente alternata comprende anche le perdite dei componenti compresi fra il contatore e la batteria, come il convertitore.
+
+Questa scelta conta quando il rendimento entra in una decisione. Nell’articolo su [quando una batteria di rete riduce le emissioni](/blog/batteria-rete-emissioni-rendimento), l’efficienza serve a risalire dai kWh consegnati ai kWh da prelevare. Qui il problema è come ottenere un valore da usare in quel calcolo.
+
+## Registra carica, attesa e scarica
+
+Prendi un sistema ipotetico con un contatore bidirezionale sul collegamento in corrente alternata, dedicato all’accumulo. Il contatore registra separatamente energia in ingresso e in uscita. Nell’esempio tutti gli ausiliari alimentati dall’esterno passano da quel contatore. Usiamo letture già disponibili, senza modificare il cablaggio.
+
+1. Parti dal 20% di stato di carica indicato dal sistema di gestione. Annota l’ora, la temperatura e i due totalizzatori. Carica fino all’80% con un limite di potenza definito. Il registro di ingresso aumenta di **10,00 kWh**.
+2. Mantieni il sistema in attesa per due ore. Il registro di ingresso aumenta di altri **0,40 kWh**. Nel nostro esempio questa energia alimenta i servizi dell’accumulo durante l’attesa.
+3. Scarica fino al 20% con un limite di potenza definito. Il registro di uscita aumenta di **7,80 kWh**. Supponiamo che durante la scarica il registro di ingresso resti fermo e che il contatore legga l’uscita netta.
+
+Calcola ogni incremento sottraendo la lettura iniziale da quella finale della stessa fase. Il rendimento del ciclo è 7,80 ÷ 10,40, cioè **75%**. Usando soltanto i 10,00 kWh della fase di carica otterresti **78%**. La differenza nasce dalla finestra scelta. Se prevedi sempre due ore di attesa, il 75% rappresenta il ciclo descritto. Per confrontarlo con una misura di targa occorrono le condizioni della prova di riferimento, inclusi confine elettrico, potenza e pause.
+
+## Controlla da dove arrivano i consumi ausiliari
+
+Se la ventilazione ha una linea separata e fuori dal contatore principale, quel dispositivo può consumare energia senza che i tuoi registri lo mostrino. In quel caso usa le letture della linea ausiliaria già misurata e riporta il risultato sul confine che hai dichiarato. Per esempio, un ausiliario esterno che assorbe 0,10 kWh durante la carica porta il denominatore da 10,40 a 10,50 kWh. L’efficienza scende a circa **74,3%**, con uscita invariata.
+
+Se invece l’ausiliario è già alimentato attraverso il contatore durante la carica, i suoi consumi sono già inclusi nell’incremento. Prima di fare somme, annota per ogni lettura il punto del sistema a cui si riferisce e la fase a cui appartiene.
+
+## Indaga un risultato superiore al 100%
+
+Se un altro ciclo sembra restituire 8,4 kWh a fronte di 8,0 kWh in ingresso, controlla per primo lo stato di carica finale. Se il ciclo è partito al 30% ed è terminato al 20%, ha erogato anche energia che era già nella batteria. Verifica inoltre verso dei registri, unità e orari di inizio e fine. Lo stato di carica mostrato dal sistema è una stima. Usa criteri di inizio e fine coerenti e ripeti la prova nelle stesse condizioni di potenza, temperatura e durata delle pause.
+
+Per riassumere più cicli comparabili, dividi il totale dei kWh restituiti per il totale dei kWh assorbiti. Conserva anche il risultato di ogni ciclo. Se le prove divergono, il dato che serve per decidere è quanto varia il rendimento nelle condizioni in cui userai davvero la batteria.
+
+**Fonti**
+
+- [PNNL e Sandia — protocollo per misurare le prestazioni degli accumuli, sezione 5.2.2](https://sandia.gov/ess-ssl/publications/SAND2016-3078R.pdf#page=31)
+- [National Laboratory of the Rockies — prove di rendimento e perdite in attesa per accumuli di rete](https://research-hub.nlr.gov/en/publications/performance-and-health-test-procedure-for-grid-energy-storage-sys-4/)
+`,
+  },
+  {
     id: "batteria-rete-emissioni-rendimento",
     title: "Quando una batteria di rete riduce le emissioni",
     date: "2026-12-07",

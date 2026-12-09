@@ -13,6 +13,12 @@ export const englishBlogMetadata: Record<
   keyof typeof translatedArticleSlugs,
   EnglishArticleMetadata
 > = {
+  "misurare-rendimento-batteria-kwh": {
+    title: "How to Measure Battery Round-Trip Efficiency from kWh",
+    date: "2026-12-09",
+    excerpt: "Measure round-trip efficiency using charging, standby and discharging energy. Check which losses the meter includes and how to compare cycles.",
+    tags: ["Batteries", "Electrical measurements", "Efficiency", "Energy storage"],
+  },
   "batteria-rete-emissioni-rendimento": {
     title: "When Does a Grid Battery Reduce Emissions?",
     date: "2026-12-07",
