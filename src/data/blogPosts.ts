@@ -21,6 +21,75 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "react-typescript-unioni-discriminate-stato",
+    title: "Unioni discriminate in TypeScript per gestire lo stato in React",
+    date: "2026-12-11",
+    category: "sviluppo-software",
+    hub: "react-frontend",
+    icon: "⚛️",
+    excerpt: "Usa un’unione discriminata per modellare lo stato di un import CSV in React. Verifica dati obbligatori, zero righe e nuovi esiti con never.",
+    tags: ["TypeScript", "React", "Frontend", "Unioni discriminate"],
+    content: `
+Per rappresentare lo stato di un’importazione CSV in React, usa un’unione discriminata in TypeScript. Definisci una variante per ogni esito che l’interfaccia può mostrare e usa un campo comune, come \`status\`, per distinguerle. Quando lo stato è \`success\`, il numero di righe importate è obbligatorio. Quando è \`error\`, serve un messaggio. Il compilatore può così segnalare uno stato incompleto prima che arrivi a schermo.
+
+Con tre flag indipendenti, come \`isRunning\`, \`isSuccess\` e \`hasError\`, puoi rappresentare otto combinazioni. Una di queste ha successo ed errore attivi insieme. Se conservi anche il conteggio in una variabile separata, un nuovo tentativo può mostrare temporaneamente il risultato del precedente. Decidi quali situazioni distinte vuoi mostrare e assegna a ciascuna soltanto i dati di cui ha bisogno.
+
+## Definisci quattro varianti per l’importazione
+
+In questo esempio l’interfaccia mostra un’importazione alla volta. Prima di iniziare è in attesa. Durante l’elaborazione mostra il caricamento. Al termine mostra il conteggio oppure un errore. Il componente riceve lo stato dal chiamante. Il codice si occupa della rappresentazione e del testo, mentre il parsing e l’invio del file restano responsabilità del chiamante.
+
+~~~tsx
+export type ImportState =
+  | { status: "idle" }
+  | { status: "running" }
+  | { status: "success"; imported: number }
+  | { status: "error"; message: string };
+
+function unhandledState(state: never): never {
+  throw new Error("Stato di importazione sconosciuto: " + JSON.stringify(state));
+}
+
+export function importLabel(state: ImportState): string {
+  switch (state.status) {
+    case "idle":
+      return "Seleziona un file CSV.";
+    case "running":
+      return "Importazione in corso…";
+    case "success":
+      return "Righe importate: " + state.imported;
+    case "error":
+      return state.message;
+    default:
+      return unhandledState(state);
+  }
+}
+
+export function ImportStatus({ state }: { state: ImportState }) {
+  return <p role="status">{importLabel(state)}</p>;
+}
+~~~
+
+Dentro il ramo \`success\`, TypeScript restringe il tipo di \`state\` alla variante con il campo \`imported\`. Puoi leggere quel campo senza un controllo aggiuntivo. Se lo leggi nel ramo \`idle\`, il compilatore lo segnala perché quella variante non lo prevede. Nell’interfaccia puoi ricavare anche lo stato del pulsante dalla stessa informazione, per esempio disabilitandolo con \`state.status === "running"\`. È la stessa scelta alla base del [calcolo del totale del carrello durante il render](/blog/react-stato-derivato-carrello).
+
+## Prova il caso in cui non viene importata alcuna riga
+
+Passa a \`ImportStatus\` lo stato \`{ status: "success", imported: 12 }\`. Il testo atteso è «Righe importate: 12». Ripeti con \`imported: 0\`. L’interfaccia deve mostrare «Righe importate: 0». In questo esempio zero è un risultato valido, per esempio quando un CSV con le sole intestazioni è accettato. Usa il discriminante per riconoscere il successo. Una condizione basata sulla veridicità del conteggio tratterebbe zero come assenza di risultato.
+
+Prova poi a passare \`{ status: "success" }\` senza conteggio. Nel progetto React con TypeScript esegui \`npx tsc --noEmit\` con \`strict\` attivo. Il compilatore deve segnalare che manca \`imported\`. Correggi il dato e ripeti il controllo.
+
+## Aggiungi un nuovo esito e lascia che il compilatore ti indichi dove intervenire
+
+Aggiungi alla union \`{ status: "cancelled" }\` senza toccare lo switch. Il prossimo controllo dei tipi deve fallire su \`unhandledState(state)\`. In quel punto TypeScript sa che può arrivare ancora \`cancelled\`, mentre la funzione accetta solo \`never\`. Aggiungi il ramo esplicito, scegli il testo e verifica il rendering con quello stato.
+
+L’unione descrive gli stati ammessi. Se permetti due tentativi sovrapposti, serve anche una regola per ignorare la risposta vecchia, come nell’esempio sulle [risposte asincrone che arrivano fuori ordine](/blog/fetch-abortcontroller-risposte-obsolete). Se il conteggio arriva da un’API, validalo prima di usarlo: il tipo \`number\` da solo non impone che sia un intero non negativo. Per verificare questa interfaccia, parti da tre prove concrete: successo con zero righe, successo privo di conteggio e introduzione di un esito senza il relativo ramo di rendering.
+
+**Fonti**
+
+- [TypeScript Handbook — narrowing, unioni discriminate e controllo di esaustività](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)
+- [React — scegliere la struttura dello state](https://react.dev/learn/choosing-the-state-structure)
+`,
+  },
+  {
     id: "misurare-rendimento-batteria-kwh",
     title: "Come misurare il rendimento di una batteria dai kWh",
     date: "2026-12-09",

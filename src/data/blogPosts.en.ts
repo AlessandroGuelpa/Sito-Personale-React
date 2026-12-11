@@ -13,6 +13,12 @@ export const englishBlogMetadata: Record<
   keyof typeof translatedArticleSlugs,
   EnglishArticleMetadata
 > = {
+  "react-typescript-unioni-discriminate-stato": {
+    title: "TypeScript Discriminated Unions for React UI State",
+    date: "2026-12-11",
+    excerpt: "Model CSV import states in React with a discriminated union. Check required fields, zero-row results and new outcomes with never.",
+    tags: ["TypeScript", "React", "Frontend", "Discriminated unions"],
+  },
   "misurare-rendimento-batteria-kwh": {
     title: "How to Measure Battery Round-Trip Efficiency from kWh",
     date: "2026-12-09",
