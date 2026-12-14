@@ -39,6 +39,10 @@ function InstagramPost({ post }: { post: (typeof feed.posts)[number] }) {
           ) : (
             <img
               src={post.image}
+              ref={(image) => {
+                // The prerendered image can fail before React attaches onError.
+                if (image?.complete && image.naturalWidth === 0) setUnavailable(true);
+              }}
               width={post.width}
               height={post.height}
               loading="lazy"
