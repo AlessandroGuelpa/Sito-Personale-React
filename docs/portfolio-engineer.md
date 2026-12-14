@@ -1,6 +1,6 @@
 # Portfolio Engineer
 
-GitHub Actions esegue un audit alle 05:17 UTC e quando cambia il codice dell’agente su main. Da Actions → Portfolio Engineer → Run workflow, la modalità predefinita è solo audit. Il primo push non usa credito. I risultati restano negli artefatti per 30 giorni.
+GitHub Actions esegue un audit alle 05:17 UTC e quando cambia il codice dell’agente su main. Da Actions → Portfolio Engineer → Run workflow, la modalità predefinita è solo audit. I push ordinari non usano credito. Per chiedere una revisione reale insieme a una modifica del workflow o di scripts/portfolio su main, iniziare il messaggio del commit con `[portfolio-review] ` (incluso lo spazio finale). Restano validi gli stessi limiti delle esecuzioni pianificate. I risultati restano negli artefatti per 30 giorni.
 
 ## Attivazione
 

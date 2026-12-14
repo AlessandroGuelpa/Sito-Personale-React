@@ -55,7 +55,7 @@ jobs:
       - name: Review one finding
         id: review
         env:
-          OPENAI_API_KEY: ${{ github.event_name != 'push' && !inputs.audit_only && secrets.OPENAI_API_KEY || '' }}
+          OPENAI_API_KEY: ${{ (github.event_name != 'push' || startsWith(github.event.head_commit.message, '[portfolio-review] ')) && !inputs.audit_only && secrets.OPENAI_API_KEY || '' }}
         run: node scripts/portfolio/agent.mjs
       - uses: actions/upload-artifact@v4
         if: always() && hashFiles('review.json', 'proposal.json') != ''
