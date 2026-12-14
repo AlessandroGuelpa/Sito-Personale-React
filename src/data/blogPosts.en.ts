@@ -13,6 +13,12 @@ export const englishBlogMetadata: Record<
   keyof typeof translatedArticleSlugs,
   EnglishArticleMetadata
 > = {
+  "lugre-gps-galileo-luna": {
+    title: "GPS and Galileo on the Moon: What LuGRE Demonstrated",
+    date: "2026-12-14",
+    excerpt: "How LuGRE obtained a lunar navigation fix with GPS and Galileo, and why satellite geometry matters as much as signal reception.",
+    tags: ["Moon", "LuGRE", "GPS", "Galileo", "Space navigation"],
+  },
   "react-typescript-unioni-discriminate-stato": {
     title: "TypeScript Discriminated Unions for React UI State",
     date: "2026-12-11",

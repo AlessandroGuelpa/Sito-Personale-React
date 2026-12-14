@@ -15,7 +15,7 @@ Per la procedura completa leggere [docs/blog-publishing.md](docs/blog-publishing
 
 ## Stato
 
-Prossimo tema: 3
+Prossimo tema: 4
 
 ## Storico
 
@@ -89,6 +89,7 @@ La rotazione parte dal tema 1 già indicato nel registro precedente.
 | 2026-12-07 | 2026-12-07 | 4 — Salvaguardia del pianeta | batteria-rete-emissioni-rendimento | Quando una batteria di rete riduce le emissioni | programmata |
 | 2026-12-09 | 2026-12-09 | 1 — Ingegneria generale | misurare-rendimento-batteria-kwh | Come misurare il rendimento di una batteria dai kWh | programmata |
 | 2026-12-11 | 2026-12-11 | 2 — Coding | react-typescript-unioni-discriminate-stato | Unioni discriminate in TypeScript per gestire lo stato in React | programmata |
+| 2026-12-14 | 2026-12-14 | 3 — Spazio e Artemis | lugre-gps-galileo-luna | GPS e Galileo sulla Luna: che cosa ha dimostrato LuGRE | programmata |
 
 Le nuove esecuzioni aggiungono una riga con origine `programmata` e uscita
 odierna. Una riga programmata già presente per la data locale impedisce un

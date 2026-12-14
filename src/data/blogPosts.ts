@@ -21,6 +21,47 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "lugre-gps-galileo-luna",
+    title: "GPS e Galileo sulla Luna: che cosa ha dimostrato LuGRE",
+    date: "2026-12-14",
+    category: "spazio",
+    hub: "scienza-passioni",
+    icon: "🛰️",
+    excerpt: "Come LuGRE ha ottenuto una posizione sulla Luna con GPS e Galileo e perché la geometria dei satelliti conta quanto la ricezione del segnale.",
+    tags: ["Luna", "LuGRE", "GPS", "Galileo", "Navigazione spaziale"],
+    content: `
+Sì, un ricevitore progettato per questo compito può usare segnali GPS e Galileo sulla Luna. Il 3 marzo 2025, l’esperimento **LuGRE**, sviluppato dalla NASA e dall’Agenzia Spaziale Italiana, ha ricevuto e tracciato segnali GNSS terrestri e ottenuto una soluzione di navigazione dalla superficie lunare. Il ricevitore era sul lander Blue Ghost, arrivato nell’ambito del programma CLPS della NASA. Il risultato dimostra che il metodo può funzionare. Per usarlo durante una missione bisogna anche sapere quanto spesso si ottiene una posizione e con quale incertezza.
+
+## Dal segnale alla posizione
+
+Un satellite di navigazione trasmette informazioni sul proprio orologio e sulla propria orbita. Il ricevitore usa il tempo apparente di viaggio del segnale per stimare una distanza. La misura si chiama *pseudodistanza* perché contiene, fra le altre correzioni, l’errore dell’orologio del ricevitore. Un microsecondo di scarto pesa circa 300 metri su una pseudodistanza. Il ricevitore stima quindi il proprio scarto temporale insieme alla posizione, usando più osservazioni.
+
+Per una soluzione tridimensionale con un solo riferimento temporale, servono in genere almeno quattro satelliti con una geometria utile. Le incognite sono tre coordinate e lo scarto dell’orologio. Quando si combinano costellazioni, bisogna anche gestire la differenza fra i loro riferimenti temporali. Il numero di segnali agganciati dice quante osservazioni hai a disposizione. Per capire quanto siano informative serve conoscere anche la direzione da cui arrivano. La distinzione fra [misure, posizione e orientamento di un veicolo spaziale](/blog/navigazione-spaziale-posizione-orientamento) aiuta a leggere il risultato del ricevitore.
+
+## Una prova di geometria con due direzioni
+
+Immagina un ricevitore che si sposta di **100 metri verso nord**. Per isolare l’effetto della geometria, supponi che l’orologio sia già corretto, che i trasmettitori siano molto lontani e che il moto avvenga su un piano. Per uno spostamento piccolo rispetto alla distanza dal satellite, la variazione della distanza è circa la proiezione dello spostamento sulla direzione del segnale, con segno opposto.
+
+- Un segnale che arriva esattamente da est cambia di circa **zero metri**. Lo spostamento è trasversale alla sua direzione.
+- Un secondo segnale a **5° a nord dell’est** accorcia la propria distanza di circa **8,7 metri**. Puoi verificarlo calcolando 100 × sin(5°).
+- Se il secondo segnale arriva da nord, la sua distanza si riduce di circa **100 metri**. Lo stesso spostamento lascia una traccia molto più evidente.
+
+Questo esempio confronta la sensibilità in una direzione. Non calcola una posizione completa e i valori non sono misure di LuGRE. Mostra perché un insieme di segnali concentrati in una piccola regione del cielo può rendere difficile distinguere certi spostamenti. A distanza lunare i satelliti delle costellazioni terrestri si vedono in direzioni raccolte attorno alla Terra. La geometria può quindi amplificare gli errori di misura. L’effetto è descritto dalla *diluizione della precisione*, o DOP.
+
+## Quando il dato è utile per una missione
+
+Per valutare un ricevitore guarderei tre risultati su una serie temporale. Il primo è quali segnali riesce a tracciare. Il secondo è in quali intervalli ottiene una posizione. Il terzo è l’incertezza della posizione o, se esiste un riferimento indipendente, lo scarto rispetto a quel riferimento. Una sequenza di posizioni ottenute in una finestra favorevole è un dato utile. Per sapere quanto puoi fare affidamento sul ricevitore, conta anche il tratto più lungo in cui manca una soluzione.
+
+Un caso limite è un sito della faccia nascosta in cui la Luna occulta la Terra e l’intera regione occupata dai satelliti visibili attorno ad essa. In quella geometria il collegamento GNSS terrestre diretto viene meno. Il problema ricorda quello delle [finestre radio di CAPSTONE al polo sud lunare](/blog/orbita-nrho-capstone-comunicazioni-lunari). Per un veicolo serve un requisito misurabile, per esempio un’incertezza massima per la manovra e un tempo massimo senza posizione. Con quei due valori puoi decidere quando usare la stima GNSS e quando serve un’altra fonte di navigazione.
+
+**Fonti**
+
+- [NASA — prima soluzione di navigazione di LuGRE sulla superficie lunare](https://www.nasa.gov/directorates/somd/space-communications-navigation-program/nasa-successfully-acquires-gps-signals-on-moon/)
+- [GPS.gov — segnali, tempo e posizione del ricevitore](https://www.gps.gov/gps)
+- [ESA Navipedia — pseudodistanze, orologio e geometria nel posizionamento GNSS](https://gssc.esa.int/navipedia/index.php/An_intuitive_approach_to_the_GNSS_positioning)
+`,
+  },
+  {
     id: "react-typescript-unioni-discriminate-stato",
     title: "Unioni discriminate in TypeScript per gestire lo stato in React",
     date: "2026-12-11",
