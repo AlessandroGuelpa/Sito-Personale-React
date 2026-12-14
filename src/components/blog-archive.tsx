@@ -397,7 +397,6 @@ export function BlogArchive({
       <section aria-labelledby="blog-results" className="mt-10">
         <h2
           ref={resultsHeading}
-          aria-live="polite"
           className="mb-6 scroll-mt-28 text-sm font-semibold outline-none"
           id="blog-results"
           tabIndex={-1}
