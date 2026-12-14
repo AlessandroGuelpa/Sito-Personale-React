@@ -33,7 +33,7 @@ export const blogPosts: BlogPost[] = [
     tags: ["Case Study", "Garmin", "JavaScript", "Node.js", "Vercel"],
     coverImage: "/projects/dog-wealth-dashboard.webp",
     content: `
-Il 30 ottobre 2026 è arrivata a casa Rhuna, la mia cucciola di Pastore Belga Malinois. Da quel giorno, per uscire a fare due passi ho avuto un motivo in più. Quanto pesavano quelle uscite sul totale della settimana? Avevo già al polso un Garmin fēnix 8 e una data precisa da cui partire.
+![Rhuna cucciola con la pettorina blu tra le foglie](/projects/dog-wealth-rhuna-intro.webp)Il 30 ottobre 2026 è arrivata a casa Rhuna, la mia cucciola di Pastore Belga Malinois. Da quel giorno, per uscire a fare due passi ho avuto un motivo in più. Quanto pesavano quelle uscite sul totale della settimana? Avevo già al polso un Garmin fēnix 8 e una data precisa da cui partire.
 
 Ho costruito **Dog Wealth** per rispondere a una domanda molto semplice. Da quando vivo con Rhuna, quanto cammino in più?
 

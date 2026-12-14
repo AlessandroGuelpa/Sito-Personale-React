@@ -1,4 +1,4 @@
-On October 30, 2026, I brought home Rhuna, my Belgian Malinois puppy. Suddenly I had a new reason to head outside several times a day. How much did those short walks add up to over a week? I already wore a Garmin fēnix 8, and I knew exactly when the change began.
+![Rhuna as a puppy wearing a blue harness among fallen leaves](/projects/dog-wealth-rhuna-intro.webp)On October 30, 2026, I brought home Rhuna, my Belgian Malinois puppy. Suddenly I had a new reason to head outside several times a day. How much did those short walks add up to over a week? I already wore a Garmin fēnix 8, and I knew exactly when the change began.
 
 I built **Dog Wealth** to answer one question. How much more do I walk now that I live with Rhuna?
 
