@@ -458,13 +458,13 @@ Fai chiamare alla toolbar un metodo come \`selectAll()\`. Così puoi cambiare il
     icon: "💻",
     excerpt: "Un caso studio full-stack: fotografie private, AI review strutturata, approvazione umana e pubblicazione Instagram tramite una coda serverless.",
     tags: ["Case Study", "JavaScript", "Supabase", "Serverless", "AI", "Instagram"],
-    coverImage: "/projects/rhuna-studio.svg",
+    coverImage: "/projects/rhuna-studio-dashboard.webp",
     content: `
 RHUNA STUDIO nasce da un'esigenza concreta: documentare la crescita, l'educazione e le attività all'aperto di Rhuna, la mia femmina di Pastore Belga Malinois, senza trasformare la gestione del profilo Instagram in un secondo lavoro. Volevo organizzare le fotografie, preparare i testi e programmare le pubblicazioni in un unico ambiente, mantenendo la decisione finale su ogni contenuto.
 
 Il risultato è una piattaforma privata full-stack sviluppata con JavaScript, Node.js, Supabase e Vercel, integrata con ChatGPT e Meta Graph API. La prima pubblicazione sul profilo è stata confermata il 30 novembre 2026.
 
-![Rappresentazione grafica del workspace editoriale RHUNA STUDIO](/projects/rhuna-studio.svg)
+![Piano editoriale di Rhuna Studio con calendario settimanale e pubblicazioni di esempio](/projects/rhuna-studio-dashboard.webp)
 
 ## Obiettivi e vincoli
 

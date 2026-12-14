@@ -331,3 +331,6 @@ button:disabled { cursor: not-allowed; opacity: .5; }
     }
   }
 }
+
+.project-cover-rhuna { background: #141210; }
+.project-cover-rhuna img { object-fit: contain; object-position: center; }

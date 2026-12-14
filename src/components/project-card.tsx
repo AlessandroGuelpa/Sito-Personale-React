@@ -66,7 +66,7 @@ export function ProjectCard({
         ) : project.cover === "dog-wealth" ? (
           <img alt="" decoding="async" loading="lazy" src="/projects/dog-wealth-dashboard.webp" width={1240} height={754} />
         ) : project.id === "rhuna-studio" ? (
-          <img alt="" decoding="async" loading="lazy" src="/projects/rhuna-studio.svg" width={1200} height={760} />
+          <img alt="" decoding="async" loading="lazy" src="/projects/rhuna-studio-dashboard.webp" width={1680} height={1050} />
         ) : project.cover === "ballerini" ? (
           <img
             alt=""

@@ -2,7 +2,7 @@ RHUNA STUDIO started with a practical requirement: document the growth, training
 
 The result is a private full-stack application built with JavaScript, Node.js, Supabase and Vercel, integrated with ChatGPT and the Meta Graph API. The first Instagram post was confirmed on 30 November 2026.
 
-![Illustration of the RHUNA STUDIO editorial workspace](/projects/rhuna-studio.svg)
+![Rhuna Studio dashboard with a weekly calendar and sample posts](/projects/rhuna-studio-dashboard.webp)
 
 ## Goals and constraints
 
