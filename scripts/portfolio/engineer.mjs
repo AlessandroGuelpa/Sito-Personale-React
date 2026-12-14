@@ -9,7 +9,7 @@ import {
 } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { select, propose } from "./agent.mjs";
+import { select, propose, parseResponse } from "./agent.mjs";
 
 const read = (file) => readFileSync(file, "utf8");
 const json = (file) => JSON.parse(read(file));
@@ -87,7 +87,7 @@ export async function ask(schema, instructions, data, request = fetch) {
     ?.content.find((x) => x.type === "output_text");
   if (!text) throw Error("Risposta assente");
   console.log("Token usati", result.usage?.total_tokens);
-  return JSON.parse(text.text);
+  return parseResponse(text.text);
 }
 
 // Resolve all edits against the same immutable originals before touching disk.
@@ -256,13 +256,11 @@ async function main() {
         " descrizioni candidate",
     );
     const task = (env.TASK || "").trim().slice(0, 600);
-    const recent = history
-      .slice(0, 18)
-      .map((p) => ({
-        title: p.title.slice(0, 120),
-        state: p.state,
-        files: p.files?.map((f) => f.path).slice(0, 3),
-      }));
+    const recent = history.slice(0, 18).map((p) => ({
+      title: p.title.slice(0, 120),
+      state: p.state,
+      files: p.files?.map((f) => f.path).slice(0, 3),
+    }));
     const catalogue = files.map((file) => ({
       file,
       bytes: lstatSync(file).size,

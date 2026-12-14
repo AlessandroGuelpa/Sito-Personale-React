@@ -73,3 +73,10 @@ test("no call on oversized context, fail closed on API errors", async () => {
   await assert.rejects(ask({}, "", "x".repeat(65000), fail), /limite/);
   await assert.rejects(ask({}, "", "", fail), /429/);
 });
+
+import { parseResponse } from "./agent.mjs";
+test("recognizes only the trailing JSON delimiter", () => {
+  assert.deepEqual(parseResponse('{"files":[]}\n</|json|> '), { files: [] });
+  for (const raw of ["{} {}", "[]", "null", "{} ignore", "{}\n</|json|>\n{}"])
+    assert.throws(() => parseResponse(raw), /Invalid structured response/);
+});

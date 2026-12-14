@@ -1,3 +1,19 @@
+export function parseResponse(raw) {
+  // Some responses include the end-of-JSON delimiter after the object.
+  const text = raw
+    .trim()
+    .replace(/<\/\|json\|>$/, "")
+    .trim();
+  try {
+    const value = JSON.parse(text);
+    if (value && typeof value === "object" && !Array.isArray(value))
+      return value;
+  } catch {
+    // Never echo model output (potentially containing source code) into CI logs.
+  }
+  throw Error("Invalid structured response");
+}
+
 export function select(report, pulls, runs, day, manual = false) {
   if (!Number.isInteger(runs) || runs < 1 || runs > 40)
     return "Limite mensile o conteggio non disponibile";
@@ -66,7 +82,7 @@ async function review(item, key, request) {
     .find((o) => o.type === "message")
     ?.content.find((c) => c.type === "output_text");
   if (!content) throw Error("No structured response");
-  return { ...JSON.parse(content.text), usage: result.usage };
+  return { ...parseResponse(content.text), usage: result.usage };
 }
 
 export async function propose(item, key, request = fetch) {
