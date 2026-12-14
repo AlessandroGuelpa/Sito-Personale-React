@@ -1,0 +1,75 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { gate, inventory, render, checkDiff, ask } from "./engineer.mjs";
+const file = "src/components/navbar.tsx",
+  css = "src/styles/header.css";
+const sources = { [file]: "alpha beta gamma delta", [css]: "a { color: red }" };
+const edit = { file, before: "alpha", after: "start" };
+const pr = {
+  headRefName: "portfolio-agent/key",
+  createdAt: "2026-12-14T11:00:00Z",
+  state: "MERGED",
+};
+test("manual runs bypass the date, never pending review or budget", () => {
+  const day = "2026-12-14";
+  assert.ok(gate([pr], 1, day, false));
+  assert.equal(gate([pr], 1, day, true), undefined);
+  assert.ok(gate([{ ...pr, state: "OPEN" }], 1, day, true));
+  assert.ok(gate([], 41, day, true));
+});
+test("inventory excludes CI, scripts, secrets, content and dependencies", () => {
+  const files = inventory();
+  assert.ok(
+    files.includes(file) &&
+      files.includes(css) &&
+      files.includes("src/utils/seo.ts"),
+  );
+  assert.ok(
+    files.every(
+      (f) =>
+        f.startsWith("src/") &&
+        !f.includes("/data/") &&
+        !f.includes("/config/"),
+    ),
+  );
+});
+test("multi-file edits use the original offsets", () => {
+  const changed = render(sources, [
+    edit,
+    { file, before: "delta", after: "finish" },
+    { file: css, before: "color: red", after: "color: blue" },
+  ]);
+  assert.equal(changed[file], "start beta gamma finish");
+  assert.equal(changed[css], "a { color: blue }");
+  assert.equal(sources[file], "alpha beta gamma delta");
+});
+test("reject path escapes, ambiguous, stale and overlapping edits", () => {
+  for (const bad of [
+    { ...edit, file: "../package.json" },
+    { ...edit, file: "__proto__" },
+    { ...edit, before: "missing" },
+    edit,
+    { ...edit, before: "alpha beta" },
+  ])
+    assert.throws(() => render(sources, [edit, bad]));
+  assert.throws(() => render({ [file]: "alpha alpha" }, [edit]));
+});
+test("diff limits include deleted lines and network/injection guards", () => {
+  const stats = "1\t1\t" + file;
+  checkDiff(stats, "const visible = true", "code");
+  for (const added of [
+    "fetch('/api')",
+    "dangerouslySetInnerHTML",
+    "url(//host)",
+    "import axios from 'axios'",
+    "eval('1')",
+  ])
+    assert.throws(() => checkDiff(stats, added, "code"));
+  assert.throws(() => checkDiff("1\t140\t" + file, "", "code"));
+  assert.throws(() => checkDiff(stats, "", "seo"));
+});
+test("no call on oversized context, fail closed on API errors", async () => {
+  const fail = async () => new Response(null, { status: 429 });
+  await assert.rejects(ask({}, "", "x".repeat(65000), fail), /limite/);
+  await assert.rejects(ask({}, "", "", fail), /429/);
+});

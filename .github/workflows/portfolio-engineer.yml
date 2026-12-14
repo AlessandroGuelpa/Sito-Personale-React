@@ -2,7 +2,7 @@ name: Portfolio Engineer
 on:
   push:
     branches: [main]
-    paths: ["scripts/portfolio/**", ".github/workflows/portfolio-engineer.yml"]
+    paths: ["scripts/portfolio/**", ".github/workflows/portfolio-*.yml"]
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
@@ -11,21 +11,34 @@ on:
         description: Solo audit senza chiamate API
         type: boolean
         default: true
+      mode:
+        type: choice
+        description: Priorità al codice, SEO facoltativa se non emergono interventi
+        options: [code, auto]
+        default: code
+      task:
+        description: Obiettivo frontend facoltativo (deseleziona Solo audit)
+        type: string
+        required: false
 concurrency:
   group: portfolio-engineer
   cancel-in-progress: false
 permissions:
-  actions: read
-  contents: write
-  pull-requests: write
+  contents: read
 jobs:
-  review:
+  plan:
     if: github.ref == 'refs/heads/main' && github.run_attempt == 1
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    outputs:
+      kind: ${{ steps.review.outputs.kind }}
+      count: ${{ steps.history.outputs.count }}
     steps:
       - uses: actions/checkout@v4
-      # Drop the checkout token before installing dependencies. The repository has an unmapped gitlink.
       - run: git config --local --unset-all http.https://github.com/.extraheader
       - uses: actions/setup-node@v4
         with:
@@ -37,7 +50,7 @@ jobs:
       - run: |
           npm ci
           python3 -m pip install Pillow==12.3.0
-          node --test scripts/portfolio/agent.test.mjs scripts/sync-instagram-feed.test.mjs
+          node --test scripts/portfolio/*.test.mjs scripts/sync-instagram-feed.test.mjs
           npm run build
           node scripts/portfolio/audit.mjs
       - uses: actions/upload-artifact@v4
@@ -45,56 +58,119 @@ jobs:
           name: portfolio-audit
           path: audit.json
           retention-days: 30
-      - name: Check existing work and monthly run count
+      - id: history
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh pr list --state all --limit 500 --json headRefName,state,createdAt > pulls.json
+          gh pr list --state all --limit 500 --json headRefName,title,state,createdAt,files > pulls.json
           count=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/portfolio-engineer.yml/runs?created=%3E%3D$(date -u +%Y-%m-01)&per_page=1" --jq .total_count)
-          echo "RUN_COUNT=$count" >> "$GITHUB_ENV"
-      - name: Review one finding
-        id: review
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+      - id: review
         env:
           OPENAI_API_KEY: ${{ (github.event_name != 'push' || startsWith(github.event.head_commit.message, '[portfolio-review] ')) && !inputs.audit_only && secrets.OPENAI_API_KEY || '' }}
-        run: node scripts/portfolio/agent.mjs
+          RUN_COUNT: ${{ steps.history.outputs.count }}
+          MODE: ${{ inputs.mode || (github.event_name == 'schedule' && 'auto' || 'code') }}
+          TASK: ${{ inputs.task }}
+        run: node scripts/portfolio/engineer.mjs
       - uses: actions/upload-artifact@v4
-        if: always() && hashFiles('review.json', 'proposal.json') != ''
+        if: steps.review.outputs.kind
         with:
-          name: portfolio-review
+          name: candidate
           path: |
-            review.json
+            change.patch
+            summary.json
             proposal.json
-          retention-days: 30
-      - name: Apply and test proposal
-        if: steps.review.outputs.key
-        run: |
-          node scripts/portfolio/audit.mjs --apply
-          npm run typecheck
-          npm run build
-          node scripts/portfolio/audit.mjs --verify
-          npm run check:build
-          npm run check:routing
-          npm run check:browser
-          git diff --check
-      - name: Open a review branch
-        if: steps.review.outputs.key
+            context.json
+          retention-days: 7
+  validate:
+    needs: plan
+    if: needs.plan.outputs.kind != ''
+    uses: ./.github/workflows/portfolio-test.yml
+    with:
+      candidate: candidate
+      kind: ${{ needs.plan.outputs.kind }}
+  repair:
+    needs: [plan, validate]
+    if: needs.validate.outputs.status == 'failure' && needs.plan.outputs.kind == 'code'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      kind: ${{ steps.review.outputs.kind }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config --local --unset-all http.https://github.com/.extraheader
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: diagnostics-candidate
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr list --state all --limit 500 --json headRefName,state,createdAt > pulls.json
+      - id: review
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          RUN_COUNT: ${{ needs.plan.outputs.count }}
+        run: node scripts/portfolio/engineer.mjs --repair
+      - uses: actions/upload-artifact@v4
+        if: steps.review.outputs.kind == 'code'
+        with:
+          name: repaired
+          path: |
+            change.patch
+            summary.json
+          retention-days: 7
+  retest:
+    needs: repair
+    if: needs.repair.outputs.kind == 'code'
+    uses: ./.github/workflows/portfolio-test.yml
+    with:
+      candidate: repaired
+      kind: code
+  publish:
+    needs: [plan, validate, repair, retest]
+    if: >-
+      always() && !cancelled() && github.run_attempt == 1 &&
+      needs.plan.result == 'success' && needs.validate.result == 'success' &&
+      (needs.validate.outputs.status == 'success' ||
+      (needs.repair.result == 'success' && needs.retest.result == 'success' && needs.retest.outputs.status == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config --local --unset-all http.https://github.com/.extraheader
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.validate.outputs.status == 'success' && 'candidate' || 'repaired' }}
+      - name: Publish only the validated artifact on a review branch
         env:
           GH_TOKEN: ${{ github.token }}
-          KEY: ${{ steps.review.outputs.key }}
         run: |
           set -euo pipefail
-          [[ "$KEY" =~ ^[0-9a-f]{16}$ ]]
-          [[ "$(git diff --name-only)" =~ ^src/data/blogPosts(\.en)?\.ts$ ]]
-          [[ "$(git diff --numstat | cut -f1,2)" == $'1\t0' ]]
-          branch="portfolio-agent/$KEY"
-          route=$(jq -r .route proposal.json)
+          key=$(jq -er .key summary.json)
+          [[ "$key" =~ ^[0-9a-f]{16}$ ]]
+          branch="portfolio-agent/$key"
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" == "$GITHUB_SHA" ]]
+          [[ "$(gh pr list --state open --limit 500 --json headRefName --jq '[.[] | select(.headRefName | startswith("portfolio-agent/"))] | length')" == 0 ]]
+          git apply --index change.patch
+          git diff --cached --check
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -c "$branch"
-          git add -- src/data/blogPosts.ts src/data/blogPosts.en.ts
-          git commit -m "Complete meta description for $route"
+          title=$(jq -er .title summary.json)
+          git commit -m "$title"
           gh auth setup-git
-          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" == "$GITHUB_SHA" ]]
           git push origin "HEAD:refs/heads/$branch"
-          gh pr create --base main --head "$branch" --title "SEO · $route" \
-            --body "Descrizione proposta per $route. Verificati build, unicità, routing e browser. Controlla accuratezza e tono prima del merge. Test: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          jq -r '.reason, "", "### Verifica manuale", .verification, "", "### File modificati", "```", .stats, "```"' summary.json > body.md
+          echo "TypeScript, build, routing e Playwright superati. [Controlli]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)" >> body.md
+          gh pr create --base main --head "$branch" --title "$title" --body-file body.md | tee -a "$GITHUB_STEP_SUMMARY"
