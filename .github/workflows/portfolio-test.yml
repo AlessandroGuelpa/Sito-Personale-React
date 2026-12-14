@@ -42,6 +42,7 @@ jobs:
           KIND: ${{ inputs.kind }}
         run: |
           exec > checks.log 2>&1
+          node scripts/portfolio/accessibility.mjs
           npm run typecheck
           npm run build
           if [[ "$KIND" == seo ]]; then node scripts/portfolio/audit.mjs --verify; fi

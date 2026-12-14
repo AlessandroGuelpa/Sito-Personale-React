@@ -300,7 +300,7 @@ async function main() {
   if (Object.keys(sources).length) {
     const proposal = await ask(
       editSchema,
-      "Inspect the supplied originals. Implement ONE justified change with precise before/after string edits. If repairing, use the failed attempt and diagnostics but provide the complete corrected patch AGAINST ORIGINALS. Before must match exactly once including indentation, use short disjoint substrings (>=5 nonblank characters). Max 10 edits, 3 files, 140 changed lines. Preserve bilingual IT/EN, SSR, keyboard use and responsive layout. No new URLs, network, dynamic code, HTML injection, new packages or test changes. Explain observed evidence, user impact and a reproducible manual check. Never claim tests ran. If evidence is insufficient or work is already done return empty edits.",
+      "Inspect the supplied originals. Implement ONE justified change with precise before/after string edits. If repairing, use the failed attempt and diagnostics but provide the complete corrected patch AGAINST ORIGINALS. Before must match exactly once including indentation, use short disjoint substrings (>=5 nonblank characters). Max 10 edits, 3 files, 140 changed lines. Preserve existing accessibility attributes, live regions and keyboard handlers across ALL interactions. Never remove accessibility features based on speculative duplicate announcements. Preserve bilingual IT/EN, SSR, keyboard use and responsive layout. No new URLs, network, dynamic code, HTML injection, new packages or test changes. Explain observed evidence, user impact and a reproducible manual check. Never claim tests ran. If evidence is insufficient or work is already done return empty edits.",
       { ...context, sources },
     );
     if (proposal.edits.length) {
@@ -339,4 +339,5 @@ async function main() {
     history,
   );
 }
-if (import.meta.url === pathToFileURL(process.argv[1]).href) await main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  await main();

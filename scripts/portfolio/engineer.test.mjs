@@ -80,3 +80,17 @@ test("recognizes only the trailing JSON delimiter", () => {
   for (const raw of ["{} {}", "[]", "null", "{} ignore", "{}\n</|json|>\n{}"])
     assert.throws(() => parseResponse(raw), /Invalid structured response/);
 });
+
+import { preserveAccessibility } from "./accessibility.mjs";
+test("rejects loss of announcements even if pagination moves focus (PR 57)", () => {
+  const original = '<h2 aria-live="polite" tabIndex={-1}>{count}</h2>';
+  for (const updated of [
+    "<h2 tabIndex={-1}>{count}</h2>",
+    '<h2 aria-live="off">{count}</h2>',
+  ])
+    assert.throws(
+      () => preserveAccessibility(file, original, updated),
+      /aria-live/,
+    );
+  preserveAccessibility(file, original, original.replace("count", "total"));
+});
