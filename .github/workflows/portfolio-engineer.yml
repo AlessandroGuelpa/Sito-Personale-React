@@ -1,0 +1,100 @@
+name: Portfolio Engineer
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/portfolio/**", ".github/workflows/portfolio-engineer.yml"]
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+    inputs:
+      audit_only:
+        description: Solo audit senza chiamate API
+        type: boolean
+        default: true
+concurrency:
+  group: portfolio-engineer
+  cancel-in-progress: false
+permissions:
+  actions: read
+  contents: write
+  pull-requests: write
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          npm ci
+          python3 -m pip install Pillow==12.3.0
+          node --test scripts/portfolio/agent.test.mjs scripts/sync-instagram-feed.test.mjs
+          npm run build
+          node scripts/portfolio/audit.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-audit
+          path: audit.json
+          retention-days: 30
+      - name: Check existing work and monthly run count
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr list --state all --limit 500 --json headRefName,state,createdAt > pulls.json
+          count=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/portfolio-engineer.yml/runs?created=%3E%3D$(date -u +%Y-%m-01)&per_page=1" --jq .total_count)
+          echo "RUN_COUNT=$count" >> "$GITHUB_ENV"
+      - name: Review one finding
+        id: review
+        env:
+          OPENAI_API_KEY: ${{ github.event_name != 'push' && !inputs.audit_only && secrets.OPENAI_API_KEY || '' }}
+        run: node scripts/portfolio/agent.mjs
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('review.json', 'proposal.json') != ''
+        with:
+          name: portfolio-review
+          path: |
+            review.json
+            proposal.json
+          retention-days: 30
+      - name: Apply and test proposal
+        if: steps.review.outputs.key
+        run: |
+          node scripts/portfolio/audit.mjs --apply
+          npm run typecheck
+          npm run build
+          node scripts/portfolio/audit.mjs --verify
+          npm run check:build
+          npm run check:routing
+          npm run check:browser
+          git diff --check
+      - name: Open a review branch
+        if: steps.review.outputs.key
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEY: ${{ steps.review.outputs.key }}
+        run: |
+          set -euo pipefail
+          [[ "$KEY" =~ ^[0-9a-f]{16}$ ]]
+          [[ "$(git diff --name-only)" =~ ^src/data/blogPosts(\.en)?\.ts$ ]]
+          [[ "$(git diff --numstat | cut -f1,2)" == $'1\t0' ]]
+          branch="portfolio-agent/$KEY"
+          route=$(jq -r .route proposal.json)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          git add -- src/data/blogPosts.ts src/data/blogPosts.en.ts
+          git commit -m "Complete meta description for $route"
+          gh auth setup-git
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" == "$GITHUB_SHA" ]]
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create --base main --head "$branch" --title "SEO · $route" \
+            --body "Descrizione proposta per $route. Verificati build, unicità, routing e browser. Controlla accuratezza e tono prima del merge. Test: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
