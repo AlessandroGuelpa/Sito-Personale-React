@@ -43,7 +43,7 @@ Ho costruito **Dog Wealth** per rispondere a una domanda molto semplice. Da quan
 
 ## Perché ho lasciato fuori il 30 ottobre
 
-Confrontare ottobre con novembre sarebbe stato comodo. Avrei però messo le prime due giornate con Rhuna nel mese che doveva rappresentare la mia vita prima di lei. E avrei confrontato due mesi con un numero diverso di giorni.
+![Rhuna esplora la terra con la pettorina blu e il guinzaglio arancione](/projects/dog-wealth-rhuna-walk.webp)Confrontare ottobre con novembre sarebbe stato comodo. Avrei però messo le prime due giornate con Rhuna nel mese che doveva rappresentare la mia vita prima di lei. E avrei confrontato due mesi con un numero diverso di giorni.
 
 Ho scelto di centrare il confronto sul giorno del suo arrivo. Con una finestra di 28 giorni, il primo periodo va dal **2 al 29 ottobre**, il secondo dal **31 ottobre al 27 novembre**. Il 30 rimane visibile sul grafico come riferimento, fuori da entrambe le medie.
 
@@ -51,7 +51,7 @@ Così ogni periodo contiene quattro lunedì, quattro martedì e così via. Per m
 
 ## Il primo ostacolo era far arrivare i dati
 
-Durante le prime prove su Vercel mi sono trovato davanti a una dashboard vuota. Garmin non aveva restituito dati utilizzabili. Volevo poter continuare a lavorare sui grafici anche quando la sincronizzazione si fermava.
+![Rhuna guarda in alto con il muso vicinissimo all’obiettivo](/projects/dog-wealth-rhuna-close.webp)Durante le prime prove su Vercel mi sono trovato davanti a una dashboard vuota. Garmin non aveva restituito dati utilizzabili. Volevo poter continuare a lavorare sui grafici anche quando la sincronizzazione si fermava.
 
 Ho separato il modo in cui ottengo i dati dal modo in cui li confronto. All’apertura dell’app una funzione Node.js su Vercel interroga Garmin, mantenendo la chiave sul server. In alternativa posso importare un file JSON che il browser legge in locale. Per provare l’interfaccia posso scegliere esplicitamente la demo. Tutti e tre i percorsi portano allo stesso calcolo, senza un database da mantenere.
 
@@ -69,7 +69,7 @@ Per questo tengo gli zeri registrati ed escludo le letture assenti. Per esprimer
 
 ## Dove guardo dopo la media
 
-La vista che trovo più utile è quella per giorno della settimana. Se la media sale, posso controllare se sono cambiati anche i giorni lavorativi o se bastano un paio di weekend molto attivi a spiegare la differenza.
+![Rhuna in piedi in giardino con un filo d’erba in bocca](/projects/dog-wealth-rhuna-garden.webp)La vista che trovo più utile è quella per giorno della settimana. Se la media sale, posso controllare se sono cambiati anche i giorni lavorativi o se bastano un paio di weekend molto attivi a spiegare la differenza.
 
 Ho aggiunto anche sonno, battito a riposo e variabilità cardiaca. Li leggo insieme agli allenamenti e agli altri impegni. Il Garmin conta anche i passi che faccio senza Rhuna, quindi dal grafico da solo non posso sapere quanti ne abbia fatti con lei.
 
@@ -103,7 +103,7 @@ Anche la copertura conta. Prima dell’arrivo avevo 34 giorni di letture per pas
 
 ### Cosa voglio verificare fra tre mesi
 
-**Cammino di più e dormo di meno.** Per dire se la mia salute sia migliorata, questi dati da soli non bastano. A tre, sei e dodici mesi dall’arrivo di Rhuna voglio ripetere il confronto, annotando anche quando tornerò a dormire nel mio letto, quante volte uscirò di notte e quando riprenderò ad allenarmi.
+![Il profilo di Rhuna in controluce davanti all’acqua al tramonto](/projects/dog-wealth-rhuna-sunset.webp)**Cammino di più e dormo di meno.** Per dire se la mia salute sia migliorata, questi dati da soli non bastano. A tre, sei e dodici mesi dall’arrivo di Rhuna voglio ripetere il confronto, annotando anche quando tornerò a dormire nel mio letto, quante volte uscirò di notte e quando riprenderò ad allenarmi.
 
 La prossima volta che aprirò Dog Wealth, oltre a controllare se sono rimasto sopra i novemila passi, guarderò se sono riuscito a recuperare quella mezz’ora di sonno.
 `,

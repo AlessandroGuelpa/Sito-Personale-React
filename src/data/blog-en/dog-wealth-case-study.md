@@ -8,7 +8,7 @@ I built **Dog Wealth** to answer one question. How much more do I walk now that 
 
 ## Why I left October 30 out
 
-Comparing October with November would have been easy. It would also have put my first two days with Rhuna into the month representing life before her. The two months even have different lengths.
+![Rhuna sniffing the ground in a blue harness and orange leash](/projects/dog-wealth-rhuna-walk.webp)Comparing October with November would have been easy. It would also have put my first two days with Rhuna into the month representing life before her. The two months even have different lengths.
 
 Instead, I centered the comparison on the day she came home. With a 28-day window, the first period runs from **October 2 to 29** and the second from **October 31 to November 27**. October 30 stays on the chart as a reference point and contributes to neither average.
 
@@ -16,7 +16,7 @@ Each window now contains four Mondays, four Tuesdays and so on. That matters to 
 
 ## Getting the data into the dashboard
 
-During early testing on Vercel, I found myself looking at an empty dashboard. Garmin had returned no usable readings. I wanted to keep working on the charts even when the sync failed.
+![Rhuna looking up with her nose close to the camera](/projects/dog-wealth-rhuna-close.webp)During early testing on Vercel, I found myself looking at an empty dashboard. Garmin had returned no usable readings. I wanted to keep working on the charts even when the sync failed.
 
 I separated data collection from the comparison itself. When I open the app, a Node.js function on Vercel requests data from Garmin and keeps the key on the server. I can also import a JSON file that the browser reads locally. To test the interface, I can explicitly switch to demo mode. All three paths use the same calculations, and there’s no database to maintain.
 
@@ -34,7 +34,7 @@ I keep recorded zeroes and leave missing readings out of the average. Before the
 
 ## Where I look next
 
-My favorite view breaks the week down by day. If the average goes up, I can check whether my workdays changed too or whether a couple of unusually active weekends explain most of the difference.
+![Rhuna standing in the garden with a blade of grass in her mouth](/projects/dog-wealth-rhuna-garden.webp)My favorite view breaks the week down by day. If the average goes up, I can check whether my workdays changed too or whether a couple of unusually active weekends explain most of the difference.
 
 I added sleep, resting heart rate and heart rate variability to the dashboard. I read those alongside my training schedule and other commitments. My watch also counts every step I take without Rhuna, so the chart alone can’t tell me how many steps we took together.
 
@@ -68,6 +68,6 @@ Coverage matters too. Before Rhuna came home, I had 34 days of step, heart rate 
 
 ### What I want to check in three months
 
-**I’m walking more and sleeping less.** These figures alone can’t tell me whether my overall health has improved. At three, six and twelve months after Rhuna’s arrival, I want to repeat the comparison, keeping track of when I move back to my bed, how often I go outside at night and when I resume training.
+![Rhuna silhouetted against the water at sunset](/projects/dog-wealth-rhuna-sunset.webp)**I’m walking more and sleeping less.** These figures alone can’t tell me whether my overall health has improved. At three, six and twelve months after Rhuna’s arrival, I want to repeat the comparison, keeping track of when I move back to my bed, how often I go outside at night and when I resume training.
 
 Next time I open Dog Wealth, I’ll check whether I’m still averaging over nine thousand steps and whether I’ve managed to get that half hour of sleep back.

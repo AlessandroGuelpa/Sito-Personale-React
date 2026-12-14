@@ -222,6 +222,15 @@ function PostContent({
         <div className="article-body prose prose-zinc dark:prose-invert prose-lg prose-a:text-violet-700 dark:prose-a:text-violet-400 mt-10 max-w-none">
           <ReactMarkdown
             components={{
+              img: ({ node: _node, src, alt, ...props }) => (
+                <img
+                  {...props}
+                  src={src}
+                  alt={alt ?? ""}
+                  loading={src?.startsWith("/projects/dog-wealth-rhuna") && !src.endsWith("-intro.webp") ? "lazy" : undefined}
+                  decoding="async"
+                />
+              ),
               a: ({ node: _node, href, children, ...props }) => {
                 const italianArticle =
                   english && href?.startsWith(`${blogRoots.it}/`);
