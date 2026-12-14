@@ -171,9 +171,10 @@ const featured = home.match(
 assert(featured, "Home should showcase selected projects");
 assert.equal(
   (featured.match(/<article/g) || []).length,
-  4,
-  "Home should showcase 4 selected projects",
+  5,
+  "Home should showcase 5 selected projects",
 );
+assert(featured.includes('href="/blog/dog-wealth-case-study"'), "Home should link to the Dog Wealth case study");
 assert(
   home.indexOf('aria-labelledby="featured-title"') <
     home.indexOf('aria-labelledby="expertise-title"'),

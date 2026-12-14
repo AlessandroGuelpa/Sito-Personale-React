@@ -13,6 +13,14 @@ export const englishBlogMetadata: Record<
   keyof typeof translatedArticleSlugs,
   EnglishArticleMetadata
 > = {
+  "dog-wealth-case-study": {
+    title: "Dog Wealth: How Much More Do I Walk Since Rhuna Came Home?",
+    seoTitle: "Dog Wealth | Garmin Steps Before and After Getting a Dog",
+    seoDescription: "How I built a private dashboard with Garmin, JavaScript and Vercel to compare daily steps, sleep and recovery before and after my puppy came home.",
+    date: "2026-12-14",
+    excerpt: "Rhuna came home on October 30. I built a private dashboard with data from my Garmin watch to see how my daily routine changed.",
+    tags: ["Case Study", "Garmin", "JavaScript", "Node.js", "Vercel"],
+  },
   "lugre-gps-galileo-luna": {
     title: "GPS and Galileo on the Moon: What LuGRE Demonstrated",
     date: "2026-12-14",

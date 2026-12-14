@@ -12,13 +12,35 @@ export interface Project extends ProjectCopy {
   english: ProjectCopy & { title?: string };
   stack: string[];
   categories: string[];
-  cover: "mapper" | "fenix" | "launch" | "ballerini" | "portfolio" | "vehrt" | "tenstepsdown" | "rhuna";
+  cover: "mapper" | "fenix" | "launch" | "ballerini" | "portfolio" | "vehrt" | "tenstepsdown" | "rhuna" | "dog-wealth";
   featured?: boolean;
   caseStudy?: { it: string; en: string };
   links: { label: string; englishLabel: string; href: string }[];
 }
 
 export const projects: Project[] = [
+  {
+    id: "dog-wealth",
+    title: "Dog Wealth",
+    kind: "Progetto privato · Analisi dati",
+    description: "Quanto cammino in più da quando c’è Rhuna? Una dashboard che confronta i dati del mio Garmin prima e dopo il suo arrivo.",
+    problem: "Distinguere un cambiamento nelle abitudini quotidiane dall’effetto di qualche weekend particolarmente attivo.",
+    approach: "Confronto due periodi di pari durata, escludo la data di arrivo dalle medie e mostro quanti giorni sono disponibili per ogni indicatore.",
+    outcome: "Sincronizzazione Garmin all’apertura, importazione JSON locale e grafici per giorno della settimana. Le schermate mostrano dati simulati.",
+    english: {
+      kind: "Private project · Data analysis",
+      description: "How much more do I walk since Rhuna came home? A dashboard comparing Garmin readings before and after her arrival.",
+      problem: "Distinguish a change in daily habits from a few unusually active weekends.",
+      approach: "I compare two equal windows, exclude the arrival day from both averages and show how many days are available for each metric.",
+      outcome: "Garmin sync on opening, local JSON import and charts by day of the week. Screenshots use simulated data.",
+    },
+    stack: ["JavaScript", "Node.js", "Garmin API", "Vercel"],
+    categories: ["fullstack", "web"],
+    cover: "dog-wealth",
+    featured: true,
+    caseStudy: { it: "/blog/dog-wealth-case-study", en: "/en/blog/dog-wealth-case-study" },
+    links: [],
+  },
   {
     id: "rhuna-studio",
     title: "RHUNA STUDIO",

@@ -21,6 +21,62 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "dog-wealth-case-study",
+    title: "Dog Wealth, quanto cammino in più da quando c’è Rhuna?",
+    seoTitle: "Dog Wealth | Passi Garmin prima e dopo l’arrivo di Rhuna",
+    seoDescription: "Come ho costruito una dashboard privata con Garmin, JavaScript e Vercel per confrontare passi, sonno e recupero prima e dopo l’arrivo del mio cane.",
+    date: "2026-12-14",
+    category: "sviluppo-software",
+    hub: "react-frontend",
+    icon: "🐾",
+    excerpt: "Il 30 ottobre Rhuna è arrivata a casa. Per capire come sono cambiate le mie giornate ho costruito una dashboard privata con i dati del mio Garmin.",
+    tags: ["Case Study", "Garmin", "JavaScript", "Node.js", "Vercel"],
+    coverImage: "/projects/dog-wealth-dashboard.webp",
+    content: `
+Il 30 ottobre 2026 è arrivata a casa Rhuna, la mia cucciola di Pastore Belga Malinois. Da quel giorno, per uscire a fare due passi ho avuto un motivo in più. Quanto pesavano quelle uscite sul totale della settimana? Avevo già al polso un Garmin fēnix 8 e una data precisa da cui partire.
+
+Ho costruito **Dog Wealth** per rispondere a una domanda molto semplice. Da quando vivo con Rhuna, quanto cammino in più?
+
+![Dog Wealth in modalità demo con data di arrivo, intervallo di 28 giorni e selezione dei passi](/projects/dog-wealth-dashboard.webp)
+
+*La data è quella vera. Tutti i valori nelle schermate sono simulati con la modalità demo dell’app.*
+
+## Perché ho lasciato fuori il 30 ottobre
+
+Confrontare ottobre con novembre sarebbe stato comodo. Avrei però messo le prime due giornate con Rhuna nel mese che doveva rappresentare la mia vita prima di lei. E avrei confrontato due mesi con un numero diverso di giorni.
+
+Ho scelto di centrare il confronto sul giorno del suo arrivo. Con una finestra di 28 giorni, il primo periodo va dal **2 al 29 ottobre**, il secondo dal **31 ottobre al 27 novembre**. Il 30 rimane visibile sul grafico come riferimento, fuori da entrambe le medie.
+
+Così ogni periodo contiene quattro lunedì, quattro martedì e così via. Per me conta parecchio. Una giornata di lavoro e un sabato libero offrono occasioni molto diverse per stare fuori.
+
+## Il primo ostacolo era far arrivare i dati
+
+Durante le prime prove su Vercel mi sono trovato davanti a una dashboard vuota. Garmin non aveva restituito dati utilizzabili. Volevo poter continuare a lavorare sui grafici anche quando la sincronizzazione si fermava.
+
+Ho separato il modo in cui ottengo i dati dal modo in cui li confronto. All’apertura dell’app una funzione Node.js su Vercel interroga Garmin, mantenendo la chiave sul server. In alternativa posso importare un file JSON che il browser legge in locale. Per provare l’interfaccia posso scegliere esplicitamente la demo. Tutti e tre i percorsi portano allo stesso calcolo, senza un database da mantenere.
+
+![Riepilogo demo con medie, giorni disponibili e sette indicatori di movimento e recupero](/projects/dog-wealth-summary.webp)
+
+## Quanto costa uno zero di troppo
+
+Nella demo la media passa da **6.441 a 9.247 passi al giorno**. Sotto quelle cifre c’è un dettaglio che mi interessa altrettanto. Ho 26 giorni di dati su 28 prima dell’arrivo e 27 su 28 dopo.
+
+Prendiamo il primo periodo. Se dividessi i passi registrati per 28, otterrei circa 5.981 passi al giorno. Avrei abbassato la media di circa 460 passi solo perché mancano due misurazioni.
+
+Per questo tengo gli zeri registrati ed escludo le letture assenti. Per esprimere una valutazione su un indicatore richiedo almeno il 70% dei giorni in ciascun periodo. Su quattro settimane servono quindi almeno 20 giorni per parte. È una soglia che ho scelto per l’app.
+
+![Grafico giornaliero dei passi con la data di arrivo al centro, medie settimanali e confronto per giorno della settimana](/projects/dog-wealth-steps.webp)
+
+## Dove guardo dopo la media
+
+La vista che trovo più utile è quella per giorno della settimana. Se la media sale, posso controllare se sono cambiati anche i giorni lavorativi o se bastano un paio di weekend molto attivi a spiegare la differenza.
+
+Ho aggiunto anche sonno, battito a riposo e variabilità cardiaca. Li leggo insieme agli allenamenti e agli altri impegni. Il Garmin conta anche i passi che faccio senza Rhuna, quindi dal grafico da solo non posso sapere quanti ne abbia fatti con lei.
+
+Con [Rhuna Studio](/blog/rhuna-studio-case-study) ho iniziato a tenere traccia di come cresce Rhuna. Con Dog Wealth ho finito per osservare come cambiano le mie giornate.
+`,
+  },
+  {
     id: "lugre-gps-galileo-luna",
     title: "GPS e Galileo sulla Luna: che cosa ha dimostrato LuGRE",
     date: "2026-12-14",
