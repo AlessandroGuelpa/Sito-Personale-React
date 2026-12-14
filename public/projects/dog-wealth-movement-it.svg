@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="448" viewBox="0 0 480 448" font-family="Arial,sans-serif" fill="#213b31"><title>Passi al giorno</title><rect width="480" height="448" fill="#f8f6ef" rx="18"/>
+<text x="24" y="41" text-anchor="start" font-weight="700" font-size="28">Passi al giorno</text>
+<circle cx="31" cy="73" r="7" fill="#96704f"/>
+<text x="47" y="79" text-anchor="start" font-weight="400" font-size="18">Prima · 39 giorni</text>
+<circle cx="254" cy="73" r="7" fill="#24644d"/>
+<text x="270" y="79" text-anchor="start" font-weight="400" font-size="18">Dopo · 39 giorni</text>
+<text x="24" y="118" text-anchor="start" font-weight="700" font-size="20">Media giornaliera</text>
+<rect x="24" y="136" width="308.00" height="13" rx="5" fill="#e7e5dc"/>
+<rect x="24" y="136" width="145.02" height="13" rx="5" fill="#96704f"/>
+<text x="456" y="149" text-anchor="end" font-weight="600" font-size="18">5.650</text>
+<rect x="24" y="162" width="308.00" height="13" rx="5" fill="#e7e5dc"/>
+<rect x="24" y="162" width="234.77" height="13" rx="5" fill="#24644d"/>
+<text x="456" y="175" text-anchor="end" font-weight="600" font-size="18">9.147</text>
+<text x="24" y="222" text-anchor="start" font-weight="700" font-size="20">Giorni feriali</text>
+<rect x="24" y="240" width="308.00" height="13" rx="5" fill="#e7e5dc"/>
+<rect x="24" y="240" width="134.26" height="13" rx="5" fill="#96704f"/>
+<text x="456" y="253" text-anchor="end" font-weight="600" font-size="18">5.231</text>
+<rect x="24" y="266" width="308.00" height="13" rx="5" fill="#e7e5dc"/>
+<rect x="24" y="266" width="209.08" height="13" rx="5" fill="#24644d"/>
+<text x="456" y="279" text-anchor="end" font-weight="600" font-size="18">8.146</text>
+<text x="24" y="326" text-anchor="start" font-weight="700" font-size="20">Weekend</text>
+<rect x="24" y="344" width="308.00" height="13" rx="5" fill="#e7e5dc"/>
+<rect x="24" y="344" width="179.97" height="13" rx="5" fill="#96704f"/>
+<text x="456" y="357" text-anchor="end" font-weight="600" font-size="18">7.012</text>
+<rect x="24" y="370" width="308.00" height="13" rx="5" fill="#e7e5dc"/>
+<rect x="24" y="370" width="292.60" height="13" rx="5" fill="#24644d"/>
+<text x="456" y="383" text-anchor="end" font-weight="600" font-size="18">11.400</text>
+<text x="24" y="430" text-anchor="start" font-weight="400" font-size="16">Fonte • Garmin</text>
+</svg>

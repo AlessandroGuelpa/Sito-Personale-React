@@ -74,6 +74,38 @@ La vista che trovo più utile è quella per giorno della settimana. Se la media 
 Ho aggiunto anche sonno, battito a riposo e variabilità cardiaca. Li leggo insieme agli allenamenti e agli altri impegni. Il Garmin conta anche i passi che faccio senza Rhuna, quindi dal grafico da solo non posso sapere quanti ne abbia fatti con lei.
 
 Con [Rhuna Studio](/blog/rhuna-studio-case-study) ho iniziato a tenere traccia di come cresce Rhuna. Con Dog Wealth ho finito per osservare come cambiano le mie giornate.
+
+## 39 giorni dopo, la mia salute è migliorata?
+
+![Rhuna, la mia cucciola di Pastore Belga Malinois, seduta sul selciato](/projects/dog-wealth-rhuna.webp)
+
+*Rhuna, la ragione per cui ho iniziato a contare i passi. Anche quelli nel cuore della notte.*
+
+Per rispondere sono passato dalla demo ai **dati reali del mio Garmin**. Ho confrontato i 39 giorni dal 21 settembre al 29 ottobre 2026 con i 39 dal 31 ottobre all’8 dicembre. Ho escluso il giorno dell’arrivo di Rhuna, proprio come nell’esempio.
+
+La prima cosa che ho guardato è stata la colonna dei giorni feriali. Dal lunedì al venerdì passo buona parte della giornata davanti a un computer. Eppure, anche in quei giorni, sono passato da 5.231 a 8.146 passi. Sono quasi tremila passi in più in una normale giornata di lavoro.
+
+![Passi medi giornalieri prima e dopo l’arrivo di Rhuna. Totale da 5.650 a 9.147, feriali da 5.231 a 8.146, weekend da 7.012 a 11.400.](/projects/dog-wealth-movement-it.svg)
+
+Considerando anche i weekend, la media è salita del **61,9%**. La mediana è passata da 5.556 a 8.510 passi. È il dato che mi convince di più, perché anche mettendo in ordine le giornate dalla meno alla più attiva, quella al centro è cambiata parecchio.
+
+### Quello che il Garmin non sa
+
+Da ottobre ho smesso di allenarmi. Prima dell’arrivo di Rhuna il confronto include anche alcuni giorni di settembre, quindi le due finestre potrebbero contenere quantità diverse di attività sportiva. Dai passi posso dire che cammino di più. Quanto le passeggiate abbiano compensato gli allenamenti è una domanda ancora aperta.
+
+Poi ho guardato le notti. Da quando Rhuna è a casa dormo su un divano letto più scomodo del mio letto. Spesso è lei a svegliarmi perché ha bisogno di uscire. Quando rientriamo, il Garmin ha qualche passo in più da contare e io ho una notte interrotta.
+
+![Sonno medio da 6 ore e 6 minuti a 5 ore e 32 minuti, punteggio da 80 a 69, battito a riposo da 54,3 a 57,4 bpm, HRV da 53,6 a 51 ms e stress Garmin da 51 a 48.](/projects/dog-wealth-recovery-it.svg)
+
+In media ho dormito **34 minuti in meno a notte**. Il Garmin ha stimato anche il 32,8% di sonno REM in meno. Il battito a riposo è salito di 3,1 battiti al minuto, mentre lo stress stimato è sceso di tre punti. Con così tanti cambiamenti insieme, non posso isolare il peso del divano letto, dei risvegli o della pausa dagli allenamenti.
+
+Anche la copertura conta. Prima dell’arrivo avevo 34 giorni di letture per passi, battito e stress e 32 notti per sonno, punteggio e variabilità cardiaca (HRV). Dopo, avevo 39 giorni per tutti e sei gli indicatori. Ho calcolato le medie sulle sole letture disponibili.
+
+### Cosa voglio verificare fra tre mesi
+
+**Cammino di più e dormo di meno.** Per dire se la mia salute sia migliorata, questi dati da soli non bastano. A tre, sei e dodici mesi dall’arrivo di Rhuna voglio ripetere il confronto, annotando anche quando tornerò a dormire nel mio letto, quante volte uscirò di notte e quando riprenderò ad allenarmi.
+
+La prossima volta che aprirò Dog Wealth, oltre a controllare se sono rimasto sopra i novemila passi, guarderò se sono riuscito a recuperare quella mezz’ora di sonno.
 `,
   },
   {
