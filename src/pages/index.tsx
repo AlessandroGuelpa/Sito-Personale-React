@@ -21,19 +21,19 @@ const homeCopy = {
   it: {
     title: "Sviluppatore Shopify e integrazioni ERP",
     description:
-      "Sviluppo e-commerce Shopify, personalizzo temi e collego gli store ad API e gestionali. Esplora i miei progetti Shopify, React e Ruby on Rails.",
+      "Sviluppo e-commerce Shopify, personalizzo temi e collego gli store ad API e gestionali. Esplora i miei progetti Shopify, React, Node.js e Ruby on Rails.",
     role: "Sviluppatore web",
     heading: "E-commerce, interfacce e",
     accent: "integrazioni.",
     introduction: "Da 5 anni lavoro nello sviluppo web, principalmente su",
     experience:
-      "Mi occupo anche di integrazioni con API e gestionali; nei miei progetti personali sviluppo con React e Ruby on Rails.",
+      "Integro gli store con API e gestionali. Nei miei progetti personali uso React, Node.js e Ruby on Rails.",
     explore: "Esplora i progetti",
     contact: "Parliamo del tuo progetto",
     highlights: [
       "5 anni di esperienza",
       "Shopify nel lavoro",
-      "React + Rails nei progetti",
+      "React, Node.js e Rails",
     ],
     caption: "Codice nel lavoro, curiosità nel tempo libero.",
     work: "Il mio lavoro",
@@ -48,8 +48,8 @@ const homeCopy = {
         "Integrazioni tra servizi e applicazioni, con esperienza anche sul backend e con Ruby on Rails.",
       ],
       [
-        "React e TypeScript",
-        "Progetti personali per sperimentare interfacce, applicazioni e il collegamento tra frontend e API.",
+        "React, TypeScript e Node.js",
+        "Sviluppo interfacce con React e TypeScript e uso Node.js per collegare Dog Wealth e Rhuna Studio a servizi esterni.",
       ],
     ],
     integrations: "Integrazioni API",
@@ -61,20 +61,20 @@ const homeCopy = {
   en: {
     title: "Shopify Developer for Storefronts and ERP Integrations",
     description:
-      "I build Shopify storefronts, customise themes and connect stores to ERPs. Explore my Shopify tools and projects in React and Ruby on Rails.",
+      "I build Shopify storefronts, customise themes and connect stores to ERPs. Explore my Shopify tools and projects in React, Node.js and Ruby on Rails.",
     role: "Web developer",
     heading: "Shopify development and",
     accent: "ERP integrations.",
     introduction:
       "I’ve spent five years building for the web, working primarily with",
     experience:
-      "I also connect storefronts to APIs and ERP systems, and build personal projects with React and Ruby on Rails.",
+      "I also connect storefronts to APIs and ERP systems, and build personal projects with React, Node.js and Ruby on Rails.",
     explore: "Explore my projects",
     contact: "Let’s talk about your project",
     highlights: [
       "Five years in web development",
       "Shopify storefronts and themes",
-      "React and Rails projects",
+      "React, Node.js and Rails",
     ],
     caption: "I write code for work and build things out of curiosity.",
     work: "What I do",
@@ -89,8 +89,8 @@ const homeCopy = {
         "I work on connecting Shopify to external services and ERP systems, including backend development with Ruby on Rails.",
       ],
       [
-        "React and TypeScript",
-        "I use personal projects to explore how application interfaces and APIs fit together.",
+        "React, TypeScript and Node.js",
+        "I build interfaces with React and TypeScript and use Node.js to connect Dog Wealth and Rhuna Studio to external services.",
       ],
     ],
     integrations: "API integrations",
@@ -119,6 +119,7 @@ export default function IndexPage({ language }: { language: SiteLanguage }) {
           knowsAbout: [
             "Shopify",
             "React",
+            "Node.js",
             "Ruby on Rails",
             "TypeScript",
             copy.integrations,

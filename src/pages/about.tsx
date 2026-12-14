@@ -12,7 +12,7 @@ const aboutCopy = {
   it: {
     title: "Chi sono · Esperienza e competenze",
     description:
-      "Alessandro Guelpa: 5 anni nello sviluppo web, esperienza professionale Shopify e integrazioni API, progetti personali React e Rails. Percorso e curriculum.",
+      "Alessandro Guelpa, 5 anni di sviluppo web con Shopify e integrazioni API. Progetti personali con React, Node.js e Rails. Esperienza e curriculum.",
     role: "Sviluppatore web",
     integrations: "Integrazioni API",
     label: "Chi sono",
@@ -54,7 +54,7 @@ const aboutCopy = {
       "Supporto e formazione ai colleghi junior, insieme al lavoro sui progetti.",
     personal: "Nei progetti personali",
     personalDetails:
-      "Approfondisco React, TypeScript e Rails. Con Launch Tracker collego un’interfaccia per i lanci orbitali a un’API e a un database PostgreSQL.",
+      "In Dog Wealth e Rhuna Studio uso Node.js per integrare le API di Garmin e Instagram. Con Launch Tracker uso React e TypeScript per l’interfaccia e Ruby on Rails per l’API collegata a PostgreSQL.",
     projects: "Guarda i progetti",
     education: "Formazione in corso",
     degree: "Ingegneria Informatica",
@@ -76,7 +76,7 @@ const aboutCopy = {
   en: {
     title: "About · Shopify Development Experience",
     description:
-      "Meet Alessandro Guelpa, a Shopify developer at Gesca working on storefronts, API and ERP integrations. Explore his experience, education and CV.",
+      "Meet Alessandro Guelpa, a Shopify developer at Gesca. Explore his API and ERP work, personal projects with React, Node.js and Rails, and CV.",
     role: "Web developer",
     integrations: "API integrations",
     label: "About",
@@ -118,7 +118,7 @@ const aboutCopy = {
       "I mentor junior developers and help them work through technical problems alongside my project work.",
     personal: "Personal projects",
     personalDetails:
-      "I use personal projects to deepen my knowledge of React, TypeScript and Rails. Launch Tracker connects an orbital launch interface to an API and a PostgreSQL database.",
+      "I use Node.js to integrate the Garmin API in Dog Wealth and the Instagram API in Rhuna Studio. For Launch Tracker, I use React and TypeScript for the interface and Ruby on Rails for the API backed by PostgreSQL.",
     projects: "See my projects",
     education: "Currently studying",
     degree: "Computer Engineering",
@@ -163,6 +163,7 @@ export default function AboutPage({ language }: { language: SiteLanguage }) {
             knowsAbout: [
               "Shopify",
               "React",
+              "Node.js",
               "Ruby on Rails",
               "TypeScript",
               copy.integrations,

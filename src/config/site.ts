@@ -13,7 +13,7 @@ export const englishNavigation = [
 export const siteConfig = {
   name: "Alessandro Guelpa",
   description:
-    "Sviluppo web, e-commerce Shopify e integrazioni API. Progetti personali con React e Rails.",
+    "Sviluppo web, e-commerce Shopify e integrazioni API. Progetti personali con React, Node.js e Rails.",
   navItems: [
     {
       label: "Blog",

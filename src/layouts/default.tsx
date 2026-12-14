@@ -91,7 +91,7 @@ export default function DefaultLayout({
               </Link>
               <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                 {english
-                  ? "Shopify development, API and ERP integrations, and personal projects built with React and Rails."
+                  ? "Shopify development, API and ERP integrations, and personal projects built with React, Node.js and Rails."
                   : siteConfig.description}
               </p>
             </div>
