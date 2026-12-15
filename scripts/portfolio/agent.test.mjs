@@ -136,3 +136,18 @@ test("a second invalid plan stops without copying the raw output to logs", async
   );
   assert.equal(api.used, 2);
 });
+test("selects explicit final answer and rejects ambiguous output", () => {
+  const message = output(raw).output[1];
+  const response = {
+    status: "completed",
+    output: [
+      { ...message, phase: "commentary" },
+      { ...message, phase: "final_answer" },
+    ],
+  };
+  assert.deepEqual(decode(response, schema), plan);
+  assert.throws(
+    () => decode({ ...response, output: [message, message] }, schema),
+    /message count/,
+  );
+});

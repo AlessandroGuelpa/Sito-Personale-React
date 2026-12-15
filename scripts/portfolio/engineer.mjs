@@ -9,7 +9,13 @@ import {
 } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { select, propose, decode, budgetedRequest } from "./agent.mjs";
+import {
+  select,
+  propose,
+  decode,
+  budgetedRequest,
+  assertResponse,
+} from "./agent.mjs";
 import { readModernWeb, readGuidance } from "./modern-web.mjs";
 
 const read = (file) => readFileSync(file, "utf8");
@@ -51,9 +57,15 @@ export function inventory() {
     );
 }
 
-export async function ask(schema, instructions, data, request = fetch) {
+export async function ask(
+  schema,
+  instructions,
+  data,
+  request = fetch,
+  retry = false,
+) {
   const payload = JSON.stringify({
-    model: "gpt-6-luna",
+    model: retry ? "gpt-5.4-mini" : "gpt-6-luna",
     store: false,
     reasoning: { effort: "none" },
     max_output_tokens: 3200,
@@ -80,7 +92,7 @@ export async function ask(schema, instructions, data, request = fetch) {
     },
     body: payload,
   });
-  if (!response.ok) throw Error("OpenAI HTTP " + response.status);
+  await assertResponse(response);
   const result = await response.json();
   console.log("Token usati", result.usage?.total_tokens);
   return decode(result, schema);
@@ -247,6 +259,7 @@ async function main() {
             : ""),
         data,
         budget.send,
+        retry,
       ),
     );
 

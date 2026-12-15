@@ -94,3 +94,21 @@ test("rejects loss of announcements even if pagination moves focus (PR 57)", () 
     );
   preserveAccessibility(file, original, original.replace("count", "total"));
 });
+test("fallback selects a second model and reports only API error codes", async () => {
+  const request = async (_, options) => {
+    assert.equal(JSON.parse(options.body).model, "gpt-5.4-mini");
+    return Response.json(
+      {
+        error: {
+          code: "invalid_request",
+          param: "input",
+          message: "private data",
+        },
+      },
+      { status: 400 },
+    );
+  };
+  await assert.rejects(ask({}, "", {}, request, true), {
+    message: "OpenAI HTTP 400 invalid_request input",
+  });
+});

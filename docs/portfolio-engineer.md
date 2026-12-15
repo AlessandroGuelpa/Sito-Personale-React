@@ -32,7 +32,7 @@ OPENAI_API_KEY='' RUN_COUNT=1 node scripts/portfolio/engineer.mjs
 
 Tenere fuori dai commit i file temporanei generati nella radice del progetto.
 
-Le risposte JSON vengono ricomposte dai blocchi di testo di un solo messaggio e validate localmente. In caso di formato non valido, un solo nuovo tentativo per fase, sempre entro le tre chiamate totali. Se il recupero consuma il budget, la correzione automatica o il ripiego SEO possono non essere disponibili. Una seconda risposta malformata interrompe il processo senza pubblicazione.
+Le risposte JSON vengono ricomposte dai blocchi del messaggio finale e validate localmente. In caso di formato non valido, un solo nuovo tentativo per fase (GPT-5.4 mini per il recupero del piano o delle modifiche, con tariffa diversa da Luna), sempre entro le tre chiamate totali. Se il recupero consuma il budget, la correzione automatica o il ripiego SEO possono non essere disponibili. Una seconda risposta malformata interrompe il processo senza pubblicazione.
 
 ## Modern Web Guidance
 
