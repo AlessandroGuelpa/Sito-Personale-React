@@ -175,15 +175,29 @@ async function review(item, key, request) {
   return { ...decode(result, schema), usage: result.usage };
 }
 
-export async function propose(item, key, request = fetch) {
+// Shared by the model response validator and the build audit before writing.
+export function seoDescriptionIssue(description, current, existing) {
+  if (typeof description !== "string") return "invalid type";
+  if (description === current) return "unchanged description";
+  if (existing?.has(description)) return "duplicate description";
+  if (/https?:|www\.|\.\.\./i.test(description)) return "URL or ellipsis";
+  if (!/^[\p{L}\p{M}\p{N} .,!?()'’“”«»+%/:#&–—-]{85,155}[.!?]$/u.test(description))
+    return "invalid length, punctuation or characters";
+  return null;
+}
+
+export class InvalidSeoProposal extends Error {
+  constructor(issue) {
+    super("Rejected SEO response: " + issue);
+  }
+}
+
+export async function propose(item, key, request = fetch, existing = new Set()) {
   const { action, description, usage } = await review(item, key, request);
   if (action === "skip") return null;
-  if (
-    action !== "replace" ||
-    typeof description !== "string" ||
-    description === item.current ||
-    /https?:|www\.|\.\.\./i.test(description)
-  )
-    throw Error("Rejected response");
+  const issue = action === "replace"
+    ? seoDescriptionIssue(description, item.current, existing)
+    : "invalid action";
+  if (issue) throw new InvalidSeoProposal(issue);
   return { route: item.route, key: item.key, description, usage };
 }

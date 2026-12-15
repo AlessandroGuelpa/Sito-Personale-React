@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { parseArgs } from "node:util";
 import ts from "typescript";
+import { seoDescriptionIssue } from "./agent.mjs";
 
 const read = (file) => readFileSync(file, "utf8");
 const readJSON = (file) => JSON.parse(read(file));
@@ -133,13 +134,9 @@ if (verify) {
 } else if (apply) {
   const { key, route, description } = readJSON("proposal.json");
   const item = candidates.find((c) => c.key === key && c.route === route);
-  if (
-    !item ||
-    descriptions.has(description) ||
-    typeof description !== "string" ||
-    !/^[\p{L}\p{M}\p{N} .,!?()'’“”«»+%/:#&–—-]{85,155}[.!?]$/u.test(description)
-  )
-    throw Error("Invalid proposal");
+  if (!item) throw Error("Invalid proposal: candidate no longer matches audit");
+  const issue = seoDescriptionIssue(description, item.current, descriptions);
+  if (issue) throw Error("Invalid proposal: " + issue);
   const { file, offset } = item;
   const source = read(file);
   const indent = source.slice(source.lastIndexOf("\n", offset) + 1, offset);
@@ -158,6 +155,7 @@ if (verify) {
     pages: pages.size,
     brokenLinks: [...broken],
     largeImages: Object.fromEntries(large),
+    existingDescriptions: [...descriptions.keys()],
     candidates: candidates.map(({ file, offset, ...c }) => c),
   };
   writeFileSync("audit.json", JSON.stringify(report, null, 2));

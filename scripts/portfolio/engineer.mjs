@@ -15,6 +15,7 @@ import {
   decode,
   budgetedRequest,
   assertResponse,
+  InvalidSeoProposal,
 } from "./agent.mjs";
 import { readModernWeb, readGuidance } from "./modern-web.mjs";
 
@@ -355,12 +356,21 @@ async function main() {
   if (repair) throw Error("Correzione non disponibile");
   if (context.task || env.MODE === "code")
     return announce("Nessuna modifica tecnica motivata");
-  const item = select(json("audit.json"), pulls, runs, day, manual);
+  const seoReport = json("audit.json");
+  const item = select(seoReport, pulls, runs, day, manual);
   if (typeof item === "string") return announce(item);
   if (budget.used >= 3) return announce("Limite API raggiunto, SEO rinviata");
-  const proposal = await budget.run("seo", () =>
-    propose(item, env.OPENAI_API_KEY, budget.send),
-  );
+  if (!Array.isArray(seoReport.existingDescriptions))
+    return announce("SEO rinviata: inventario descrizioni non disponibile");
+  let proposal;
+  try {
+    proposal = await budget.run("seo", () =>
+      propose(item, env.OPENAI_API_KEY, budget.send, new Set(seoReport.existingDescriptions)),
+    );
+  } catch (error) {
+    if (!(error instanceof InvalidSeoProposal)) throw error;
+    return announce("Proposta SEO scartata prima della modifica: " + error.message);
+  }
   if (!proposal) return announce("Nessun intervento SEO");
   save("proposal.json", proposal);
   execFileSync(process.execPath, ["scripts/portfolio/audit.mjs", "--apply"], {

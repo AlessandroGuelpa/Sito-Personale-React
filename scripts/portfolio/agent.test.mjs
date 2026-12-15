@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { select, propose } from "./agent.mjs";
+import { select, propose, seoDescriptionIssue, InvalidSeoProposal } from "./agent.mjs";
 const day = "2026-12-14";
 const item = { route: "/blog/example", key: "abc", current: "Demo…" };
 const report = { candidates: [item] };
@@ -150,4 +150,37 @@ test("selects explicit final answer and rejects ambiguous output", () => {
     () => decode({ ...response, output: [message, message] }, schema),
     /message count/,
   );
+});
+
+test("SEO validation agrees with audit and rejects invalid descriptions before writing", async () => {
+  const valid = "Una guida pratica alla progettazione di componenti React accessibili, riutilizzabili e compatibili con i browser moderni.";
+  const invalid = [
+    ["Troppo breve.", "invalid length, punctuation or characters"],
+    ["a".repeat(160) + ".", "invalid length, punctuation or characters"],
+    [valid.slice(0, -1) + ";.", "invalid length, punctuation or characters"],
+    [valid.slice(0, -1) + " ✅.", "invalid length, punctuation or characters"],
+    [valid.slice(0, -1) + "...", "URL or ellipsis"],
+    [valid.slice(0, -1) + " https://example.org.", "URL or ellipsis"],
+    [valid.slice(0, -1), "invalid length, punctuation or characters"],
+  ];
+  for (const [description, issue] of invalid) {
+    assert.equal(seoDescriptionIssue(description, item.current, new Set()), issue);
+    await assert.rejects(
+      propose(item, "test", mock({ action: "replace", description })),
+      (error) => error instanceof InvalidSeoProposal && error.message.endsWith(issue),
+    );
+  }
+  assert.equal(seoDescriptionIssue(valid, item.current, new Set()), null);
+  const existing = new Set([valid]);
+  assert.equal(seoDescriptionIssue(valid, item.current, existing), "duplicate description");
+  assert.equal(seoDescriptionIssue(valid, item.current, new Map([[valid, 1]])), "duplicate description");
+  assert.equal(seoDescriptionIssue(valid, valid, new Set()), "unchanged description");
+  await assert.rejects(
+    propose(item, "test", mock({ action: "replace", description: valid }), existing),
+    /duplicate description/,
+  );
+  const proposal = await propose(item, "test", mock({ action: "replace", description: valid }));
+  assert.equal(proposal.description, valid);
+  assert.equal(proposal.route, item.route);
+  assert.equal(proposal.key, item.key);
 });
