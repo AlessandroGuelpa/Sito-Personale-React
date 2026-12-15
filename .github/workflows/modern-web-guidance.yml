@@ -2,6 +2,10 @@ name: Modern Web Guidance
 on:
   workflow_call:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/modern-web-guidance.yml"
   pull_request:
     paths:
       - ".github/workflows/modern-web-guidance.yml"
