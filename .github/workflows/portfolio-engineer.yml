@@ -4,7 +4,8 @@ on:
     branches: [main]
     paths: ["scripts/portfolio/**", ".github/workflows/portfolio-*.yml"]
   schedule:
-    - cron: "17 5 * * *"
+    - cron: "17 5 * * 1"
+    - cron: "17 5 * * 0,2-6"
   workflow_dispatch:
     inputs:
       audit_only:
@@ -26,8 +27,16 @@ concurrency:
 permissions:
   contents: read
 jobs:
+  modern_web:
+    if: >-
+      github.ref == 'refs/heads/main' && github.run_attempt == 1 &&
+      (github.event_name != 'schedule' || github.event.schedule == '17 5 * * 1')
+    uses: ./.github/workflows/modern-web-guidance.yml
+    permissions:
+      contents: read
   plan:
-    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    needs: modern_web
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -58,6 +67,13 @@ jobs:
           name: portfolio-audit
           path: audit.json
           retention-days: 30
+      - name: Download optional Modern Web Guidance report
+        if: needs.modern_web.result == 'success'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: modern-web-guidance
+          path: mwg-report
       - id: history
         env:
           GH_TOKEN: ${{ github.token }}
