@@ -53,7 +53,7 @@ export function ArticleCodeBlock({
     <div className="article-code-block">
       <div className="article-code-toolbar not-prose">
         <span>{labels.label}</span>
-        <button disabled={status === "copying"} type="button" onClick={copy}>
+        <button type="button" onClick={copy}>
           {status === "copied" ? labels.copied : labels.copy}
         </button>
       </div>
