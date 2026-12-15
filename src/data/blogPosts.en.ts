@@ -18,6 +18,7 @@ export const englishBlogMetadata: Record<
     seoTitle: "Dog Wealth | Garmin Steps Before and After Getting a Dog",
     seoDescription: "How I built a private dashboard with Garmin, JavaScript and Vercel to compare daily steps, sleep and recovery before and after my puppy came home.",
     date: "2026-12-14",
+    updatedAt: "2026-12-15",
     excerpt: "Rhuna came home on October 30. I built a private dashboard with data from my Garmin watch to see how my daily routine changed.",
     tags: ["Case Study", "Garmin", "JavaScript", "Node.js", "Vercel"],
   },
@@ -62,6 +63,7 @@ export const englishBlogMetadata: Record<
     "seoTitle": "RHUNA STUDIO: AI-Assisted Instagram Publishing",
     "seoDescription": "A full-stack case study on private media, ChatGPT-assisted review, Supabase, Vercel Cron and the Meta Graph API, with no paid AI API calls.",
     "date": "2026-11-30",
+    updatedAt: "2026-12-15",
     "excerpt": "A full-stack case study: private media, structured AI review, human approval and Instagram publishing through a serverless queue.",
     "tags": [
       "Case Study",

@@ -6,6 +6,12 @@ I built **Dog Wealth** to answer one question. How much more do I walk now that 
 
 *The arrival date is real. All readings in these screenshots come from the app’s demo mode. The interface is in Italian.*
 
+## Try the demo and explore the source code
+
+The public version preserves the original dashboard, charts and date comparisons, with a Node.js endpoint on Vercel generating synthetic metrics. It does not connect to Garmin or expose my personal readings. The original app remains private; the demo source is available on GitHub.
+
+**[Live demo](https://dog-wealth-demo.vercel.app/) · [Source code on GitHub](https://github.com/AlessandroGuelpa/dog-wealth-demo)**
+
 ## Why I left October 30 out
 
 ![Rhuna sniffing the ground in a blue harness and orange leash](/projects/dog-wealth-rhuna-walk.webp)Comparing October with November would have been easy. It would also have put my first two days with Rhuna into the month representing life before her. The two months even have different lengths.

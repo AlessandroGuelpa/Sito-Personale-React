@@ -4,6 +4,12 @@ The result is a private full-stack application built with JavaScript, Node.js, S
 
 ![Rhuna Studio dashboard with a weekly calendar and sample posts](/projects/rhuna-studio-dashboard.webp)
 
+## Try the demo and explore the source code
+
+The public demo reproduces the media library, caption editor, calendar, planner, reviews and analytics using a simulated Node.js backend on Vercel. It does not connect to Meta, Supabase or OpenAI and cannot publish real posts. Browser state is temporary and resets when the page reloads. The public repository contains the demo implementation, not the private production environment.
+
+**[Live demo](https://rhuna-studio-demo.vercel.app/) · [Source code on GitHub](https://github.com/AlessandroGuelpa/rhuna-studio-demo)**
+
 ## Goals and constraints
 
 The application needed to work on desktop and mobile, keep photographs private before approval and reduce the number of steps between different tools. Another constraint was to avoid new subscriptions or paid AI API calls.
@@ -54,4 +60,4 @@ The MVP uses free infrastructure tiers and an existing ChatGPT subscription, wit
 
 Next steps include a persistent execution history, reconciliation of uncertain outcomes, controlled recovery attempts and measuring the time actually saved.
 
-RHUNA STUDIO remains a private project. This case study documents technical decisions and trade-offs without exposing credentials, source code or private photographs. Return to the [project card](/en/projects#rhuna-studio) for its technology stack and the other portfolio projects.
+RHUNA STUDIO remains a private project. This case study documents technical decisions and trade-offs without exposing credentials, private production source code or private photographs. Return to the [project card](/en/projects#rhuna-studio) for its technology stack and the other portfolio projects.

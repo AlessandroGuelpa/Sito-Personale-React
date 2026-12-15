@@ -26,6 +26,7 @@ export const blogPosts: BlogPost[] = [
     seoTitle: "Dog Wealth | Passi Garmin prima e dopo l’arrivo di Rhuna",
     seoDescription: "Come ho costruito una dashboard privata con Garmin, JavaScript e Vercel per confrontare passi, sonno e recupero prima e dopo l’arrivo del mio cane.",
     date: "2026-12-14",
+    updatedAt: "2026-12-15",
     category: "sviluppo-software",
     hub: "react-frontend",
     icon: "🐾",
@@ -40,6 +41,13 @@ Ho costruito **Dog Wealth** per rispondere a una domanda molto semplice. Da quan
 ![Dog Wealth in modalità demo con data di arrivo, intervallo di 28 giorni e selezione dei passi](/projects/dog-wealth-dashboard.webp)
 
 *La data è quella vera. Tutti i valori nelle schermate sono simulati con la modalità demo dell’app.*
+
+
+## Prova la demo e consulta il codice
+
+Ho reso disponibile una versione pubblica della dashboard: mantiene i grafici, il confronto temporale e la sincronizzazione tramite un endpoint Node.js su Vercel. Il backend genera metriche sintetiche, senza collegarsi a Garmin o esporre i miei dati personali. Il codice della demo è consultabile su GitHub; l’app originale resta privata.
+
+**[Prova la demo live](https://dog-wealth-demo.vercel.app/) · [Codice sorgente su GitHub](https://github.com/AlessandroGuelpa/dog-wealth-demo)**
 
 ## Perché ho lasciato fuori il 30 ottobre
 
@@ -453,6 +461,7 @@ Fai chiamare alla toolbar un metodo come \`selectAll()\`. Così puoi cambiare il
     seoTitle: "RHUNA STUDIO: automazione Instagram con AI e serverless",
     seoDescription: "Case study di RHUNA STUDIO: workflow editoriale con ChatGPT, Supabase, Vercel Cron e Meta Graph API, senza nuove API AI a pagamento.",
     date: "2026-11-30",
+    updatedAt: "2026-12-15",
     category: "sviluppo-software",
     hub: "react-frontend",
     icon: "💻",
@@ -465,6 +474,13 @@ RHUNA STUDIO nasce da un'esigenza concreta: documentare la crescita, l'educazion
 Il risultato è una piattaforma privata full-stack sviluppata con JavaScript, Node.js, Supabase e Vercel, integrata con ChatGPT e Meta Graph API. La prima pubblicazione sul profilo è stata confermata il 30 novembre 2026.
 
 ![Piano editoriale di Rhuna Studio con calendario settimanale e pubblicazioni di esempio](/projects/rhuna-studio-dashboard.webp)
+
+
+## Prova la demo e consulta il codice
+
+La demo pubblica riproduce l’archivio, l’editor, il calendario, il planner, le valutazioni e le statistiche con un backend Node.js su Vercel. Non usa le credenziali dell’app originale, non chiama Meta, Supabase o OpenAI e non pubblica contenuti reali. Lo stato è temporaneo nel browser e viene ripristinato al ricaricamento. Il repository pubblico contiene il codice della demo, non quello dell’ambiente privato.
+
+**[Prova la demo live](https://rhuna-studio-demo.vercel.app/) · [Codice sorgente su GitHub](https://github.com/AlessandroGuelpa/rhuna-studio-demo)**
 
 ## Obiettivi e vincoli
 
@@ -516,7 +532,7 @@ Per l'MVP sono stati utilizzati i piani gratuiti dell'infrastruttura e un abbona
 
 I prossimi passi sono il registro persistente delle esecuzioni, la riconciliazione degli esiti incerti, la gestione controllata dei tentativi di recupero e la misurazione del tempo realmente risparmiato.
 
-RHUNA STUDIO rimane un progetto privato. Questo caso studio documenta le scelte tecniche e i compromessi, senza esporre credenziali, sorgente o fotografie riservate. Torna alla [scheda progetto](/project#rhuna-studio) per consultare lo stack e gli altri lavori del portfolio.
+RHUNA STUDIO rimane un progetto privato. Questo caso studio documenta le scelte tecniche e i compromessi, senza esporre credenziali, sorgente dell’ambiente privato o fotografie riservate. Torna alla [scheda progetto](/project#rhuna-studio) per consultare lo stack e gli altri lavori del portfolio.
 `,
   },
   {
