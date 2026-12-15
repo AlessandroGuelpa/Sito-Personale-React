@@ -13,7 +13,7 @@ permissions:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     env:
       DISABLE_TELEMETRY: "1"
       MWG_VERSION: "1.0.3"
@@ -24,6 +24,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - name: Install locked project dependencies (including TypeScript)
+        run: npm ci --include=dev
       - name: Test guidance context and agent guards
         run: node --test scripts/portfolio/*.test.mjs
       - name: Scan source and retrieve relevant guidance
