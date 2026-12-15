@@ -9,7 +9,7 @@ import {
 } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { select, propose, parseResponse } from "./agent.mjs";
+import { select, propose, decode, budgetedRequest } from "./agent.mjs";
 
 const read = (file) => readFileSync(file, "utf8");
 const json = (file) => JSON.parse(read(file));
@@ -81,13 +81,8 @@ export async function ask(schema, instructions, data, request = fetch) {
   });
   if (!response.ok) throw Error("OpenAI HTTP " + response.status);
   const result = await response.json();
-  if (result.status !== "completed") throw Error("Risposta incompleta");
-  const text = result.output
-    .find((x) => x.type === "message")
-    ?.content.find((x) => x.type === "output_text");
-  if (!text) throw Error("Risposta assente");
   console.log("Token usati", result.usage?.total_tokens);
-  return parseResponse(text.text);
+  return decode(result, schema);
 }
 
 // Resolve all edits against the same immutable originals before touching disk.
@@ -239,9 +234,26 @@ async function main() {
   if (stop) return announce(stop);
   if (!env.OPENAI_API_KEY) return announce("Solo audit. Nessuna chiamata API.");
   const files = inventory();
-  let context;
+  let context = repair ? json("context.json") : {};
+  const budget = budgetedRequest(repair ? context.calls : 0);
+  const generate = (stage, schema, instructions, data) =>
+    budget.run(stage, (retry) =>
+      ask(
+        schema,
+        instructions +
+          (retry
+            ? " Return exactly one JSON object matching the schema. No formatting, delimiters or extra text."
+            : ""),
+        data,
+        budget.send,
+      ),
+    );
+
   if (repair) {
-    context = json("context.json");
+    if (budget.used >= 3)
+      throw Error(
+        "Budget esaurito dopo il recupero JSON. Nessuna pubblicazione.",
+      );
     context.diagnostics = read("failure.txt").slice(-4200);
   } else {
     const report = json("audit.json");
@@ -270,7 +282,8 @@ async function main() {
         )
         ?.slice(0, 9),
     }));
-    const plan = await ask(
+    const plan = await generate(
+      "plan",
       planSchema,
       "Prioritize one useful frontend intervention. When given a task, focus exclusively on it within scope. Otherwise explore likely interaction bugs, accessibility, performance, small functional UX improvements or maintainability. Vary focus based on date and PR history, avoid repeating closed work. Choose 1 to 4 exact catalogue paths (under 34000 bytes combined) to inspect together. No meta descriptions. Empty files if impossible.",
       {
@@ -298,7 +311,8 @@ async function main() {
       sources[file] = read(file);
   }
   if (Object.keys(sources).length) {
-    const proposal = await ask(
+    const proposal = await generate(
+      "edit",
       editSchema,
       "Inspect the supplied originals. Implement ONE justified change with precise before/after string edits. If repairing, use the failed attempt and diagnostics but provide the complete corrected patch AGAINST ORIGINALS. Before must match exactly once including indentation, use short disjoint substrings (>=5 nonblank characters). Max 10 edits, 3 files, 140 changed lines. Preserve existing accessibility attributes, live regions and keyboard handlers across ALL interactions. Never remove accessibility features based on speculative duplicate announcements. Preserve bilingual IT/EN, SSR, keyboard use and responsive layout. No new URLs, network, dynamic code, HTML injection, new packages or test changes. Explain observed evidence, user impact and a reproducible manual check. Never claim tests ran. If evidence is insufficient or work is already done return empty edits.",
       { ...context, sources },
@@ -312,6 +326,7 @@ async function main() {
         focus: context.focus,
         files: Object.keys(sources),
         previous: proposal.edits,
+        calls: budget.used,
       });
       return finish("code", proposal, history);
     }
@@ -321,7 +336,10 @@ async function main() {
     return announce("Nessuna modifica tecnica motivata");
   const item = select(json("audit.json"), pulls, runs, day, manual);
   if (typeof item === "string") return announce(item);
-  const proposal = await propose(item, env.OPENAI_API_KEY);
+  if (budget.used >= 3) return announce("Limite API raggiunto, SEO rinviata");
+  const proposal = await budget.run("seo", () =>
+    propose(item, env.OPENAI_API_KEY, budget.send),
+  );
   if (!proposal) return announce("Nessun intervento SEO");
   save("proposal.json", proposal);
   execFileSync(process.execPath, ["scripts/portfolio/audit.mjs", "--apply"], {

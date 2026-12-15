@@ -1,17 +1,95 @@
+export class InvalidResponse extends Error {
+  constructor(reason) {
+    super("Invalid structured response: " + reason);
+  }
+}
+
+// Only accept complete wrappers. Never salvage fragments from prose or log source text.
 export function parseResponse(raw) {
-  // Some responses include the end-of-JSON delimiter after the object.
+  if (typeof raw !== "string") throw new InvalidResponse("missing text");
   const text = raw
     .trim()
-    .replace(/<\/\|json\|>$/, "")
+    .replace(/<\/\|json\|>\s*$/i, "")
     .trim();
+  const wrapped =
+    /^(?:```(?:json)?\s*\n([\s\S]*?)\n```|<\|json\|>([\s\S]*))$/i.exec(text);
+  let value;
   try {
-    const value = JSON.parse(text);
-    if (value && typeof value === "object" && !Array.isArray(value))
-      return value;
+    value = JSON.parse(wrapped ? (wrapped[1] ?? wrapped[2]) : text);
   } catch {
-    // Never echo model output (potentially containing source code) into CI logs.
+    throw new InvalidResponse("malformed JSON");
   }
-  throw Error("Invalid structured response");
+  if (!value || typeof value !== "object" || Array.isArray(value))
+    throw new InvalidResponse("expected object");
+  return value;
+}
+
+// Validate the subset used by the three closed schemas in this workflow.
+function matches(value, schema) {
+  if (schema.type === "string")
+    return (
+      typeof value === "string" && (!schema.enum || schema.enum.includes(value))
+    );
+  if (schema.type === "array")
+    return (
+      Array.isArray(value) && value.every((item) => matches(item, schema.items))
+    );
+  if (
+    schema.type !== "object" ||
+    !value ||
+    typeof value !== "object" ||
+    Array.isArray(value)
+  )
+    return false;
+  const keys = Object.keys(schema.properties);
+  return (
+    Object.keys(value).length === keys.length &&
+    keys.every(
+      (k) => Object.hasOwn(value, k) && matches(value[k], schema.properties[k]),
+    )
+  );
+}
+
+export function decode(result, schema) {
+  if (result.status !== "completed") throw Error("Incomplete response");
+  const messages = result.output?.filter((o) => o.type === "message") ?? [];
+  if (messages.some((m) => m.content?.some((c) => c.type === "refusal")))
+    throw Error("Model refused request");
+  if (messages.length !== 1) throw new InvalidResponse("expected one message");
+  const parts = messages[0].content;
+  if (
+    !Array.isArray(parts) ||
+    !parts.length ||
+    parts.some((c) => c.type !== "output_text" || typeof c.text !== "string")
+  )
+    throw new InvalidResponse("missing output text");
+  const value = parseResponse(parts.map((c) => c.text).join(""));
+  if (!matches(value, schema)) throw new InvalidResponse("schema mismatch");
+  return value;
+}
+
+export function budgetedRequest(used = 0, request = fetch) {
+  if (!Number.isInteger(used) || used < 0 || used > 3)
+    throw Error("Invalid API count");
+  return {
+    get used() {
+      return used;
+    },
+    async send(...args) {
+      if (used >= 3) throw Error("API call limit reached");
+      used++;
+      return request(...args);
+    },
+    async run(stage, call) {
+      try {
+        return await call(false);
+      } catch (error) {
+        if (!(error instanceof InvalidResponse) || used >= 3) throw error;
+        console.warn(stage + " · " + error.message + " · nuovo tentativo");
+        return call(true);
+      }
+    },
+  };
 }
 
 export function select(report, pulls, runs, day, manual = false) {
@@ -77,12 +155,7 @@ async function review(item, key, request) {
   });
   if (!response.ok) throw Error("OpenAI HTTP " + response.status);
   const result = await response.json();
-  if (result.status !== "completed") throw Error("Incomplete response");
-  const content = result.output
-    .find((o) => o.type === "message")
-    ?.content.find((c) => c.type === "output_text");
-  if (!content) throw Error("No structured response");
-  return { ...parseResponse(content.text), usage: result.usage };
+  return { ...decode(result, schema), usage: result.usage };
 }
 
 export async function propose(item, key, request = fetch) {

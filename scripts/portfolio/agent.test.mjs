@@ -33,7 +33,10 @@ const mock = (data) => async (_, opts) => {
   });
 };
 test("skip, invalid output and HTTP errors", async () => {
-  assert.equal(await propose(item, "test", mock({ action: "skip" })), null);
+  assert.equal(
+    await propose(item, "test", mock({ action: "skip", description: "" })),
+    null,
+  );
   await assert.rejects(
     propose(
       item,
@@ -47,10 +50,89 @@ test("skip, invalid output and HTTP errors", async () => {
   );
 });
 test("model cannot choose target", async () => {
-  const result = await propose(
-    item,
-    "test",
-    mock({ action: "replace", description: "Test.", route: "/other" }),
+  await assert.rejects(
+    propose(
+      item,
+      "test",
+      mock({ action: "replace", description: "Test.", route: "/other" }),
+    ),
+    /schema mismatch/,
   );
-  assert.equal(result.route, item.route);
+});
+
+import { budgetedRequest, decode } from "./agent.mjs";
+const schema = {
+  type: "object",
+  properties: {
+    focus: { type: "string" },
+    files: { type: "array", items: { type: "string" } },
+  },
+};
+const output = (...parts) => ({
+  status: "completed",
+  output: [
+    { type: "reasoning" },
+    {
+      type: "message",
+      content: parts.map((text) => ({ type: "output_text", text })),
+    },
+  ],
+});
+const plan = { focus: "UI", files: ["src/pages/index.tsx"] };
+const raw = JSON.stringify(plan);
+test("split content, JSON fences and end tokens", () => {
+  for (const text of [
+    raw,
+    "```json\n" + raw + "\n```",
+    "<|json|>" + raw + "</|json|>",
+  ])
+    assert.deepEqual(
+      decode(output(text.slice(0, 9), text.slice(9)), schema),
+      plan,
+    );
+  for (const text of [
+    raw + raw,
+    "secret " + raw,
+    '{"focus":"UI","files":[1]}',
+    '{"files":[]}',
+  ])
+    assert.throws(
+      () => decode(output(text), schema),
+      /Invalid structured response/,
+    );
+});
+test("retry malformed plan within shared budget, never retry refusal or HTTP error", async () => {
+  const api = budgetedRequest(0, async (text) => output(text));
+  assert.deepEqual(
+    await api.run("plan", async (retry) =>
+      decode(await api.send(retry ? raw : "bad"), schema),
+    ),
+    plan,
+  );
+  assert.equal(api.used, 2);
+  await assert.rejects(
+    api.run("edit", async () => decode(await api.send("bad"), schema)),
+    /malformed/,
+  );
+  assert.equal(api.used, 3);
+  await assert.rejects(budgetedRequest(api.used).send(), /limit/);
+  for (const err of ["Model refused request", "OpenAI HTTP 429"]) {
+    let attempts = 0;
+    await assert.rejects(
+      budgetedRequest().run("plan", async () => {
+        attempts++;
+        throw Error(err);
+      }),
+      new RegExp(err),
+    );
+    assert.equal(attempts, 1);
+  }
+});
+test("a second invalid plan stops without copying the raw output to logs", async () => {
+  const api = budgetedRequest(0, async () => output("sensitive"));
+  await assert.rejects(
+    api.run("plan", async () => decode(await api.send(), schema)),
+    (e) => !e.message.includes("sensitive"),
+  );
+  assert.equal(api.used, 2);
 });
