@@ -55,8 +55,16 @@ export function decode(result, schema) {
   const messages = result.output?.filter((o) => o.type === "message") ?? [];
   if (messages.some((m) => m.content?.some((c) => c.type === "refusal")))
     throw Error("Model refused request");
-  if (messages.length !== 1) throw new InvalidResponse("expected one message");
-  const parts = messages[0].content;
+  const finals = messages.filter((m) => m.phase === "final_answer");
+  const candidates = finals.length
+    ? finals
+    : messages.filter((m) => m.phase !== "commentary");
+  if (candidates.length !== 1) {
+    throw new InvalidResponse(
+      "message count " + messages.length + ", candidates " + candidates.length,
+    );
+  }
+  const parts = candidates[0].content;
   if (
     !Array.isArray(parts) ||
     !parts.length ||
@@ -66,6 +74,15 @@ export function decode(result, schema) {
   const value = parseResponse(parts.map((c) => c.text).join(""));
   if (!matches(value, schema)) throw new InvalidResponse("schema mismatch");
   return value;
+}
+
+export async function assertResponse(response) {
+  if (response.ok) return;
+  const detail = (await response.json().catch(() => null))?.error;
+  const code = [detail?.code, detail?.param]
+    .filter((s) => typeof s === "string" && /^[a-zA-Z0-9._]{1,60}$/.test(s))
+    .join(" ");
+  throw Error(("OpenAI HTTP " + response.status + " " + code).trim());
 }
 
 export function budgetedRequest(used = 0, request = fetch) {
@@ -153,7 +170,7 @@ async function review(item, key, request) {
     redirect: "error",
     signal: AbortSignal.timeout(60000),
   });
-  if (!response.ok) throw Error("OpenAI HTTP " + response.status);
+  await assertResponse(response);
   const result = await response.json();
   return { ...decode(result, schema), usage: result.usage };
 }
