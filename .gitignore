@@ -28,3 +28,6 @@ playwright-report
 pnpm-lock.yaml
 yarn.lock
 bun.lockb
+
+# Local Claude Code worktrees (never commit nested Git repositories)
+/.claude/worktrees/
