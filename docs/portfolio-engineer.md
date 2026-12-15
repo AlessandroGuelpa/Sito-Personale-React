@@ -33,3 +33,11 @@ OPENAI_API_KEY='' RUN_COUNT=1 node scripts/portfolio/engineer.mjs
 Tenere fuori dai commit i file temporanei generati nella radice del progetto.
 
 Le risposte JSON vengono ricomposte dai blocchi del messaggio finale e validate localmente. In caso di formato non valido, un solo nuovo tentativo per fase (GPT-5.4 mini per il recupero del piano o delle modifiche, con tariffa diversa da Luna), sempre entro le tre chiamate totali. Se il recupero consuma il budget, la correzione automatica o il ripiego SEO possono non essere disponibili. Una seconda risposta malformata interrompe il processo senza pubblicazione.
+
+## Modern Web Guidance
+
+Il lunedì alle 05:17 UTC e negli avvii manuali (o push che attivano Portfolio Engineer), il job separato Modern Web Guidance usa Node 22 e la CLI ufficiale `modern-web-guidance@1.0.3` con telemetria disabilitata. Non riceve chiavi OpenAI né permessi di scrittura. Il workflow autonomo Modern Web Guidance può essere lanciato manualmente per ottenere il solo report, senza AI. Le PR che modificano l'integrazione eseguono i test Node e la scansione senza pubblicare proposte.
+
+Il report JSON e le guide recuperate per al massimo tre gruppi di rilevazioni sono disponibili nell'artefatto modern-web-guidance per 30 giorni. I risultati sono candidati: la scansione deterministica copre solo un sottoinsieme del catalogo. L'agente usa solo candidati nei file ammessi, con limite di contesto e rubriche keep/drop; per una modernizzazione richiede una guida completa pertinente, preserva fallback e compatibilità e passa gli stessi controlli di prima. Se mancano report o guide, l'audit e l'agente esistente restano disponibili, senza forzare modernizzazioni. Gli altri giorni non viene eseguita la scansione pianificata. Nessuna chiamata OpenAI extra, nessuna dipendenza runtime e nessun cambio al piano Vercel. Il costo in token per le guide incluse può aumentare entro il limite esistente. Aggiornare la versione CLI esplicitamente dopo verifica.
+
+Guide di riferimento: https://developer.chrome.com/docs/modern-web-guidance (Google Chrome e contributori, CC-BY 4.0).

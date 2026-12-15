@@ -1,0 +1,53 @@
+name: Modern Web Guidance
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/modern-web-guidance.yml"
+      - ".github/workflows/portfolio-engineer.yml"
+      - "scripts/portfolio/modern-web*.mjs"
+      - "scripts/portfolio/engineer.mjs"
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      DISABLE_TELEMETRY: "1"
+      MWG_VERSION: "1.0.3"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test guidance context and agent guards
+        run: node --test scripts/portfolio/*.test.mjs
+      - name: Scan source and retrieve relevant guidance
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p mwg-report/guides
+          npx --yes "modern-web-guidance@$MWG_VERSION" legacy-scan . --json > mwg-report/scan.json
+          jq -e '(.error | not) and (.totalFindings | type == "number") and (.guides | type == "array")' mwg-report/scan.json > /dev/null
+          jq -r '.guides | sort_by(-.count) | .[:3][] | .guideId' mwg-report/scan.json > mwg-report/guide-ids.txt
+          while IFS= read -r id; do
+            [[ "$id" =~ ^[a-z0-9][a-z0-9-]{0,100}$ ]] || continue
+            if ! npx --yes --offline "modern-web-guidance@$MWG_VERSION" retrieve "$id" > "mwg-report/guides/$id.txt"; then
+              rm -f "mwg-report/guides/$id.txt"
+              echo "::warning::Could not retrieve a Modern Web Guidance guide"
+            fi
+          done < mwg-report/guide-ids.txt
+          {
+            echo "## Modern Web Guidance $MWG_VERSION"
+            jq -r '"Provisional findings: \(.totalFindings) | Files scanned: \(.scannedFileCount // "unknown") | Guides: \(.guides | length)"' mwg-report/scan.json
+            echo "Candidates are not confirmed defects; verify rubric and browser compatibility."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: modern-web-guidance
+          path: mwg-report/
+          retention-days: 30
