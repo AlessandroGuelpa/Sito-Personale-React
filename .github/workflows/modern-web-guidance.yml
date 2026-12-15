@@ -24,7 +24,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Scan tracked source and retrieve relevant guidance
+      - name: Test guidance context and agent guards
+        run: node --test scripts/portfolio/*.test.mjs
+      - name: Scan source and retrieve relevant guidance
         shell: bash
         run: |
           set -euo pipefail
