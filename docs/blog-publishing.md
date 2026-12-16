@@ -26,10 +26,13 @@ precedente non è una fonte aggiornata né un prerequisito del processo.
 
 1. Leggere il prossimo tema e tutti i titoli; approfondire i testi affini per
    evitare ripetizioni. La rotazione è ingegneria, coding, spazio/Artemis,
-   salvaguardia del pianeta, poi di nuovo ingegneria.
+   salvaguardia del pianeta, poi di nuovo ingegneria. Il taglio deve restare
+   coerente con il portfolio: niente guide di idraulica domestica, WC, cassette
+   di scarico o riparazioni domestiche analoghe.
 2. Controllare il registro per la data odierna in `Europe/Rome`: se esiste già
    una voce `programmata`, verificare entrambe le versioni del relativo articolo e terminare senza
-   duplicare il contenuto o avanzare il prossimo tema.
+   duplicare il contenuto o avanzare il prossimo tema. Se la voce è `ritirata`,
+   non rigenerare l’articolo né avanzare la rotazione.
 3. Per guide e approfondimenti, puntare a 500–800 parole di testo editoriale,
    esclusi codice e fonti. Rispondere presto alla domanda principale e sviluppare
    un esempio completo con dati o input, passaggi e risultato atteso. Quando

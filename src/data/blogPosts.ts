@@ -21,46 +21,6 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
-    id: "cassetta-wc-ricarica-da-sola",
-    title: "Perché la cassetta del WC si ricarica da sola",
-    date: "2026-12-16",
-    category: "ambiente",
-    hub: "scienza-passioni",
-    icon: "💧",
-    excerpt: "Distingui un problema al troppo pieno da una perdita allo scarico seguendo il livello della cassetta prima e dopo aver chiuso il rubinetto di carico.",
-    tags: ["Acqua", "Perdite domestiche", "Risparmio idrico", "WC"],
-    content: `
-Se la cassetta del WC si ricarica da sola, osserva il livello dell’acqua rispetto al troppo pieno. Se l’acqua continua a salire fino a entrarvi, controlla il sistema di riempimento. Se il livello è sotto il troppo pieno e scende anche con l’alimentazione della cassetta chiusa, cerca un percorso di uscita. Quando l’acqua finisce nella tazza, il gruppo di scarico e la sua guarnizione sono i primi punti da verificare.
-
-Il metodo vale per un WC con cassetta e con i punti di controllo accessibili secondo il manuale del modello. Se il consumo anomalo riguarda l’intera casa e il WC è soltanto un sospetto, parti dalla [prova per trovare una perdita d’acqua con il contatore](/blog/perdite-acqua-contatore).
-
-## Guarda che cosa succede dopo un ciclo normale
-
-Aziona lo scarico una volta e aspetta che la cassetta finisca di riempirsi. Guarda dove si ferma il livello. Il troppo pieno è la via che porta l’acqua verso la tazza quando la cassetta supera una certa altezza. La sua forma cambia a seconda del meccanismo. Se è integrato nel gruppo di scarico, individua l’apertura con lo schema del produttore.
-
-Se vedi acqua entrare nel troppo pieno, osserva anche se il flusso di alimentazione prosegue. Una valvola di carico che chiude troppo tardi o che continua a far passare acqua può mantenere il livello alla soglia del troppo pieno. Se invece il riempimento si ferma sotto quell’altezza e riparte a intervalli, il rumore che senti è compatibile con un reintegro. Serve un secondo controllo per capire dove è finita l’acqua.
-
-## Isola il riempimento e confronta due livelli
-
-Se il rubinetto di arresto dedicato alla cassetta è accessibile e funziona normalmente, chiudilo dopo il riempimento e annota il livello. Usa un riferimento fisso, così puoi confrontare le foto anche se cambia l’inquadratura. Lascia il WC inutilizzato per 30 minuti. Poi rileggi il livello e controlla se si vede acqua scorrere nella tazza o se ci sono tracce di acqua all’esterno della cassetta.
-
-In un esempio ipotetico, prima della chiusura il livello è **15 mm sotto il troppo pieno**. Dopo mezz’ora è **20 mm sotto**. Senza un uso del WC, quel calo di 5 mm indica che l’acqua accumulata sta uscendo. Se vuoi controllare il percorso, aggiungi qualche goccia di colorante alimentare all’acqua della cassetta e osserva la tazza per circa dieci minuti, senza scaricare. Se appare il colore con il livello sotto il troppo pieno, hai un indizio concreto di un passaggio attraverso il gruppo di scarico. Scarica subito dopo la prova per limitare il rischio di macchie e riapri l’alimentazione.
-
-Se invece inizi con l’acqua all’altezza del troppo pieno, dopo aver chiuso il rubinetto una piccola discesa iniziale può essere il volume che stava già traboccando. Prendi come riferimento il livello quando il trabocco visibile si è fermato. Se la discesa prosegue sotto l’imbocco, controlla anche il percorso di scarico. I due problemi possono coesistere.
-
-## Dai un ordine alle verifiche dopo l’intervento
-
-Una prova breve può capitare fra due rabbocchi e un test con il colorante può risultare negativo mentre il difetto è inattivo. Se il sintomo compare di solito dopo uno scarico, riparti proprio da lì. Fotografa il livello a riempimento concluso e annota quando risenti entrare acqua. Se la cassetta è incassata e il livello resta fuori vista, queste osservazioni sono comunque utili a chi farà la verifica.
-
-Dopo l’intervento, lascia aperta l’alimentazione e ripeti un ciclo normale. Guarda dove si ferma il livello e verifica, per una durata comparabile, se ricompare il rabbocco. Se avevi rilevato anche un consumo anomalo, ripeti il controllo sul contatore nelle stesse condizioni. Avrai così un riscontro sul comportamento della cassetta e uno sull’acqua che passa nell’impianto.
-
-**Fonti**
-
-- [EPA WaterSense — test con il colorante e controllo del troppo pieno](https://www.epa.gov/watersense/home-maintenance)
-- [Geberit — diagnosi delle perdite dalla guarnizione di scarico e dalla valvola di carico](https://cdn.data.geberit.com/documents/970.392.00.0_02.pdf#page=23)
-`,
-  },
-  {
     id: "dog-wealth-case-study",
     title: "Dog Wealth, quanto cammino in più da quando c’è Rhuna?",
     seoTitle: "Dog Wealth | Passi Garmin prima e dopo l’arrivo di Rhuna",
@@ -624,44 +584,6 @@ Su un circuito reale annota anche la tolleranza dei componenti e l’impedenza d
 
 - [OpenStax, Rice University — carica del condensatore e costante di tempo nei circuiti RC](https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits)
 - [Tektronix — come la sonda dell’oscilloscopio modifica la misura](https://www.tek.com/en/documents/application-note/how-oscilloscope-probes-affect-your-measurement)
-`,
-  },
-  {
-    id: "perdite-acqua-contatore",
-    title: "Come trovare una perdita d’acqua con il contatore",
-    date: "2026-11-27",
-    category: "ambiente",
-    hub: "scienza-passioni",
-    icon: "💧",
-    excerpt: "Due letture a distanza di due ore bastano per misurare un flusso sospetto. Converti i metri cubi in litri e verifica se la perdita viene dal WC.",
-    tags: ["Acqua", "Contatore idrico", "Perdite domestiche", "Risparmio idrico"],
-    content: `
-Se il contatore dell’acqua avanza mentre ogni utenza a valle è ferma, vale la pena cercare una perdita. Il test più semplice richiede due letture a distanza di due ore, senza usare acqua nell’intervallo. La differenza dice quanto volume è passato. Per capire dove sia andato, serve una seconda prova.
-
-## Come preparare le due letture
-
-Individua il contatore che serve l’abitazione. Se vivi in condominio e leggi il contatore generale, il consumo di un vicino entra nella misura. Per questa prova ti serve un contatore dedicato. Controlla poi come lo strumento indica i decimali del metro cubo. Un millesimo di metro cubo corrisponde a un litro. Usa tutte le cifre leggibili, anche quelle che il gestore può chiederti di omettere nell’autolettura per la bolletta.
-
-Chiudi i rubinetti, aspetta che le cassette del WC finiscano di riempirsi e scegli una finestra in cui lavatrice e lavastoviglie siano ferme. Considera anche le utenze che possono partire da sole, come l’irrigazione e il ciclo di rigenerazione di un addolcitore. Fotografa il contatore all’inizio, annota l’orario e ripeti a distanza di due ore. Durante la prova lascia aperta la normale alimentazione dell’impianto, così un’eventuale perdita a valle continua a ricevere acqua.
-
-## Da tre litri in due ore a un volume mensile
-
-Supponi di leggere 128,436 m³ alle 14:00 e 128,439 m³ alle 16:00. La differenza è 0,003 m³, cioè 3 litri. Dividi per le due ore di prova e ottieni una portata media di 1,5 litri all’ora. Se quel ritmo rimanesse costante, sarebbero 36 litri al giorno e 1.080 litri in 30 giorni, pari a 1,08 m³.
-
-L’unico volume osservato qui è quello della finestra di prova. Il dato mensile è una stima condizionata alla continuità del flusso. Per esempio, una cassetta che si riempie per pochi secondi a intervalli può produrre lo stesso totale di un piccolo flusso continuo. Due letture mostrano quanto è passato durante la prova. Una terza lettura a metà intervallo può aiutare a capire quando è avvenuto il consumo.
-
-## Come verificare il sospetto sulla cassetta
-
-Se hai accesso all’acqua nella cassetta, aspetta che si riempia e versa qualche goccia di colorante alimentare. Attendi circa dieci minuti senza scaricare. Se compare colore nella tazza, c’è un passaggio d’acqua dalla cassetta. Scarica subito dopo la verifica per evitare macchie. Se individui e puoi usare normalmente il rubinetto dedicato al WC, ripeti la misura del contatore con la sua alimentazione chiusa. A parità di condizioni, un calo del volume misurato indica che quel ramo contribuisce al problema. Dopo la riparazione ripeti la prova con il WC di nuovo alimentato.
-
-Se il contatore continua ad avanzare durante più prove senza usi noti, conserva foto, orari e differenze di volume. Sono dati utili per chi deve localizzare la perdita. Se invece resta fermo, considera la sensibilità dello strumento e la durata del test. Una perdita intermittente può rimanere inattiva per tutta la finestra. Un display che mostra solo metri cubi interi può anche nascondere un passaggio di pochi litri, se la lettura non supera la tacca successiva. Consulta le istruzioni del modello per vedere se offre un indicatore di flusso più sensibile.
-
-Come nella [misura dello spreco alimentare prima di intervenire](/blog/spreco-alimentare-misurare-prima), conviene raccogliere un dato di partenza che si possa riprodurre. Usa la stessa durata e condizioni simili prima e dopo l’intervento. Se il segnale sparisce, hai una verifica pratica del risultato entro i limiti del tuo contatore.
-
-**Fonti**
-
-- [EPA WaterSense — manutenzione domestica, prova del contatore e test del WC](https://www.epa.gov/watersense/home-maintenance)
-- [Acea Ato 2 — individuazione delle perdite occulte a valle del contatore](https://www.aceaato2.a-acqua.it/content/dam/acea-ato2/pdf/it/assistenza/perdite-occulte/criteri-di-depenalizzazione-acea-ato-2.pdf)
 `,
   },
   {

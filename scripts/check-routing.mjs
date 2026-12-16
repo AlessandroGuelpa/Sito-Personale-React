@@ -17,6 +17,10 @@ try {
     ["/en/blog/shopify-erp-inventory-sync", 200], ["/en/blog/not-a-real-post", 404],
     ["/blog/principio-di-archimede-e-i-container-docker", 200], ["/not-a-real-page", 404], ["/blog/not-a-real-post", 404],
     ["/dj-qbit", 308, "/vehrt"], ["/projects", 308, "/project"], ["/compiler", 308, "/"], ["/javascript-compiler", 308, "/"],
+    ["/blog/cassetta-wc-ricarica-da-sola", 308, "/blog"],
+    ["/en/blog/toilet-cistern-refills-by-itself", 308, "/en/blog"],
+    ["/blog/perdite-acqua-contatore", 308, "/blog"],
+    ["/en/blog/find-water-leak-water-meter", 308, "/en/blog"],
     ["/assets/missing.js", 404],
   ];
   for (const [route, expected, destination] of cases) {

@@ -20,6 +20,10 @@
       "headers": { "Location": "/project" },
       "status": 308
     },
+    { "src": "/blog/cassetta-wc-ricarica-da-sola", "headers": { "Location": "/blog" }, "status": 308 },
+    { "src": "/en/blog/toilet-cistern-refills-by-itself", "headers": { "Location": "/en/blog" }, "status": 308 },
+    { "src": "/blog/perdite-acqua-contatore", "headers": { "Location": "/blog" }, "status": 308 },
+    { "src": "/en/blog/find-water-leak-water-meter", "headers": { "Location": "/en/blog" }, "status": 308 },
     { "handle": "error" },
     { "src": "/en(?:/.*)?", "status": 404, "dest": "/en/_404" }
   ],

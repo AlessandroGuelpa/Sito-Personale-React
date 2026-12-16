@@ -36,7 +36,6 @@ export const notFoundRoutes = { it: "/404", en: "/en/404" } as const;
 const inventoryArticleId = "shopify-inventario-scritture-concorrenti";
 
 export const translatedArticleSlugs = {
-  "cassetta-wc-ricarica-da-sola": "toilet-cistern-refills-by-itself",
   "dog-wealth-case-study": "dog-wealth-case-study",
   "lugre-gps-galileo-luna": "lugre-gps-galileo-moon-navigation",
   "react-typescript-unioni-discriminate-stato": "react-typescript-discriminated-unions-ui-state",
@@ -46,7 +45,6 @@ export const translatedArticleSlugs = {
   "rails-stimulus-outlet-controller": "rails-stimulus-outlets-connect-controllers",
   "rhuna-studio-case-study": "rhuna-studio-case-study",
   "circuito-rc-costante-tempo-condensatore": "rc-circuit-capacitor-charging-time",
-  "perdite-acqua-contatore": "find-water-leak-water-meter",
   "luna-distanza-laser-retroriflettori": "lunar-laser-ranging-retroreflectors",
   "react-localstorage-sincronizzare-schede": "react-localstorage-sync-browser-tabs",
   "risonanza-meccanica-rigidita-supporto": "mechanical-resonance-support-stiffness",
