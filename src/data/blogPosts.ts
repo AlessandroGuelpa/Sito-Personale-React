@@ -21,6 +21,46 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "cassetta-wc-ricarica-da-sola",
+    title: "Perché la cassetta del WC si ricarica da sola",
+    date: "2026-12-16",
+    category: "ambiente",
+    hub: "scienza-passioni",
+    icon: "💧",
+    excerpt: "Distingui un problema al troppo pieno da una perdita allo scarico seguendo il livello della cassetta prima e dopo aver chiuso il rubinetto di carico.",
+    tags: ["Acqua", "Perdite domestiche", "Risparmio idrico", "WC"],
+    content: `
+Se la cassetta del WC si ricarica da sola, osserva il livello dell’acqua rispetto al troppo pieno. Se l’acqua continua a salire fino a entrarvi, controlla il sistema di riempimento. Se il livello è sotto il troppo pieno e scende anche con l’alimentazione della cassetta chiusa, cerca un percorso di uscita. Quando l’acqua finisce nella tazza, il gruppo di scarico e la sua guarnizione sono i primi punti da verificare.
+
+Il metodo vale per un WC con cassetta e con i punti di controllo accessibili secondo il manuale del modello. Se il consumo anomalo riguarda l’intera casa e il WC è soltanto un sospetto, parti dalla [prova per trovare una perdita d’acqua con il contatore](/blog/perdite-acqua-contatore).
+
+## Guarda che cosa succede dopo un ciclo normale
+
+Aziona lo scarico una volta e aspetta che la cassetta finisca di riempirsi. Guarda dove si ferma il livello. Il troppo pieno è la via che porta l’acqua verso la tazza quando la cassetta supera una certa altezza. La sua forma cambia a seconda del meccanismo. Se è integrato nel gruppo di scarico, individua l’apertura con lo schema del produttore.
+
+Se vedi acqua entrare nel troppo pieno, osserva anche se il flusso di alimentazione prosegue. Una valvola di carico che chiude troppo tardi o che continua a far passare acqua può mantenere il livello alla soglia del troppo pieno. Se invece il riempimento si ferma sotto quell’altezza e riparte a intervalli, il rumore che senti è compatibile con un reintegro. Serve un secondo controllo per capire dove è finita l’acqua.
+
+## Isola il riempimento e confronta due livelli
+
+Se il rubinetto di arresto dedicato alla cassetta è accessibile e funziona normalmente, chiudilo dopo il riempimento e annota il livello. Usa un riferimento fisso, così puoi confrontare le foto anche se cambia l’inquadratura. Lascia il WC inutilizzato per 30 minuti. Poi rileggi il livello e controlla se si vede acqua scorrere nella tazza o se ci sono tracce di acqua all’esterno della cassetta.
+
+In un esempio ipotetico, prima della chiusura il livello è **15 mm sotto il troppo pieno**. Dopo mezz’ora è **20 mm sotto**. Senza un uso del WC, quel calo di 5 mm indica che l’acqua accumulata sta uscendo. Se vuoi controllare il percorso, aggiungi qualche goccia di colorante alimentare all’acqua della cassetta e osserva la tazza per circa dieci minuti, senza scaricare. Se appare il colore con il livello sotto il troppo pieno, hai un indizio concreto di un passaggio attraverso il gruppo di scarico. Scarica subito dopo la prova per limitare il rischio di macchie e riapri l’alimentazione.
+
+Se invece inizi con l’acqua all’altezza del troppo pieno, dopo aver chiuso il rubinetto una piccola discesa iniziale può essere il volume che stava già traboccando. Prendi come riferimento il livello quando il trabocco visibile si è fermato. Se la discesa prosegue sotto l’imbocco, controlla anche il percorso di scarico. I due problemi possono coesistere.
+
+## Dai un ordine alle verifiche dopo l’intervento
+
+Una prova breve può capitare fra due rabbocchi e un test con il colorante può risultare negativo mentre il difetto è inattivo. Se il sintomo compare di solito dopo uno scarico, riparti proprio da lì. Fotografa il livello a riempimento concluso e annota quando risenti entrare acqua. Se la cassetta è incassata e il livello resta fuori vista, queste osservazioni sono comunque utili a chi farà la verifica.
+
+Dopo l’intervento, lascia aperta l’alimentazione e ripeti un ciclo normale. Guarda dove si ferma il livello e verifica, per una durata comparabile, se ricompare il rabbocco. Se avevi rilevato anche un consumo anomalo, ripeti il controllo sul contatore nelle stesse condizioni. Avrai così un riscontro sul comportamento della cassetta e uno sull’acqua che passa nell’impianto.
+
+**Fonti**
+
+- [EPA WaterSense — test con il colorante e controllo del troppo pieno](https://www.epa.gov/watersense/home-maintenance)
+- [Geberit — diagnosi delle perdite dalla guarnizione di scarico e dalla valvola di carico](https://cdn.data.geberit.com/documents/970.392.00.0_02.pdf#page=23)
+`,
+  },
+  {
     id: "dog-wealth-case-study",
     title: "Dog Wealth, quanto cammino in più da quando c’è Rhuna?",
     seoTitle: "Dog Wealth | Passi Garmin prima e dopo l’arrivo di Rhuna",

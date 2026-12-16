@@ -13,6 +13,12 @@ export const englishBlogMetadata: Record<
   keyof typeof translatedArticleSlugs,
   EnglishArticleMetadata
 > = {
+  "cassetta-wc-ricarica-da-sola": {
+    title: "Why Does the Toilet Cistern Refill by Itself?",
+    date: "2026-12-16",
+    excerpt: "Distinguish an overflow problem from a flush valve leak by tracking the cistern water level before and after shutting off its supply.",
+    tags: ["Water", "Household leaks", "Water conservation", "Toilets"],
+  },
   "dog-wealth-case-study": {
     title: "Dog Wealth: How Much More Do I Walk Since Rhuna Came Home?",
     seoTitle: "Dog Wealth | Garmin Steps Before and After Getting a Dog",

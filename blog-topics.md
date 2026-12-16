@@ -15,7 +15,7 @@ Per la procedura completa leggere [docs/blog-publishing.md](docs/blog-publishing
 
 ## Stato
 
-Prossimo tema: 4
+Prossimo tema: 1
 
 ## Storico
 
@@ -91,6 +91,7 @@ La rotazione parte dal tema 1 già indicato nel registro precedente.
 | 2026-12-11 | 2026-12-11 | 2 — Coding | react-typescript-unioni-discriminate-stato | Unioni discriminate in TypeScript per gestire lo stato in React | programmata |
 | 2026-12-14 | 2026-12-14 | 3 — Spazio e Artemis | lugre-gps-galileo-luna | GPS e Galileo sulla Luna: che cosa ha dimostrato LuGRE | programmata |
 | 2026-12-14 | 2026-12-14 | 2 — Coding | dog-wealth-case-study | Dog Wealth, quanto cammino in più da quando c’è Rhuna? | extra |
+| 2026-12-16 | 2026-12-16 | 4 — Salvaguardia del pianeta | cassetta-wc-ricarica-da-sola | Perché la cassetta del WC si ricarica da sola | programmata |
 
 Le nuove esecuzioni aggiungono una riga con origine `programmata` e uscita
 odierna. Una riga programmata già presente per la data locale impedisce un
