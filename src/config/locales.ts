@@ -36,6 +36,7 @@ export const notFoundRoutes = { it: "/404", en: "/en/404" } as const;
 const inventoryArticleId = "shopify-inventario-scritture-concorrenti";
 
 export const translatedArticleSlugs = {
+  "cache-cpu-matrici-righe-colonne": "cpu-cache-row-major-vs-column-traversal",
   "dog-wealth-case-study": "dog-wealth-case-study",
   "lugre-gps-galileo-luna": "lugre-gps-galileo-moon-navigation",
   "react-typescript-unioni-discriminate-stato": "react-typescript-discriminated-unions-ui-state",

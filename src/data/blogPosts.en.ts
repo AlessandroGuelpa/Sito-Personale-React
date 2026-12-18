@@ -13,6 +13,12 @@ export const englishBlogMetadata: Record<
   keyof typeof translatedArticleSlugs,
   EnglishArticleMetadata
 > = {
+  "cache-cpu-matrici-righe-colonne": {
+    title: "CPU Cache and Why Matrix Traversal Order Matters",
+    date: "2026-12-18",
+    excerpt: "Compare row-wise and column-wise traversal in C. Calculate the stride, count cache-line loads, and see when the two orders converge.",
+    tags: ["Computer architecture", "CPU cache", "C", "Performance"],
+  },
   "dog-wealth-case-study": {
     title: "Dog Wealth: How Much More Do I Walk Since Rhuna Came Home?",
     seoTitle: "Dog Wealth | Garmin Steps Before and After Getting a Dog",

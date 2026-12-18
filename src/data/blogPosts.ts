@@ -21,6 +21,70 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "cache-cpu-matrici-righe-colonne",
+    title: "Cache della CPU: perché conta l’ordine di lettura di una matrice",
+    date: "2026-12-18",
+    category: "ingegneria",
+    hub: "scienza-passioni",
+    icon: "💻",
+    excerpt: "Confronta righe e colonne in una matrice C. Calcola lo stride, conta le linee di cache e verifica quando i due percorsi convergono.",
+    tags: ["Architettura dei calcolatori", "Cache CPU", "C", "Prestazioni"],
+    content: `
+In una matrice C memorizzata per righe, leggere gli elementi della stessa riga in successione tende a sfruttare meglio la cache della CPU. Quando la cache carica una linea, rende disponibili insieme più elementi adiacenti. Visitare la matrice per colonne, invece, fa saltare da una riga all’altra a ogni accesso. Se le linee vengono sostituite prima di tornare alla colonna successiva, la cache deve caricarle di nuovo.
+
+I due percorsi possono leggere gli stessi elementi, fare lo stesso numero di somme e avere la stessa complessità. Per prevedere una differenza di prestazioni serve conoscere anche la distanza in byte fra due letture, chiamata *stride*.
+
+## Quanti byte separano due letture?
+
+Prendi una matrice di **128 × 128** valori \`uint32_t\` su una macchina con byte da 8 bit. Ogni elemento occupa 4 byte e una riga ne occupa **512**. In C, per una matrice dichiarata come array di array, l’indice più a destra varia lungo gli elementi contigui. Quindi passare da \`a[r][c]\` ad \`a[r][c + 1]\` avanza di 4 byte. Passare ad \`a[r + 1][c]\` avanza di 512 byte.
+
+Per verificare che i due percorsi facciano lo stesso lavoro, inizializza ogni cella con \`a[r][c] = r + c\`. Le due funzioni seguenti devono restituire entrambe **2.080.768**. Usano un accumulatore a 64 bit e ricevono la stessa matrice già inizializzata.
+
+~~~c
+#include <stdint.h>
+
+enum { SIDE = 128 };
+
+uint64_t sum_rows(uint32_t a[SIDE][SIDE]) {
+    uint64_t sum = 0;
+    for (unsigned r = 0; r < SIDE; ++r)
+        for (unsigned c = 0; c < SIDE; ++c)
+            sum += a[r][c];
+    return sum;
+}
+
+uint64_t sum_columns(uint32_t a[SIDE][SIDE]) {
+    uint64_t sum = 0;
+    for (unsigned c = 0; c < SIDE; ++c)
+        for (unsigned r = 0; r < SIDE; ++r)
+            sum += a[r][c];
+    return sum;
+}
+~~~
+
+## Conta i caricamenti in una cache semplificata
+
+Immagina che la matrice inizi su un confine di linea e che la cache parta vuota per ciascun percorso. Usiamo linee da **64 byte** e una capacità di **64 linee**. Qualunque linea può occupare qualunque posto. Quando la cache è piena, esce la linea usata meno di recente. Ignoriamo il prefetch, i livelli di cache successivi e gli accessi estranei alla matrice. Sono ipotesi per isolare il meccanismo.
+
+Per righe, una linea contiene **16 elementi** consecutivi. Il primo accesso la carica e i successivi 15 trovano i dati già presenti. La matrice ha 16.384 elementi, quindi servono **1.024 caricamenti di linea**.
+
+Per colonne, ogni colonna visita 128 linee diverse, una per riga. Le prime 16 colonne di ogni riga appartengono alla stessa linea, ma fra due accessi alla stessa linea passano 127 altre linee. Con soli 64 posti, la linea è già uscita quando serve di nuovo. In questo modello si arriva quindi a **16.384 caricamenti**, uno per elemento.
+
+Il rapporto di 16 a 1 riguarda i caricamenti nella cache del modello. Su una CPU reale, un accesso che manca il primo livello può trovare la linea in un livello successivo. Il prefetch può anticiparne l’arrivo e il compilatore può cambiare l’ordine effettivo dei cicli. Il rapporto fra i tempi va misurato.
+
+## Prova il confine in cui la differenza sparisce
+
+Nel modello, limita entrambi i percorsi alle prime **32 righe**, conservando 128 colonne per riga. Durante la scansione per colonne, le 32 linee che servono per un gruppo di 16 colonne restano ora tutte in cache. Il conto scende a **256 caricamenti per entrambi i percorsi**: 32 righe per 8 linee distinte ciascuna.
+
+Per misurare su una macchina reale, prepara l’input prima di avviare il cronometro, usa effettivamente i risultati e compila entrambe le funzioni con le stesse opzioni. Ripeti il confronto con matrici di dimensioni diverse. Il metodo per alternare l’ordine e confrontare più misure è illustrato nella [guida ai benchmark ripetibili in Ruby](/blog/ruby-benchmark-misurare). Se i tempi sono vicini, controlla il codice generato prima di attribuire il risultato alla cache.
+
+**Fonti**
+
+- [ISO/IEC JTC1/SC22/WG14 — disposizione degli array multidimensionali in C](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf#page=98)
+- [Intel — manuale di ottimizzazione, località e ordine dei cicli](https://cdrdv2-public.intel.com/821612/248966-Optimization-Reference-Manual-V1-050.pdf#page=148)
+`,
+  },
+  {
     id: "dog-wealth-case-study",
     title: "Dog Wealth, quanto cammino in più da quando c’è Rhuna?",
     seoTitle: "Dog Wealth | Passi Garmin prima e dopo l’arrivo di Rhuna",
