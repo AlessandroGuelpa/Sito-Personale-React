@@ -21,6 +21,96 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "rails-stimulus-values-contatore",
+    title: "Stimulus Values in Rails per un contatore con limite variabile",
+    date: "2026-12-21",
+    category: "sviluppo-software",
+    hub: "rails-backend",
+    icon: "🛤️",
+    excerpt: "Configura un limite per ogni campo in Rails con Stimulus Values. Aggiorna il contatore quando cambia il markup e distingui un limite assente da zero.",
+    tags: ["Rails", "Stimulus", "Hotwire", "JavaScript"],
+    content: `
+Usa gli **Stimulus Values** quando un controller deve leggere dal markup un parametro tipizzato. In Rails puoi usare lo stesso controller per due descrizioni prodotto con limiti diversi. La vista decide il limite di ciascun campo, mentre il controller calcola quanto spazio resta. Se il valore cambia nell’HTML, Stimulus può aggiornare il contatore senza aspettare che l’utente digiti di nuovo.
+
+Nell’esempio il limite è informativo. Il campo può superarlo e il messaggio mostra di quanto. Questo permette di distinguere un limite assente da un limite impostato a zero, due configurazioni che il solo valore numerico può rappresentare allo stesso modo.
+
+## Passa il limite dalla vista al controller
+
+In una pagina Rails con Stimulus già configurato, inserisci questo markup. Lascia il testo iniziale nella textarea per poter ripetere la prova con lo stesso input. L’attributo del value va sull’elemento che ospita \`data-controller\`. I target appartengono agli elementi che il controller deve leggere o aggiornare. Se vuoi ripassare come si collegano questi elementi, parti dalla [guida a controller, target e action di Stimulus in Rails](/blog/rails-stimulus-js-leggero).
+
+~~~html
+<div data-controller="description-counter"
+     data-description-counter-limit-value="8">
+  <label for="product-description">Descrizione prodotto</label>
+  <textarea id="product-description"
+            aria-describedby="product-description-count"
+            data-description-counter-target="input"
+            data-action="input->description-counter#render">Demo</textarea>
+  <p id="product-description-count"
+     data-description-counter-target="count"></p>
+</div>
+~~~
+
+Salva il controller in \`app/javascript/controllers/description_counter_controller.js\`. Dichiarando \`limit\` come \`Number\`, ottieni un getter numerico, un setter che riscrive l’attributo e una proprietà che indica se il valore è presente.
+
+~~~javascript
+import { Controller } from "@hotwired/stimulus"
+
+export default class extends Controller {
+  static targets = ["input", "count"]
+  static values = { limit: Number }
+
+  connect() {
+    this.render()
+  }
+
+  limitValueChanged() {
+    this.render()
+  }
+
+  render() {
+    const used = this.inputTarget.value.length
+
+    if (!this.hasLimitValue) {
+      this.countTarget.textContent = "Lunghezza: " + used
+      return
+    }
+
+    const remaining = this.limitValue - used
+    this.countTarget.textContent = remaining < 0
+      ? "Oltre il limite di: " + -remaining
+      : "Spazio residuo: " + remaining
+  }
+}
+~~~
+
+Il metodo \`render\` legge il testo corrente e aggiorna solo il messaggio. Può essere chiamato al collegamento, durante la digitazione e quando cambia il limite. Non accumula conteggi incrementali, quindi incollare o cancellare un blocco di testo usa lo stesso percorso di una singola battuta. Il callback del value non ha bisogno di conservare una seconda copia del limite.
+
+## Prova un valore assente e un limite a zero
+
+Con il testo \`Demo\` e il limite 8, il messaggio atteso è «Spazio residuo: 4». Negli strumenti di sviluppo, cambia l’attributo del contenitore in \`data-description-counter-limit-value="3"\`. Dopo che Stimulus osserva la modifica, il messaggio diventa «Oltre il limite di: 1» anche senza un evento di input.
+
+Imposta ora l’attributo a \`"0"\`. Il messaggio deve mostrare un superamento di 4. Infine rimuovi l’attributo completamente. Il messaggio deve diventare «Lunghezza: 4». Un value numerico senza attributo e senza default personalizzato restituisce zero quando ne leggi il getter. \`hasLimitValue\` distingue quell’assenza da uno zero dichiarato nel markup.
+
+Per verificare che la configurazione sia davvero locale al componente, duplica il blocco con ID diversi e imposta il secondo limite a 12. Il secondo contatore parte da 8 unità residue. Cambiare il primo limite deve aggiornare soltanto la prima istanza.
+
+## Verifica il markup che Rails ha prodotto
+
+Se il contatore mostra soltanto la lunghezza anche quando la vista dovrebbe passare un limite, ispeziona il contenitore nel browser. Cerca il nome completo dell’attributo e controlla che sia sullo stesso elemento di \`data-controller\`. In una pagina con più schede prodotto, verifica il valore sulla scheda che stai provando. Il file ERB può contenere l’espressione giusta e ricevere comunque un dato mancante durante il rendering della vista.
+
+Controlla inoltre che i due target siano presenti nella sezione renderizzata. Questo esempio li richiede entrambi. Se la tua vista può omettere il contatore, collega il controller soltanto alla variante che include il campo e il messaggio.
+
+## Concorda cosa deve contare anche il server
+
+Il conteggio JavaScript usa \`String.length\`, quindi misura unità di codice UTF-16. Per esempio, \`Demo🐕\` misura 6 unità e con il limite 8 mostra 2 unità residue. Se il prodotto richiede un conteggio dei caratteri percepiti, definisci quella regola anche nel backend e prova stringhe con emoji o segni combinati. Se il limite è un requisito di salvataggio, validalo in Rails. Il contatore dà un riscontro immediato mentre si scrive.
+
+**Fonti**
+
+- [Stimulus — Values, tipi e callback](https://stimulus.hotwired.dev/reference/values)
+- [ECMAScript — tipo String e unità di codice UTF-16](https://tc39.es/ecma262/#sec-ecmascript-language-types-string-type)
+`,
+  },
+  {
     id: "cache-cpu-matrici-righe-colonne",
     title: "Cache della CPU: perché conta l’ordine di lettura di una matrice",
     date: "2026-12-18",

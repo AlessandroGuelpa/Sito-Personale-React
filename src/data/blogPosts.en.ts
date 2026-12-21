@@ -13,6 +13,12 @@ export const englishBlogMetadata: Record<
   keyof typeof translatedArticleSlugs,
   EnglishArticleMetadata
 > = {
+  "rails-stimulus-values-contatore": {
+    title: "Stimulus Values in Rails for a Character Counter with a Variable Limit",
+    date: "2026-12-21",
+    excerpt: "Configure a per-field limit with Stimulus Values in Rails. Update the counter when the markup changes and distinguish an absent limit from zero.",
+    tags: ["Rails", "Stimulus", "Hotwire", "JavaScript"],
+  },
   "cache-cpu-matrici-righe-colonne": {
     title: "CPU Cache and Why Matrix Traversal Order Matters",
     date: "2026-12-18",
