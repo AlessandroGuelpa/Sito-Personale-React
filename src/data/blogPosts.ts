@@ -2886,6 +2886,7 @@ Mi interessa questo passaggio perché sostituisce un generico senso di colpa con
   },
   {
     id: "polvere-lunare-progettazione",
+    seoDescription: "La polvere lunare è abrasiva e aderisce alle superfici: protezioni, pulizia e prove rappresentative sono cruciali per mantenere efficienti i sistemi.",
     title: "La polvere lunare non è un problema da risolvere con una spazzata",
     date: "2026-08-24",
     firstPublishedAt: "2026-11-03",
