@@ -21,6 +21,47 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "tempo-lunare-orologi-navigazione",
+    title: "Perché sulla Luna serve un tempo di riferimento comune",
+    date: "2026-12-23",
+    category: "spazio",
+    hub: "scienza-passioni",
+    icon: "🌙",
+    excerpt: "Perché gli orologi sulla Luna e sulla Terra accumulano uno scarto e come un riferimento comune aiuta a confrontare misure e navigare.",
+    tags: ["Luna", "Artemis", "Tempo lunare", "Relatività", "Navigazione spaziale"],
+    content: `
+Sulla Luna serve un riferimento temporale comune perché gli orologi sulla Terra, sulla superficie lunare e in orbita possono avanzare a ritmi diversi. Sincronizzarli una volta elimina lo scarto iniziale. Da quel momento, però, la differenza di ritmo fa crescere un nuovo scarto. Per le missioni Artemis e per gli altri sistemi che operano attorno alla Luna, una scala condivisa permette di confrontare le misure di strumenti diversi e di coordinare navigazione e comunicazioni.
+
+## Che cosa cambia tra Terra e Luna
+
+Un orologio misura il tempo lungo il proprio percorso. La relatività prevede che il suo ritmo, confrontato con quello di un altro orologio, dipenda dal potenziale gravitazionale e dal moto. Nel modello pubblicato dai ricercatori del NIST, un orologio sulla superficie lunare guadagna in media circa **56 microsecondi per giorno terrestre** rispetto a un orologio di riferimento sulla superficie terrestre. La stessa analisi trova ritmi diversi per orologi collocati in altri punti del sistema Terra–Luna. I 56 microsecondi servono quindi come ordine di grandezza per il confronto fra le due superfici.
+
+L’Unione Astronomica Internazionale ha adottato il **tempo coordinato nel sistema di riferimento lunare (TCL)** come coordinata temporale per descrivere gli eventi in quel sistema. La NASA lavora al **Coordinated Lunar Time (LTC)**, una scala operativa da realizzare con orologi, da condividere fra sistemi diversi e da rendere convertibile in UTC. Un’equazione definisce la coordinata. Un’infrastruttura di orologi e collegamenti permette a un ricevitore di sapere quale istante sta usando e con quale incertezza.
+
+## Due eventi distanti 100 microsecondi
+
+Immagina di avere due orologi ideali, uno per superficie, e di inizializzarli affinché mostrino lo stesso valore all’istante zero in un riferimento comune. Per questa simulazione usa un guadagno lunare costante di 56 microsecondi al giorno e supponi che i tempi di propagazione siano già stati trattati a parte.
+
+1. Dopo quattro giorni terrestri, l’orologio lunare è avanti di circa **224 microsecondi**. Il conto è 4 × 56.
+2. Prendi come origine locale di questo confronto una misura fatta sulla Luna in quell’istante. Nel riferimento comune, un apparato terrestre registra un secondo evento **100 microsecondi più tardi**.
+3. Nelle letture grezze, rispetto alla stessa origine numerica, trovi **+224** per la misura lunare e **+100** per quella terrestre. Se ordini le righe per valore, l’evento terrestre sembra essere avvenuto per primo. Applica la correzione di −224 alla lettura lunare e ritrovi l’ordine atteso, con 100 microsecondi fra i due eventi.
+
+Questo esempio definisce l’ordine in un riferimento concordato. Una sequenza di questo tipo, fra luoghi separati dalla distanza Terra–Luna, da sola non stabilisce un legame di causa ed effetto. In una misura radio a una via, uno scarto di 224 microsecondi varrebbe invece circa **67 chilometri di pseudodistanza**, moltiplicando per la velocità della luce. L’errore finale di posizione dipende da come il ricevitore tratta gli scarti degli orologi e combina le osservazioni, come mostra il caso di [GPS e Galileo sulla Luna con LuGRE](/blog/lugre-gps-galileo-luna).
+
+## Che cosa succede se perdi l’aggiornamento
+
+Per una verifica ripetibile, simula 0, 12 e 24 ore senza correzioni nello stesso modello. Lo scarto atteso vale rispettivamente **0, 28 e 56 microsecondi**. Con una soglia ipotetica di 50 microsecondi, la misura a 12 ore passa e quella a 24 ore la supera. Il confronto isola il solo effetto del ritmo relativo. Per un apparato reale, alla stima vanno aggiunti l’incertezza della sincronizzazione iniziale, la stabilità del suo orologio e l’errore del modello. Se il collegamento è interrotto, queste stime servono a decidere per quanto tempo le misure restano utilizzabili.
+
+Prima di combinare due registri, controlla **scala temporale, istante dell’ultima sincronizzazione e incertezza**. Conserva la lettura originale accanto a quella convertita. Se gli intervalli di incertezza si sovrappongono, lascia l’ordine indeterminato. Con quei dati potrai ripetere il confronto quando avrai una correzione migliore.
+
+**Fonti**
+
+- [NIST — analisi relativistica degli orologi nel sistema Terra–Luna, tabella II](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=957328#page=12)
+- [IAU — risoluzioni II e III del 2024 sul riferimento temporale lunare](https://iau.org/Iau/Publications/List-of-Resolutions)
+- [NASA — sviluppo di una scala temporale operativa per la Luna](https://www.nasa.gov/communicating-with-missions/lunar-time/)
+`,
+  },
+  {
     id: "rails-stimulus-values-contatore",
     title: "Stimulus Values in Rails per un contatore con limite variabile",
     date: "2026-12-21",

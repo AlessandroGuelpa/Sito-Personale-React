@@ -13,6 +13,12 @@ export const englishBlogMetadata: Record<
   keyof typeof translatedArticleSlugs,
   EnglishArticleMetadata
 > = {
+  "tempo-lunare-orologi-navigazione": {
+    title: "Why the Moon Needs a Shared Time Reference",
+    date: "2026-12-23",
+    excerpt: "Why clocks on the Moon and Earth drift apart, and how a shared reference helps missions compare measurements and navigate.",
+    tags: ["Moon", "Artemis", "Lunar time", "Relativity", "Space navigation"],
+  },
   "rails-stimulus-values-contatore": {
     title: "Stimulus Values in Rails for a Character Counter with a Variable Limit",
     date: "2026-12-21",

@@ -15,7 +15,7 @@ Per la procedura completa leggere [docs/blog-publishing.md](docs/blog-publishing
 
 ## Stato
 
-Prossimo tema: 3
+Prossimo tema: 4
 
 ## Storico
 
@@ -94,6 +94,7 @@ La rotazione parte dal tema 1 già indicato nel registro precedente.
 | 2026-12-16 | 2026-12-16 | 4 — Salvaguardia del pianeta | cassetta-wc-ricarica-da-sola | Perché la cassetta del WC si ricarica da sola | ritirata |
 | 2026-12-18 | 2026-12-18 | 1 — Ingegneria generale | cache-cpu-matrici-righe-colonne | Cache della CPU: perché conta l’ordine di lettura di una matrice | programmata |
 | 2026-12-21 | 2026-12-21 | 2 — Coding | rails-stimulus-values-contatore | Stimulus Values in Rails per un contatore con limite variabile | programmata |
+| 2026-12-23 | 2026-12-23 | 3 — Spazio e Artemis | tempo-lunare-orologi-navigazione | Perché sulla Luna serve un tempo di riferimento comune | programmata |
 
 Le nuove esecuzioni aggiungono una riga con origine `programmata` e uscita
 odierna. Una riga programmata già presente per la data locale impedisce un
