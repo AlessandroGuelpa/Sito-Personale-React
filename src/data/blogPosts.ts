@@ -21,6 +21,47 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "isola-calore-urbana-landsat-temperatura",
+    title: "Isola di calore urbana: cosa misura una mappa Landsat",
+    date: "2026-12-25",
+    category: "ambiente",
+    hub: "scienza-passioni",
+    icon: "🌡️",
+    excerpt: "Come leggere una mappa termica Landsat, confrontare due zone e distinguere la temperatura delle superfici da quella dell’aria.",
+    tags: ["Isola di calore urbana", "Landsat", "Temperatura superficiale", "Clima urbano"],
+    content: `
+Una mappa termica Landsat mostra quanto sono calde le **superfici visibili al satellite** al momento del passaggio. Per capire quanto è calda l’aria a livello di strada serve una misura a terra. La distinzione conta quando si sceglie dove intervenire contro il caldo urbano. Un tetto molto caldo può emergere nella mappa anche se il marciapiede vicino è in ombra. Viceversa, una strada con pochi punti di ristoro può meritare attenzione anche se il suo colore nella mappa è simile a quello delle vie circostanti.
+
+## Da dove viene il numero sulla mappa
+
+Landsat registra la radiazione nell’infrarosso termico. Per stimare la temperatura superficiale, il prodotto USGS usa anche informazioni sull’atmosfera e sull’emissività, cioè su quanto efficacemente una superficie emette radiazione termica. In città il segnale di una zona può includere tetti, asfalto e chiome. Per leggere un valore, guarda quali superfici dominano nella zona e annota l’ora di acquisizione. Una scena diurna descrive le condizioni di quel passaggio. Per studiare il caldo notturno servono osservazioni riferite alla notte.
+
+L’aria si misura con un sensore schermato dalla radiazione diretta, posto a un’altezza documentata. Esporre un termometro al sole riscalda anche lo strumento e altera il confronto. Per valutare l’esposizione di chi cammina, contano inoltre la radiazione ricevuta, l’umidità e il vento. L’approfondimento su [come gli alberi raffrescano i percorsi urbani](/blog/alberi-citta-calore-progetto) spiega perché una chioma può rendere più vivibile un marciapiede limitando la radiazione diretta.
+
+## Un piazzale e un parco nella stessa scena
+
+Prendi due zone ipotetiche osservate nello stesso passaggio estivo di Landsat 8. Dopo aver escluso i pixel non validi, la mediana della banda di temperatura **ST_B10** è **50.000** nel piazzale e **45.000** nel parco. Sono valori digitali grezzi. Per il prodotto Collection 2 Level-2, l’USGS indica di moltiplicare il valore grezzo per **0,00341802** e aggiungere **149** per ottenere kelvin. Sottrai **273,15** per passare ai gradi Celsius. Se il programma ha già applicato scala e offset, usa le unità dichiarate dal programma.
+
+1. Nel piazzale il risultato è **46,75 °C**. Nel parco è **29,66 °C**.
+2. La differenza fra le mediane delle superfici è **17,09 °C**. Puoi controllarla sottraendo i valori digitali e moltiplicando **5.000 × 0,00341802**. Gli offset si elidono.
+3. Supponi che due sensori dell’aria, schermati e alla stessa altezza, registrino nello stesso momento **34,2 °C** e **33,6 °C**. Nei due punti il divario dell’aria è **0,6 °C**. Le letture dei sensori descrivono quei punti, mentre le mediane satellitari riassumono due aree.
+
+I decimali rendono ripetibile il calcolo. L’accuratezza effettiva dipende dalla qualità del prodotto e delle misure a terra. Per controllare se il risultato si ripete, mantieni fissi i perimetri e confronta le due zone dentro ciascuna scena, su più giornate con condizioni comparabili.
+
+## Quando le nuvole cambiano il confronto
+
+Prima di calcolare le mediane, escludi i dati mancanti, i pixel con nuvole e quelli in ombra di nube usando la banda di qualità **QA_PIXEL**. Conta quanti pixel validi rimangono in ogni zona e guarda dove sono. Se nel parco restano 20 pixel su 100, tutti lungo il bordo, e nel piazzale ne restano 90 su 100, la mediana del parco descrive soprattutto quel bordo. Puoi stabilire in anticipo una soglia di copertura, per esempio il 70% in entrambe le zone, e scartare questo confronto. Anche sopra soglia, controlla che i pixel validi coprano le superfici che vuoi confrontare.
+
+Usa la mappa per scegliere dove fare i sopralluoghi. Se la decisione riguarda un percorso pedonale, confronta tratti esposti e ombreggiati nell’orario in cui viene usato, registrando anche l’ora, il punto e le condizioni della misura. Così puoi collegare ogni intervento a un risultato da verificare sul posto.
+
+**Fonti**
+
+- [USGS — Prodotto Landsat Collection 2 Surface Temperature e fattore di scala](https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature)
+- [USGS — Bande di qualità Landsat Collection 2](https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands)
+- [US EPA — Come si misurano le isole di calore](https://www.epa.gov/heatislands/measuring-heat-islands)
+`,
+  },
+  {
     id: "tempo-lunare-orologi-navigazione",
     title: "Perché sulla Luna serve un tempo di riferimento comune",
     date: "2026-12-23",

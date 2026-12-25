@@ -13,6 +13,12 @@ export const englishBlogMetadata: Record<
   keyof typeof translatedArticleSlugs,
   EnglishArticleMetadata
 > = {
+  "isola-calore-urbana-landsat-temperatura": {
+    title: "Urban Heat Islands: What Does a Landsat Map Measure?",
+    date: "2026-12-25",
+    excerpt: "How to read a Landsat thermal map, compare two areas and distinguish surface temperature from air temperature.",
+    tags: ["Urban heat island", "Landsat", "Surface temperature", "Urban climate"],
+  },
   "tempo-lunare-orologi-navigazione": {
     title: "Why the Moon Needs a Shared Time Reference",
     date: "2026-12-23",
