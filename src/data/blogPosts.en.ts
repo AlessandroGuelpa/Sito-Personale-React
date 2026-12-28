@@ -13,6 +13,12 @@ export const englishBlogMetadata: Record<
   keyof typeof translatedArticleSlugs,
   EnglishArticleMetadata
 > = {
+  "i2c-resistenze-pull-up-tempo-salita": {
+    title: "How to Choose I²C Pull-Up Resistors",
+    date: "2026-12-28",
+    excerpt: "Size pull-up resistors for a 400 kHz I²C bus from its capacitance, rise time and low-level sink current.",
+    tags: ["I²C", "Digital electronics", "RC circuits", "Oscilloscope"],
+  },
   "isola-calore-urbana-landsat-temperatura": {
     title: "Urban Heat Islands: What Does a Landsat Map Measure?",
     date: "2026-12-25",

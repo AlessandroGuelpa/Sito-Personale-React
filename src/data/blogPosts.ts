@@ -21,6 +21,50 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "i2c-resistenze-pull-up-tempo-salita",
+    title: "I²C: come scegliere le resistenze di pull-up",
+    date: "2026-12-28",
+    category: "ingegneria",
+    hub: "scienza-passioni",
+    icon: "⚡",
+    excerpt: "Dimensiona le resistenze di pull-up di un bus I²C a 400 kHz usando capacità, tempo di salita e corrente al livello basso.",
+    tags: ["I²C", "Elettronica digitale", "Circuiti RC", "Oscilloscopio"],
+    content: `
+Per scegliere le resistenze di pull-up di un bus I²C, calcola due limiti. La resistenza deve essere abbastanza piccola da far salire il segnale entro il tempo previsto e abbastanza grande da permettere ai dispositivi di portarlo a un livello basso valido. Il valore adatto sta fra i due limiti, con margine per le tolleranze. In Fast-mode, fino a 400 kHz, la specifica NXP ammette un tempo di salita massimo di **300 ns** per SDA e SCL.
+
+## Perché il fronte di salita dipende dalla resistenza
+
+Sulle linee I²C con uscite open-drain, un dispositivo può tirare la linea verso massa oppure rilasciarla. Quando tutti la rilasciano, il pull-up la riporta alla tensione di alimentazione caricando le capacità degli ingressi, delle piste e dei collegamenti. È un’applicazione dello stesso [modello RC usato per calcolare la carica di un condensatore](/blog/circuito-rc-costante-tempo-condensatore).
+
+Nel modello RC a singola costante di tempo, misurando fra il 30% e il 70% della tensione di pull-up, il tempo di salita vale circa **0,8473 × R × C**. Il fattore deriva dalla differenza fra i tempi in cui l’esponenziale attraversa le due soglie. La capacità va stimata per ciascuna linea, perché SDA e SCL possono avere carichi diversi.
+
+Quando la linea è bassa, invece, il dispositivo che la tira giù deve assorbire corrente. Una resistenza troppo piccola gli chiede più corrente di quella per cui garantisce il livello basso. Usa il limite garantito dal dispositivo meno capace di assorbire corrente fra quelli che possono forzare quella linea a zero.
+
+## Esempio a 3,3 V e 400 kHz
+
+Supponi una tensione di pull-up di **3,3 V**, una capacità totale di **150 pF** sulla linea da dimensionare e dispositivi che garantiscono al massimo **0,4 V** sul livello basso quando assorbono **3 mA**. Sono input di progetto ipotetici. Per un circuito reale verifica la scheda tecnica di ogni componente.
+
+1. Per rispettare i 300 ns, dividi **300 ns** per **0,8473 × 150 pF**. Il limite superiore è circa **2,36 kΩ**.
+2. Per rispettare il livello basso, dividi **3,3 − 0,4 V** per **3 mA**. Il limite inferiore è circa **967 Ω**.
+3. Prova **1,8 kΩ**. Il modello prevede circa **229 ns** per la salita. A 0,4 V sulla linea, la corrente richiesta al dispositivo è circa **1,61 mA**.
+
+Una resistenza da **4,7 kΩ** porterebbe il tempo di salita a circa **597 ns** con lo stesso carico. Un modulo può funzionare sul banco con quel valore e diventare intermittente quando aggiungi dispositivi o collegamenti. Se la capacità sale a **220 pF**, perfino con **1,8 kΩ** la stima arriva a **336 ns**, oltre il limite Fast-mode.
+
+## Due controlli sul circuito montato
+
+Prima controlla se i moduli hanno pull-up già montati verso la stessa alimentazione. Due resistenze da **1,8 kΩ** sulla stessa linea equivalgono a **900 Ω**. Il fronte sale più in fretta, mentre a 0,4 V il dispositivo dovrebbe assorbire **3,22 mA**. In questo esempio superi la corrente per cui il livello basso è garantito.
+
+Poi misura SDA e SCL con una sonda a bassa capacità e collegamento di massa corto. A 3,3 V, usa **0,99 V** e **2,31 V** come soglie per il tempo di salita. Controlla anche la tensione al livello basso durante una transazione e ripeti con tutti i moduli e i collegamenti previsti. Includi, per quanto possibile, gli estremi di alimentazione e carico. La sonda aggiunge capacità, quindi annota quale hai usato se la misura è vicina al limite.
+
+Se manca margine sul fronte di salita, riduci la capacità oppure ricalcola il pull-up. Se l’intervallo fra i due limiti si chiude, valuta di dividere il bus o di passare a una modalità più lenta supportata da tutti i dispositivi. Verifica di nuovo entrambi i livelli sul montaggio finale.
+
+**Fonti**
+
+- [NXP — Specifica del bus I²C UM10204, tabella 10 e sezione 7.1](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)
+- [Texas Instruments — Calcolo delle resistenze di pull-up per I²C](https://www.ti.com/lit/an/slva689a/slva689a.pdf)
+`,
+  },
+  {
     id: "isola-calore-urbana-landsat-temperatura",
     title: "Isola di calore urbana: cosa misura una mappa Landsat",
     date: "2026-12-25",
