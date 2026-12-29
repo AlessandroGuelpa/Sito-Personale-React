@@ -1,98 +1,323 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#080e12" />
-    <title>Commerce Match Point · Gesca</title>
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23daff38'/%3E%3Cpath d='M4 5Q24 10 5 28M26 4Q9 21 28 27' fill='none' stroke='%23080e12' stroke-width='2'/%3E%3C/svg%3E"
-    />
-    <link rel="preload" href="/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/match-point/court.webp" as="image" />
-    <link rel="preload" href="/match-point/materials.webp" as="image" />
-    <link rel="stylesheet" href="/match-point/style.css" />
-    <script type="module" src="/match-point/match.js"></script>
-  </head>
-  <body>
-    <canvas id="scene" aria-hidden="true"></canvas>
-    <header>
-      <div class="brand">
-        <svg viewBox="0 0 32 32" aria-hidden="true">
-          <circle cx="16" cy="16" r="15" fill="currentColor" />
-          <path
-            d="M2 9a12 12 0 0 1 11 22M19 1a12 12 0 0 0 11 22"
-            fill="none"
-            stroke="#080e12"
-            stroke-width="2.1"
-          />
-        </svg>
-        GESCA
-      </div>
-      <span class="draft">Bozza · testi da approvare</span>
-    </header>
-    <main>
-      <section class="hero">
-        <div>
-          <h1>Commerce<br /><em>Match Point</em></h1>
-          <p>Il momento decisivo per il tuo business.</p>
-        </div>
-      </section>
-      <section class="left">
-        <div>
-          <h2>Strategia<em>.</em></h2>
-          <p>Dati e CRM per conoscere i clienti e crescere in modo sostenibile.</p>
-        </div>
-      </section>
-      <section class="right">
-        <div>
-          <h2>Velocità<em>.</em></h2>
-          <p>B2C e B2B su un’unica piattaforma, integrata con i tuoi sistemi.</p>
-        </div>
-      </section>
-      <section class="left">
-        <div>
-          <h2>Anticipa il<br />prossimo colpo<em>.</em></h2>
-          <p>Retail omnicanale con Shopify POS, casi concreti e confronto tra merchant.</p>
-        </div>
-      </section>
-      <section class="end">
-        <div>
-          <h2>Il punto è <em>tuo</em>.</h2>
-          <p>Gesca con Shopify e Klaviyo. Data e sede da confermare.</p>
-          <button id="reserve" type="button">
-            Richiedi il tuo posto
-            <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M5 17 17 5M5 5h12v12" /></svg>
-          </button>
-          <p id="message" role="status"></p>
-        </div>
-      </section>
-    </main>
-    <footer hidden>
-      <button id="play" type="button" aria-label="Riproduci l’animazione">
-        <span class="circle">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path class="start" d="M7 4.5v15L20 12z" />
-            <path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z" />
-            <path class="again" d="M4 11a8 8 0 1 1 1 5 M4 4v7h7" />
-          </svg>
-        </span>
-        <span class="label">Riproduci</span>
-      </button>
-      <button id="next" type="button" aria-label="Scorri alla sezione successiva">
-        Scorri
-        <svg viewBox="0 0 20 24" aria-hidden="true"><path d="M10 2v19M3 14l7 7 7-7" /></svg>
-      </button>
-      <nav aria-label="Punteggio e sezioni">
-        <button type="button" aria-label="0 · Commerce Match Point" aria-current="step">0</button>
-        <button type="button" aria-label="15 · Strategia">15</button>
-        <button type="button" aria-label="30 · Velocità">30</button>
-        <button type="button" aria-label="40 · Anticipa il prossimo colpo">40</button>
-        <button type="button" aria-label="Match point · Richiedi il tuo posto">Match point</button>
-      </nav>
-      <div id="progress"></div>
-    </footer>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commerce Match Point</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+@font-face{font-family:CG;font-weight:300;font-display:swap;src:url(/match-point/fonts/cormorant-garamond-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:CG;font-weight:400;font-display:swap;src:url(/match-point/fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:MR;font-weight:300;font-display:swap;src:url(/match-point/fonts/manrope-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:MR;font-weight:400;font-display:swap;src:url(/match-point/fonts/manrope-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:MR;font-weight:500;font-display:swap;src:url(/match-point/fonts/manrope-latin-500-normal.woff2) format('woff2')}
+:root{--bg:#030605;--ivory:#f3efe4;--soft:#d9d6cc;--gold:#c2a566;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ivory);font:300 clamp(1rem,1.25vw,1.2rem)/1.7 MR,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:CG,Georgia,serif;font-weight:300;line-height:1.02;letter-spacing:-.008em;text-wrap:balance}
+h1{font-size:clamp(3.2rem,7vw,7.4rem)}
+h2{font-size:clamp(2.7rem,5.6vw,5.8rem)}
+p{color:var(--soft);max-width:30em}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px clamp(18px,4vw,64px);font-size:.72rem;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:#d9d3c3;background:linear-gradient(#030605e6,transparent)}
+nav a:hover{color:var(--gold)}
+#story{position:relative;height:960vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+canvas{display:block;width:100%;height:100%}
+.cap{position:absolute;opacity:0;visibility:hidden;text-shadow:0 2px 24px #000c}
+.side{left:clamp(18px,8vw,128px);top:50%;width:min(34rem,44vw)}
+.top{left:0;right:0;top:12vh;text-align:center;padding:0 18px}
+.top p{margin:14px auto 0;color:var(--ivory)}
+.kicker{font-size:.72rem;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:24px}
+.rule{width:56px;height:1px;background:var(--gold);margin:28px 0}
+.w{opacity:.16}
+.btn{display:inline-block;margin-top:34px;border:1px solid var(--gold);padding:17px 36px;font:400 .72rem MR,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--ivory);background:#03060566;cursor:pointer;transition:background .35s,color .35s}
+.btn:hover{background:var(--gold);color:#14110a}
+.btn:focus-visible,nav a:focus-visible{outline:2px solid var(--ivory);outline-offset:4px}
+#hint{position:absolute;left:50%;bottom:26px;translate:-50% 0;font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:#a9a596;text-align:center}
+#hint::after{content:'';display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent)}
+#load{position:fixed;left:0;top:0;height:1px;width:0;background:var(--gold);z-index:9;transition:width .3s,opacity .6s .4s}
+.sec{padding:16vh clamp(18px,8vw,128px)}
+.themes{margin-top:8vh;border-top:1px solid #c2a56655}
+.themes article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 48px;align-items:baseline;padding:44px 0;border-bottom:1px solid #c2a56655}
+.themes h3{font-size:clamp(2rem,3.4vw,3.2rem)}
+.join{text-align:center;background:radial-gradient(ellipse at 50% 40%,#0a3224,#030605 68%)}
+.join p{margin:28px auto 0}
+#msg{min-height:1.7em;margin-top:18px;font-size:.9rem}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:34px clamp(18px,4vw,64px);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:#8d8a7f}
+.reveal{opacity:0;translate:0 28px;transition:opacity .9s,translate .9s}
+.reveal.in{opacity:1;translate:0 0}
+@media (max-aspect-ratio:1/1){
+  .side,.top{left:0;right:0;width:auto;top:auto;bottom:7svh;padding:0 24px;text-align:center}
+  .side p,.top p{margin-left:auto;margin-right:auto}
+  .side .rule{margin:18px auto}
+  .side .btn,.side .kicker{margin-top:0}
+  .side .kicker{margin-bottom:12px}
+  .side .btn{margin-top:22px}
+  .themes article{grid-template-columns:1fr}
+  #hint{display:none}
+  nav span.mid{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;translate:none;transition:none}}
+</style>
+</head>
+<body>
+<div id="load"></div>
+<nav><span>Gesca</span><span class="mid">Commerce Match Point</span><a href="#iscrizione">Iscrizione</a></nav>
+
+<main>
+<section id="story" aria-label="Commerce Match Point">
+  <div class="stage">
+    <canvas id="c" role="img" aria-label="Una pallina da tennis in primo piano: ruota nel buio, si schiaccia sulle corde di una racchetta e cade sulla riga di un campo in terra rossa"></canvas>
+
+    <div class="cap side" id="c1">
+      <div class="kicker">Gesca · Shopify · Klaviyo</div>
+      <h1>Commerce Match Point</h1>
+      <div class="rule"></div>
+      <p>Il momento decisivo per il tuo business.</p>
+      <a class="btn" href="#iscrizione">Richiedi il tuo posto</a>
+    </div>
+    <div class="cap top" id="c2"><h2>Strategia</h2><p data-words>Dati e CRM per conoscere i clienti e crescere in modo sostenibile.</p></div>
+    <div class="cap side" id="c3"><h2>Velocità</h2><div class="rule"></div><p data-words>B2C e B2B su un'unica piattaforma, integrata con i tuoi sistemi.</p></div>
+    <div class="cap side" id="c4"><h2>Anticipa il prossimo colpo</h2><div class="rule"></div><p data-words>Retail omnicanale con Shopify POS, casi concreti e confronto tra merchant.</p></div>
+    <div class="cap side" id="c5">
+      <div class="kicker">Match point</div>
+      <h2>Il punto è tuo</h2>
+      <div class="rule"></div>
+      <p>Gesca con Shopify e Klaviyo. Data e sede da confermare.</p>
+      <a class="btn" href="#iscrizione">Richiedi il tuo posto</a>
+    </div>
+    <div id="hint" aria-hidden="true">Scorri</div>
+  </div>
+</section>
+
+<section class="sec" id="temi">
+  <h2 class="reveal">Di cosa parleremo</h2>
+  <div class="themes">
+    <article class="reveal"><h3>Strategia</h3><p>Dati e CRM per conoscere i clienti e crescere in modo sostenibile.</p></article>
+    <article class="reveal"><h3>Velocità</h3><p>B2C e B2B su un'unica piattaforma, integrata con i tuoi sistemi.</p></article>
+    <article class="reveal"><h3>Omnicanalità</h3><p>Retail omnicanale con Shopify POS.</p></article>
+    <article class="reveal"><h3>Confronto</h3><p>Casi concreti e confronto tra merchant.</p></article>
+  </div>
+</section>
+
+<section class="sec join" id="iscrizione">
+  <h2 class="reveal">Il tuo posto in campo</h2>
+  <p class="reveal">Gesca con Shopify e Klaviyo.<br>Data e sede da confermare.</p>
+  <button class="btn" id="add" type="button">Richiedi il tuo posto</button>
+  <p id="msg" role="status"></p>
+</section>
+</main>
+<footer><span>Gesca</span><span>Bozza · testi da approvare</span></footer>
+
+<script>
+(function(){
+document.getElementById('add').onclick=()=>{document.getElementById('msg').textContent='Bozza: qui andrà il modulo di iscrizione.';};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+
+// posizioni misurate nei rendering
+const META={"strings": {"ball": [800.0, 324.35996532440186], "unit": 271.82498574256897}, "clay": {"ball": [1295.7941436767578, 512.5481915473938], "radius": 413.13262939453125, "ground": [1286.3420104980469, 903.3279347419739], "crop": [345, 0, 1575, 1080]}};
+const HERO=48,COMP=10;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=x=>x<0?0:x>1?1:x,ease=x=>{x=clamp(x);return x*x*(3-2*x)},lerp=(a,b,t)=>a+(b-a)*t;
+const span=(p,a,b)=>clamp((p-a)/(b-a));
+// visibilità: entra tra a e b, esce tra c e d
+const win=(p,a,b,c,d)=>Math.min(ease(span(p,a,b)),1-ease(span(p,c,d)));
+
+// ---------- immagini ----------
+const names=[...Array.from({length:HERO},(_,i)=>'hero_'+String(i).padStart(2,'0')),'macroA','macroB','strings_plate','strings_ball',
+  ...Array.from({length:COMP},(_,i)=>'strings_'+String(i+1).padStart(2,'0')),'clay_plate','clay_plate_shadow','clay_ball_only'];
+const img={},bar=document.getElementById('load');let loaded=0,dirty=true;
+names.forEach(n=>{const im=new Image();im.onload=()=>{img[n]=im;loaded++;dirty=true;bar.style.width=100*loaded/names.length+'%';if(loaded===names.length)bar.style.opacity=0;};im.src='/match-point/img/'+n+'.webp';});
+
+// ---------- testi ----------
+document.querySelectorAll('[data-words]').forEach(p=>{p.innerHTML=p.textContent.split(' ').map(w=>'<span class="w">'+w+'</span>').join(' ');});
+const caps=[1,2,3,4,5].map(i=>document.getElementById('c'+i));
+const WIN=[[-1,0,.055,.105],[.235,.265,.39,.425],[.455,.495,.615,.65],[.665,.695,.775,.805],[.84,.885,2,3]];
+let portrait=false;
+function captions(p){
+  caps.forEach((el,i)=>{const w=WIN[i],o=win(p,...w);
+    el.style.opacity=o;el.style.visibility=o>.01?'visible':'hidden';
+    el.style.translate=(el.classList.contains('side')&&!portrait?'0 calc(-50% + ':'0 calc(0px + ')+((1-o)*(p>w[2]?-26:26))+'px)';
+    const words=el.querySelectorAll('.w');
+    if(words.length){const k=span(p,w[0]+.01,lerp(w[1],w[2],.6))*words.length;words.forEach((s,j)=>s.style.opacity=still?1:.16+.84*clamp(k-j));}
+  });
+  document.getElementById('hint').style.opacity=1-ease(span(p,.01,.05));
+}
+
+// ---------- tela ----------
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+let W=1,H=1,dpr=1;
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;portrait=W/H<=1;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);dirty=true;}
+addEventListener('resize',resize);resize();
+
+function shade(a){ // scurisce il lato del testo
+  g.globalAlpha=a;let q;
+  if(portrait){q=g.createLinearGradient(0,H*.52,0,H);q.addColorStop(0,'rgba(3,6,5,0)');q.addColorStop(.6,'rgba(3,6,5,.92)');}
+  else{q=g.createLinearGradient(0,0,W*.62,0);q.addColorStop(0,'rgba(3,6,5,.93)');q.addColorStop(.55,'rgba(3,6,5,.6)');q.addColorStop(1,'rgba(3,6,5,0)');}
+  g.fillStyle=q;g.fillRect(0,0,W,H);g.globalAlpha=1;}
+const layer=document.createElement('canvas'),lg=layer.getContext('2d');
+// disegna una scena intera su un livello a parte, così la dissolvenza tra scene resta pulita
+function scene(alpha,paint){if(alpha<=.004)return;
+  if(alpha>=.996){paint();return;}
+  if(layer.width!==cv.width||layer.height!==cv.height){layer.width=cv.width;layer.height=cv.height;}
+  const main=ctx;ctx=lg;lg.setTransform(dpr,0,0,dpr,0,0);lg.clearRect(0,0,W,H);paint();ctx=main;
+  g.globalAlpha=alpha;g.drawImage(layer,0,0,W,H);g.globalAlpha=1;}
+let ctx=g;
+// ---------- 1. apertura ----------
+function hero(p,idx){
+  const u=span(p,0,.2),push=ease(span(p,.165,.245));
+  const move=ease(span(u,.2,.75));
+  let D=portrait?Math.min(W*.82,H*.44):Math.min(H*.76,W*.48);
+  D*=lerp(1,1.1,move)*(1+push*push*2.2);
+  const cx=portrait?W*.5:lerp(W*.69,W*.5,move),cy=portrait?lerp(H*.36,H*.45,move):H*.53;
+  bg(cx,cy,D*1.15,1);
+  const size=D/.74,a=Math.floor(idx),b=Math.min(HERO-1,a+1),f=idx-a,at=i=>img['hero_'+String(i).padStart(2,'0')];
+  // con rete lenta usa il fotogramma caricato più vicino, così la pallina non sparisce mai
+  let A=at(a);for(let k=1;!A&&k<HERO;k++)A=at(a-k)||at(a+k);
+  const B=at(a)?at(b):null;
+  const x=cx-size/2,y=cy-size/2;
+  if(A)ctx.drawImage(A,x,y,size,size);
+  if(B&&f>.02){ctx.globalAlpha=f;ctx.drawImage(B,x,y,size,size);ctx.globalAlpha=1;}
+}
+function bg(cx,cy,r,a){ctx.fillStyle='#030605';ctx.fillRect(0,0,W,H);const q=ctx.createRadialGradient(cx,cy,0,cx,cy,r);
+  q.addColorStop(0,`rgba(10,52,36,${.85*a})`);q.addColorStop(1,'rgba(3,6,5,0)');ctx.fillStyle=q;ctx.fillRect(0,0,W,H);}
+function fadeEdges(x,y,w,h){const f=Math.min(w,h)*.24;
+  const edge=(x0,y0,x1,y1,rx,ry,rw,rh)=>{const q=ctx.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,'rgba(3,6,5,1)');q.addColorStop(1,'rgba(3,6,5,0)');ctx.fillStyle=q;ctx.fillRect(rx,ry,rw,rh);};
+  if(y>0)edge(0,y,0,y+f,x-1,y-1,w+2,f+1);
+  if(y+h<H)edge(0,y+h,0,y+h-f,x-1,y+h-f,w+2,f+1);
+  if(x>0)edge(x,0,x+f,0,x-1,y-1,f+1,h+2);
+  if(x+w<W)edge(x+w,0,x+w-f,0,x+w-f,y-1,f+1,h+2);}
+
+// ---------- 2. strategia: dettaglio ----------
+function macro(im,zoom,drop){
+  bg(W*.5,portrait?H*.34:H*.4,portrait?W*.7:W*.6,1);
+  if(!im)return;
+  const s=(portrait?W*2.05/im.width:Math.max(W/im.width,H/im.height))*zoom,w=im.width*s,h=im.height*s;
+  const x=W*.5-w*.52,y=portrait?H*.42-h*.5:H-h+h*drop;
+  ctx.drawImage(im,x,y,w,h);
+  if(portrait)fadeEdges(x,y,w,h);
+}
+
+// ---------- 3. velocità: corde ----------
+function strings(p){
+  const P=img.strings_plate,B=img.strings_ball,m=META&&META.strings;bg(0,0,1,0);
+  if(!P||!B||!m)return;
+  const u=span(p,.445,.645);
+  const zoom=1+.07*u;
+  const s=(portrait?W*1.9/P.width:Math.max(W/P.width,H/P.height)*.9)*zoom;
+  const tx=portrait?W*.5:W*.66,ty=portrait?H*.38:H*.42;
+  const x=tx-m.ball[0]*s,y=ty-m.ball[1]*s;
+  const w=P.width*s,h=P.height*s;
+  // quota (in raggi) e schiacciamento
+  let height=0,q=0;
+  if(u<.34){const k=u/.34;height=4.2*(1-k);}
+  else if(u<.6){q=Math.sin(span(u,.34,.6)*Math.PI/2);}
+  else if(u<.66)q=1;
+  else if(u<.86){q=Math.cos(span(u,.66,.86)*Math.PI/2);}
+  else{const k=span(u,.86,1);height=4.2*k*(.7+.3*k);}
+  const f=q*COMP,a=Math.floor(f),b=Math.min(COMP,a+1),t=f-a,at=k=>img['strings_'+String(k).padStart(2,'0')];
+  const rest=()=>{ctx.drawImage(P,x,y,w,h);ctx.drawImage(B,x,y,w,h);};
+  if(q<=0){ctx.drawImage(P,x,y,w,h);fadeEdges(x,y,w,h);ctx.drawImage(B,x,y-height*m.unit*s,w,h);return;}
+  if(a>0&&at(a))ctx.drawImage(at(a),x,y,w,h);else rest();
+  if(t>.02&&at(b)){ctx.globalAlpha=t;ctx.drawImage(at(b),x,y,w,h);ctx.globalAlpha=1;}
+  fadeEdges(x,y,w,h);
+}
+
+// ---------- 4 e 5. terra rossa ----------
+let seed=5;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const dust=Array.from({length:650},()=>{const a=rnd()*6.283,k=Math.pow(rnd(),.7);return {vx:Math.cos(a)*k*1.5-.55,vy:.1+Math.pow(rnd(),1.7)*1.35,dz:Math.sin(a),r:.0045+Math.pow(rnd(),4)*.02,s:rnd()*6|0,x0:(rnd()-.5)*.8,a:rnd()};});
+// granelli irregolari, illuminati da destra come nella fotografia
+const grains=['#a8441d','#bd562a','#7c2f14','#c96f45','#93391a','#b14c22'].map(c=>{const k=document.createElement('canvas');k.width=k.height=32;const q=k.getContext('2d');
+  q.beginPath();for(let i=0;i<7;i++){const an=i/7*6.283,rr=9+rnd()*6;q[i?'lineTo':'moveTo'](16+Math.cos(an)*rr,16+Math.sin(an)*rr);}q.closePath();q.fillStyle=c;q.fill();
+  const l=q.createLinearGradient(28,6,4,26);l.addColorStop(0,'rgba(255,205,160,.45)');l.addColorStop(.5,'rgba(0,0,0,0)');l.addColorStop(1,'rgba(20,4,0,.6)');q.globalCompositeOperation='source-atop';q.fillStyle=l;q.fillRect(0,0,32,32);return k;});
+const puffs=Array.from({length:16},()=>({x:(rnd()-.72)*2.6,y:rnd()*.45,r:.25+rnd()*.5}));
+function clay(p){
+  const P=img.clay_plate,m=META&&META.clay;bg(0,0,1,0);
+  if(!P||!m)return;
+  const u=span(p,.66,.815),after=span(p,.815,1),push=ease(span(p,.815,.99));
+  const zoom=lerp(1.12,1,ease(span(p,.64,.815)))*(1+.05*push);
+  const R=m.radius;
+  const s=(portrait?Math.min(W*.74,H*.4)/(2*R):Math.max(W/P.width,H/P.height))*zoom;
+  const tx=portrait?W*.52:W*.675,ty=portrait?H*.38:H*.55;
+  let x=tx-m.ball[0]*s,y=ty-m.ball[1]*s;const w=P.width*s,h=P.height*s;
+  if(!portrait){x=Math.min(0,Math.max(W-w,x));y=Math.min(0,Math.max(H-h,y));}
+  ctx.drawImage(P,x,y,w,h);
+  const landed=ease(span(p,.8,.83)),S=img.clay_plate_shadow;
+  if(S&&landed>0){ctx.globalAlpha=landed;ctx.drawImage(S,x,y,w,h);ctx.globalAlpha=1;}
+  if(portrait)fadeEdges(x,y,w,h);
+  const bx=x+m.ball[0]*s,by=y+m.ball[1]*s,gy=y+m.ground[1]*s,gx=x+m.ground[0]*s,r=R*s;
+  const [cx0,cy0,cw,ch]=m.crop;
+  // caduta: parte in alto e accelera
+  const fall=1-u,dx=-2.1*r*(1-u),dy=-(by+r*.9)*fall;
+  const hit=span(p,.815,.85),squash=p<.815?0:Math.sin(hit*Math.PI)*(1-hit*.35);
+  if(landed<1){ // ombra che si stringe mentre la pallina si avvicina
+    const k=ease(u),sr=r*lerp(2.1,.95,k);ctx.save();ctx.translate(gx,gy);ctx.scale(1,.28);
+    const q=ctx.createRadialGradient(0,0,0,0,0,sr);q.addColorStop(0,`rgba(20,6,2,${.72*k*(1-landed)})`);q.addColorStop(1,'rgba(20,6,2,0)');
+    ctx.fillStyle=q;ctx.beginPath();ctx.arc(0,0,sr,0,7);ctx.fill();ctx.restore();}
+  const place=(im,offx,offy,sx,sy,rot)=>{if(!im)return;ctx.save();
+    ctx.translate(bx+offx,gy+offy);ctx.scale(sx,sy);ctx.translate(0,by-gy);ctx.rotate(rot);ctx.translate(-bx,-by);
+    ctx.drawImage(im,x+cx0*s,y+cy0*s,cw*s,ch*s);ctx.restore();};
+  const sx=1+.13*squash,sy=1-.19*squash,rot=-.55*(1-ease(u));
+  if(after>0){const t=Math.min(1,after*2.6),grow=1-Math.exp(-3*t),show=Math.min(1,after*14);
+    puffs.forEach(c=>{const pr=c.r*r*(.35+grow),px=gx+c.x*r*grow*1.25,py=gy-c.y*r*grow;
+      const q=ctx.createRadialGradient(px,py,0,px,py,pr);q.addColorStop(0,`rgba(214,112,62,${.3*show*(1-t*.75)})`);q.addColorStop(1,'rgba(214,112,62,0)');ctx.fillStyle=q;ctx.beginPath();ctx.arc(px,py,pr,0,7);ctx.fill();});}
+  if(u>0)place(img.clay_ball_only,dx,dy,sx,sy,rot);
+  // polvere: funzione dello scorrimento, quindi torna indietro se si risale
+  if(after>0){const t=Math.min(1,after*2.6),grow=1-Math.exp(-3*t),show=Math.min(1,after*14);
+    dust.forEach(d=>{const air=Math.max(0,d.vy*t-1.35*t*t*d.vy),drift=grow;
+      const px=gx+(d.x0+d.vx*drift)*r*1.45,py=gy+d.dz*r*.2*drift-air*r*1.45,rr=Math.max(.6,d.r*r);
+      ctx.globalAlpha=show*(d.a*.5+.5)*(1-.25*t);ctx.drawImage(grains[d.s],px-rr,py-rr,rr*2,rr*2*(air>.02?1:.65));});
+    ctx.globalAlpha=1;}
+}
+
+// ---------- montaggio ----------
+function draw(p,idx){
+  g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;g.fillStyle='#030605';g.fillRect(0,0,W,H);ctx=g;
+
+  const a1=1-ease(span(p,.2,.245)),a2=win(p,.195,.245,.415,.455),a3=win(p,.43,.465,.63,.665),a4=ease(span(p,.64,.675));
+  if(a1>0)scene(1,()=>hero(p,idx));
+  if(a2>0)scene(a2,()=>{
+    const cross=ease(span(p,.31,.345));
+    if(cross<1)macro(img.macroA,lerp(1,1.2,span(p,.2,.345)),portrait?0:.1);
+    if(cross>0){const A=ctx;scene2(cross,()=>macro(img.macroB,lerp(1.02,1.2,span(p,.31,.45)),portrait?0:.06));ctx=A;}});
+  if(a3>0)scene(a3,()=>strings(p));
+  if(a4>0)scene(a4,()=>clay(p));
+  ctx=g;
+  const side=Math.max(win(p,-1,0,.07,.12),win(p,.455,.495,.63,.665),win(p,.665,.695,.79,.815),ease(span(p,.83,.88)));
+  if(side>0)shade(side*(p<.2?(portrait?.6:0):1));
+  if(p>.2&&p<.43){const q=g.createLinearGradient(0,0,0,H*.52);q.addColorStop(0,'rgba(3,6,5,.95)');q.addColorStop(.55,'rgba(3,6,5,.8)');q.addColorStop(1,'rgba(3,6,5,0)');
+    if(!portrait){g.globalAlpha=win(p,.22,.26,.4,.43);g.fillStyle=q;g.fillRect(0,0,W,H*.52);g.globalAlpha=1;}
+    else shade(win(p,.22,.26,.4,.43));}
+}
+// seconda dissolvenza interna (tra i due dettagli)
+const layer2=document.createElement('canvas'),lg2=layer2.getContext('2d');
+function scene2(alpha,paint){
+  if(layer2.width!==cv.width||layer2.height!==cv.height){layer2.width=cv.width;layer2.height=cv.height;}
+  const under=ctx;ctx=lg2;lg2.setTransform(dpr,0,0,dpr,0,0);lg2.clearRect(0,0,W,H);paint();
+  under.save();under.globalAlpha=alpha;under.drawImage(layer2,0,0,W,H);under.restore();ctx=under;}
+
+// ---------- scorrimento ----------
+const story=document.getElementById('story');
+const target=()=>{const r=story.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-cv.clientHeight));};
+let cur=target(),idx=0,drawn=-1,last=0;
+function tick(now){
+  const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
+  const tg=target();
+  cur=still?tg:cur+(tg-cur)*(1-Math.exp(-dt*10));if(Math.abs(tg-cur)<.0002)cur=tg;
+  // da fermi la rotazione si posa su un fotogramma intero, senza sdoppiature
+  let want=ease(span(cur,0,.215))*(HERO-1)*.9+span(cur,0,.215)*(HERO-1)*.1;
+  if(cur===tg)want=Math.round(want);
+  const ni=still?Math.round(want):idx+(want-idx)*(1-Math.exp(-dt*16));
+  const moved=Math.abs(cur-drawn)>.00005||Math.abs(ni-idx)>.002;idx=Math.abs(want-ni)<.01?want:ni;
+  if((moved||dirty)&&story.getBoundingClientRect().bottom>0){draw(cur,idx);captions(cur);drawn=cur;dirty=false;}
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+window.__film={set(p){scrollTo({top:p*(story.offsetHeight-cv.clientHeight),behavior:'instant'});cur=p;idx=Math.round(ease(span(p,0,.215))*(HERO-1)*.9+span(p,0,.215)*(HERO-1)*.1);dirty=true;},loaded:()=>loaded+'/'+names.length};
+})();
+</script>
+</body>
 </html>
