@@ -59,6 +59,16 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
   #hint{display:none}
   nav span.mid{display:none}
 }
+@media (max-height:520px) and (min-aspect-ratio:1/1){ /* telefono in orizzontale */
+  .cap h1,.cap h2{font-size:clamp(1.9rem,11vh,3.4rem)}
+  .cap p{font-size:.9rem;line-height:1.5}
+  .side{top:calc(50% + 20px)}
+  .top{top:56px}
+  .kicker{margin-bottom:8px}
+  .rule{margin:12px 0}
+  .btn{margin-top:14px;padding:11px 22px}
+  #hint{display:none}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;translate:none;transition:none}}
 </style>
 </head>
@@ -118,7 +128,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 
 // posizioni misurate nei rendering
-const META={"strings": {"ball": [800.0, 324.35996532440186], "unit": 271.82498574256897}, "clay": {"ball": [1295.7941436767578, 512.5481915473938], "radius": 413.13262939453125, "ground": [1286.3420104980469, 903.3279347419739], "crop": [345, 0, 1575, 1080]}};
+const META={"strings": {"ball": [800.0, 324.35996532440186], "unit": 271.82498574256897}, "clay": {"ball": [1295.7941436767578, 512.5481915473938], "radius": 413.13262939453125, "ground": [1286.3420104980469, 903.3279347419739], "crop": [345, 0, 1575, 1080]}, "set": {"l": {"hero": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47], "str": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]}, "s": {"hero": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47], "str": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30]}, "p": {"hero": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47], "str": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30]}}, "box": {"l": {"strings_ball": [480, 2, 650, 645], "clay_ball_only": [465, 24, 982, 971]}, "s": {"strings_ball": [480, 2, 650, 645], "clay_ball_only": [465, 24, 982, 971]}, "p": {"macroA": [605, 0, 1120, 1260], "macroB": [605, 0, 1120, 1260], "strings_plate": [372, 0, 856, 900], "strings_ball": [480, 2, 650, 645], "sm_02": [372, 0, 856, 900], "sm_04": [372, 0, 856, 900], "strings_02": [372, 0, 856, 900], "sm_08": [372, 0, 856, 900], "sm_10": [372, 0, 856, 900], "strings_04": [372, 0, 856, 900], "sm_14": [372, 0, 856, 900], "sm_16": [372, 0, 856, 900], "strings_06": [372, 0, 856, 900], "sm_20": [372, 0, 856, 900], "sm_22": [372, 0, 856, 900], "strings_08": [372, 0, 856, 900], "sm_26": [372, 0, 856, 900], "sm_28": [372, 0, 856, 900], "strings_10": [372, 0, 856, 900], "clay_plate": [520, 0, 1400, 1080], "clay_plate_shadow": [520, 0, 1400, 1080], "clay_ball_only": [465, 24, 982, 971]}}, "dim": {"hero": [800, 800], "macroA": [2240, 1260], "macroB": [2240, 1260], "strings_plate": [1600, 900], "strings_ball": [1600, 900], "sm_01": [1600, 900], "sm_02": [1600, 900], "strings_01": [1600, 900], "sm_04": [1600, 900], "sm_05": [1600, 900], "strings_02": [1600, 900], "sm_07": [1600, 900], "sm_08": [1600, 900], "strings_03": [1600, 900], "sm_10": [1600, 900], "sm_11": [1600, 900], "strings_04": [1600, 900], "sm_13": [1600, 900], "sm_14": [1600, 900], "strings_05": [1600, 900], "sm_16": [1600, 900], "sm_17": [1600, 900], "strings_06": [1600, 900], "sm_19": [1600, 900], "sm_20": [1600, 900], "strings_07": [1600, 900], "sm_22": [1600, 900], "sm_23": [1600, 900], "strings_08": [1600, 900], "sm_25": [1600, 900], "sm_26": [1600, 900], "strings_09": [1600, 900], "sm_28": [1600, 900], "sm_29": [1600, 900], "strings_10": [1600, 900], "clay_plate": [1920, 1080], "clay_plate_shadow": [1920, 1080], "clay_ball_only": [1575, 1080]}};
 const HERO=48,COMP=30;
 // fotogramma k (1..30) di compressione delle corde: uno ogni tre è un rendering principale
 const fn=k=>k%3?'sm_'+String(k).padStart(2,'0'):'strings_'+String(k/3).padStart(2,'0');
@@ -128,16 +138,62 @@ const span=(p,a,b)=>clamp((p-a)/(b-a));
 // visibilità: entra tra a e b, esce tra c e d
 const win=(p,a,b,c,d)=>Math.min(ease(span(p,a,b)),1-ease(span(p,c,d)));
 
-// ---------- immagini ----------
-const names=[...Array.from({length:HERO},(_,i)=>'hero_'+String(i).padStart(2,'0')),'macroA','macroB','strings_plate','strings_ball',
-  ...Array.from({length:COMP/3},(_,i)=>fn(3*i+3)),...Array.from({length:COMP},(_,i)=>i+1).filter(k=>k%3).map(fn),'clay_plate','clay_plate_shadow','clay_ball_only'];
-const img={},bar=document.getElementById('load');let loaded=0,dirty=true;
-const coarse=[0,47,8,16,24,32,40,4,12,20,28,36,44];
-const hn=i=>'hero_'+String(i).padStart(2,'0');
-const queue=[...coarse.map(hn),...Array.from({length:HERO},(_,i)=>i).filter(i=>!coarse.includes(i)).map(hn),...names.slice(HERO)];
-function next(){const n=queue.shift();if(!n)return;const im=new Image();
-  const ready=()=>{img[n]=im;if(n.startsWith('hero_'))ball.add(+n.slice(5),im);loaded++;dirty=true;bar.style.width=100*loaded/names.length+'%';if(loaded===names.length)bar.style.opacity=0;next();};
-  im.onload=()=>{(im.decode?im.decode():Promise.resolve()).then(ready,ready);};im.onerror=next;im.src='/match-point/img/'+n+'.webp';}
+// ---------- immagini: una versione per tipo di schermo, scaricata quando serve ----------
+const img={},bar=document.getElementById('load');let dirty=true,tier=null,where=0,active=0,noAvif=false,lists={};
+const asked=new Set(),hn=i=>'hero_'+String(i).padStart(2,'0');
+// p = telefono in verticale, s = telefono in orizzontale o schermo piccolo, l = tablet e computer
+function pickTier(w,h){
+  const c=navigator.connection,saver=!!c&&(c.saveData||/2g|3g/.test(c.effectiveType||''));
+  if(h>=w)return w<=600&&h/w>=1.4?'p':(w<=600||saver?'s':'l');
+  return h<=500||saver?'s':'l';}
+// prima gli estremi e pochi fotogrammi distanziati, poi quelli in mezzo
+const spread=a=>{const o=new Set([a[0],a[a.length-1]]);for(const k of [8,4,2,1])for(let i=0;i<a.length;i+=k)o.add(a[i]);return [...o];};
+const REACH={hero:[0,.245],macro:[.195,.455],strings:[.43,.665],clay:[.64,1]};
+function makeLists(){const S=META.set[tier];return {hero:spread(S.hero).map(hn),macro:['macroA','macroB'],
+  strings:['strings_plate','strings_ball',...spread(S.str).map(fn)],clay:['clay_plate','clay_ball_only','clay_plate_shadow']};}
+// la prossima immagine: prima la sezione in cui ci si trova, poi quella che sta per arrivare
+function wanted(){let best=null,bd=9;
+  for(const g in REACH){const [a,b]=REACH[g];if(a>where+.3||b<where-.15)continue;
+    const d=where<a?a-where:where>b?(where-b)*2:0;
+    if(d<bd){const n=lists[g].find(n=>!asked.has(n));if(n){best=n;bd=d;}}}
+  return best;}
+function pump(){while(active<6){const n=wanted();if(!n)break;asked.add(n);load(n,tier);}}
+function progress(){let n=0;asked.forEach(k=>{if(img[k])n++;});bar.style.width=100*n/(asked.size||1)+'%';bar.style.opacity=n>=asked.size?0:1;}
+function load(n,t){
+  const urls=[];if(!noAvif)urls.push(['/match-point/img/'+t+'/'+n+'.avif',t]);
+  if(t==='p')urls.push(['/match-point/img/p/'+n+'.webp',t]);
+  urls.push(['/match-point/img/'+n+'.webp',null]); // riserva a piena grandezza per i browser senza AVIF
+  active++;
+  const attempt=()=>{const u=urls.shift();if(!u){active--;pump();return;}
+    const im=new Image();
+    const ready=()=>{active--;if(t===tier)store(n,im,u[1]);pump();};
+    im.onload=()=>{(im.decode?im.decode():Promise.resolve()).then(ready,ready);};
+    im.onerror=()=>{if(u[0].endsWith('.avif'))noAvif=true;attempt();};
+    im.src=u[0];};
+  attempt();}
+function store(n,im,t){
+  const dim=META.dim[n.startsWith('hero_')?'hero':n];
+  if(img[n]){img[n].dead=true;if(img[n].bmp)img[n].bmp.close();}
+  // box = porzione dell'originale contenuta nel file (le versioni ridotte sono ritagliate)
+  img[n]={im,box:(t&&META.box[t][n])||[0,0,dim[0],dim[1]],sw:dim[0],sh:dim[1]};
+  if(n.startsWith('hero_'))ball.add(+n.slice(5),im);
+  dirty=true;progress();hold();}
+function put(c,n,X,Y,z){const r=img[n];if(r)c.drawImage(r.bmp||r.im,X+r.box[0]*z,Y+r.box[1]*z,r.box[2]*z,r.box[3]*z);}
+// le immagini grandi vengono decodificate prima di arrivare alla loro sezione, e liberate quando è lontana.
+// Una alla volta: prepararle tutte insieme bloccherebbe la pagina per un istante
+let busy=false;
+function hold(){
+  if(!window.createImageBitmap)return;
+  let next=null;
+  for(const [g,a,b] of [['macro',.08,.52],['strings',.2,.75],['clay',.48,2]]){
+    const near=where>a&&where<b,far=where<a-.12||where>b+.12; // il margine evita di rifare il lavoro andando avanti e indietro
+    for(const n of lists[g]){const r=img[n];if(!r)continue;
+      if(near){if(!next&&!r.bmp&&!r.bad)next=r;}
+      else if(far&&r.bmp){r.bmp.close();r.bmp=null;}}}
+  if(!next||busy)return;
+  busy=true;const r=next,done=()=>setTimeout(()=>{busy=false;hold();},16);
+  createImageBitmap(r.im).then(m=>{if(r.dead)m.close();else r.bmp=m;done();},()=>{r.bad=true;done();});
+}
 
 // ---------- la pallina dell'apertura ----------
 // Nota la geometria del rendering (sfera, camera, asse di rotazione), ogni angolo intermedio si ricava
@@ -166,7 +222,7 @@ const ball=(function(){
     cv.addEventListener('webglcontextlost',e=>{e.preventDefault();off=true;dirty=true;});
   }
   return {
-    add(i,im){if(off)return;try{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);
+    add(i,im){if(off)return;try{if(tex[i])gl.deleteTexture(tex[i]);const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);
         gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
         [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v));
         tex[i]=t;}catch(e){off=true;}}, // aperto da file locale il browser lo vieta: si usa la dissolvenza
@@ -180,7 +236,6 @@ const ball=(function(){
       gl.drawArrays(gl.TRIANGLES,0,3);return cv;}
   };
 })();
-for(let i=0;i<6;i++)next();
 
 // ---------- testi ----------
 document.querySelectorAll('[data-words]').forEach(p=>{p.innerHTML=p.textContent.split(' ').map(w=>'<span class="w">'+w+'</span>').join(' ');});
@@ -200,7 +255,8 @@ function captions(p){
 // ---------- tela ----------
 const cv=document.getElementById('c'),g=cv.getContext('2d');
 let W=1,H=1,dpr=1;
-function resize(){dpr=Math.min(devicePixelRatio||1,1.5);W=cv.clientWidth;H=cv.clientHeight;portrait=W/H<=1;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);dirty=true;}
+function resize(){dpr=Math.min(devicePixelRatio||1,1.5);W=cv.clientWidth;H=cv.clientHeight;portrait=W/H<=1;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);dirty=true;
+  const t=pickTier(W,H);if(t!==tier){tier=t;asked.clear();lists=makeLists();pump();}}
 addEventListener('resize',resize);resize();
 
 function shade(a){ // scurisce il lato del testo
@@ -227,12 +283,15 @@ function hero(p,idx){
   bg(cx,cy,D*1.15,1);
   const size=D/.74,x=cx-size/2,y=cy-size/2,GLB=ball.get(idx,size*dpr);
   if(GLB){ctx.drawImage(GLB,x,y,size,size);return;}
-  const a=Math.floor(idx),b=Math.min(HERO-1,a+1),f=idx-a,at=i=>img[hn(i)];
-  let A=at(a);for(let k=1;!A&&k<HERO;k++)A=at(a-k)||at(a+k);
-  if(at(a)&&at(b)&&f>.001){ // somma esatta dei due fotogrammi, senza schiarire il bordo del feltro
-    mg.clearRect(0,0,800,800);mg.globalCompositeOperation='source-over';mg.globalAlpha=1-f;mg.drawImage(at(a),0,0);
-    mg.globalCompositeOperation='lighter';mg.globalAlpha=f;mg.drawImage(at(b),0,0);A=mix;}
-  if(A)ctx.drawImage(A,x,y,size,size);
+  let a=Math.floor(idx);while(a>=0&&!img[hn(a)])a--;let b=Math.floor(idx)+1;while(b<HERO&&!img[hn(b)])b++;
+  if(a<0&&b>=HERO)return;if(a<0)a=b;if(b>=HERO)b=a;
+  const f=b>a?clamp((idx-a)/(b-a)):0,A=img[hn(a)].im,B=img[hn(b)].im;
+  let out=A;
+  if(f>.001){ // somma esatta dei due fotogrammi, senza schiarire il bordo del feltro
+    const n=A.naturalWidth;if(mix.width!==n)mix.width=mix.height=n;
+    mg.clearRect(0,0,n,n);mg.globalCompositeOperation='source-over';mg.globalAlpha=1-f;mg.drawImage(A,0,0,n,n);
+    mg.globalCompositeOperation='lighter';mg.globalAlpha=f;mg.drawImage(B,0,0,n,n);out=mix;}
+  ctx.drawImage(out,x,y,size,size);
 }
 function bg(cx,cy,r,a){ctx.fillStyle='#030605';ctx.fillRect(0,0,W,H);const q=ctx.createRadialGradient(cx,cy,0,cx,cy,r);
   q.addColorStop(0,`rgba(10,52,36,${.85*a})`);q.addColorStop(1,'rgba(3,6,5,0)');ctx.fillStyle=q;ctx.fillRect(0,0,W,H);}
@@ -244,48 +303,46 @@ function fadeEdges(x,y,w,h){const f=Math.min(w,h)*.24;
   if(x+w<W)edge(x+w,0,x+w-f,0,x+w-f,y-1,f+1,h+2);}
 
 // ---------- 2. strategia: dettaglio ----------
-function macro(im,zoom,drop){
+const layer2=document.createElement('canvas'),lg2=layer2.getContext('2d');
+function details(p){
   bg(W*.5,portrait?H*.34:H*.4,portrait?W*.7:W*.6,1);
-  if(!im)return;
-  const s=(portrait?W*2.05/im.width:Math.max(W/im.width,H/im.height))*zoom,w=im.width*s,h=im.height*s;
-  const x=W*.5-w*.52,y=portrait?H*.42-h*.5:H-h+h*drop;
-  ctx.drawImage(im,x,y,w,h);
-  if(portrait)fadeEdges(x,y,w,h);
+  const zoom=lerp(1,1.24,span(p,.2,.455)),cross=ease(span(p,.28,.39));
+  const place=(n,drop)=>{const r=img[n];if(!r)return null;
+    const z=(portrait?W*2.05/r.sw:Math.max(W/r.sw,H/r.sh))*zoom,w=r.sw*z,h=r.sh*z;
+    return {n,z,w,h,x:W*.5-w*.52,y:portrait?H*.42-h*.5:H-h+h*drop};};
+  const A=place('macroA',portrait?0:.1),B=place('macroB',portrait?0:.06),show=m=>put(ctx,m.n,m.x,m.y,m.z);
+  const only=cross<=0||!B?A:cross>=1||!A?B:null;
+  if(only)show(only);
+  else if(A&&B){ // somma esatta delle due foto su un livello a parte
+    if(layer2.width!==cv.width||layer2.height!==cv.height){layer2.width=cv.width;layer2.height=cv.height;}
+    lg2.setTransform(dpr,0,0,dpr,0,0);lg2.globalCompositeOperation='source-over';lg2.clearRect(0,0,W,H);
+    lg2.globalAlpha=1-cross;put(lg2,A.n,A.x,A.y,A.z);
+    lg2.globalCompositeOperation='lighter';lg2.globalAlpha=cross;put(lg2,B.n,B.x,B.y,B.z);lg2.globalAlpha=1;
+    ctx.drawImage(layer2,0,0,W,H);}
+  const m=only||A;if(portrait&&m)fadeEdges(m.x,m.y,m.w,m.h);
 }
 
 // ---------- 3. velocità: corde ----------
-// i fotogrammi vengono decodificati prima di arrivare alla sezione (e liberati quando è lontana),
-// così lo scorrimento non resta mai in attesa della decodifica
-const bmp=new Map();
-function hold(p){
-  if(!window.createImageBitmap)return;
-  const near=p>.28&&p<.75,opt=portrait?{resizeWidth:1120,resizeHeight:630,resizeQuality:'high'}:{};
-  for(let k=1;k<=COMP;k++){const n=fn(k);
-    if(near&&img[n]&&!bmp.has(n)){bmp.set(n,null);createImageBitmap(img[n],opt).then(b=>{if(bmp.has(n))bmp.set(n,b);else b.close();},()=>{});}
-    else if(!near&&bmp.has(n)){const b=bmp.get(n);if(b)b.close();bmp.delete(n);}}
-}
-const frame=k=>bmp.get(fn(k))||img[fn(k)];
 function strings(p){
   const P=img.strings_plate,B=img.strings_ball,m=META&&META.strings;bg(0,0,1,0);
   if(!P||!B||!m)return;
   const u=span(p,.445,.645);
   const zoom=1+.07*u;
-  const s=(portrait?W*1.9/P.width:Math.max(W/P.width,H/P.height)*.9)*zoom;
+  const s=(portrait?W*1.9/P.sw:Math.max(W/P.sw,H/P.sh)*.9)*zoom;
   const tx=portrait?W*.5:W*.66,ty=portrait?H*.38:H*.42;
   const x=tx-m.ball[0]*s,y=ty-m.ball[1]*s;
-  const w=P.width*s,h=P.height*s;
+  const w=P.sw*s,h=P.sh*s;
   // quota (in raggi) e schiacciamento: caduta, un solo affondo continuo nelle corde, ripartenza
   let height=0,q=0;
   if(u<.34){const k=u/.34;height=4.2*(1-k);}
   else if(u<.74)q=Math.sin(Math.PI*span(u,.34,.74));
   else{const k=span(u,.74,1);height=4.2*k*(.7+.3*k);}
-  const f=q*COMP,a=Math.floor(f),b=Math.min(COMP,a+1),t=f-a;
-  // se un intermedio non è ancora arrivato si usa il fotogramma principale più vicino
-  const at=k=>frame(k)||frame(Math.max(3,Math.round(k/3)*3));
-  const rest=()=>{ctx.drawImage(P,x,y,w,h);ctx.drawImage(B,x,y,w,h);};
-  if(q<=0){ctx.drawImage(P,x,y,w,h);fadeEdges(x,y,w,h);ctx.drawImage(B,x,y-height*m.unit*s,w,h);return;}
-  if(a>0&&at(a))ctx.drawImage(at(a),x,y,w,h);else rest();
-  if(t>.02&&at(b)){ctx.globalAlpha=t;ctx.drawImage(at(b),x,y,w,h);ctx.globalAlpha=1;}
+  // i due fotogrammi disponibili attorno alla posizione (sul telefono ne bastano metà)
+  const f=q*COMP;let lo=0,hi=0;
+  for(let k=1;k<=COMP;k++)if(img[fn(k)]){if(k<=f)lo=k;else{hi=k;break;}}
+  if(q<=0){put(ctx,'strings_plate',x,y,s);fadeEdges(x,y,w,h);put(ctx,'strings_ball',x,y-height*m.unit*s,s);return;}
+  if(lo)put(ctx,fn(lo),x,y,s);else{put(ctx,'strings_plate',x,y,s);put(ctx,'strings_ball',x,y,s);}
+  if(hi){const t=(f-lo)/(hi-lo);if(t>.02){ctx.globalAlpha=t;put(ctx,fn(hi),x,y,s);ctx.globalAlpha=1;}}
   fadeEdges(x,y,w,h);
 }
 
@@ -303,13 +360,13 @@ function clay(p){
   const u=span(p,.66,.815),after=span(p,.815,1),push=ease(span(p,.815,.99));
   const zoom=lerp(1.12,1,ease(span(p,.64,.815)))*(1+.05*push);
   const R=m.radius;
-  const s=(portrait?Math.min(W*.74,H*.4)/(2*R):Math.max(W/P.width,H/P.height))*zoom;
+  const s=(portrait?Math.min(W*.74,H*.4)/(2*R):Math.max(W/P.sw,H/P.sh))*zoom;
   const tx=portrait?W*.52:W*.675,ty=portrait?H*.38:H*.55;
-  let x=tx-m.ball[0]*s,y=ty-m.ball[1]*s;const w=P.width*s,h=P.height*s;
-  if(!portrait){x=Math.min(0,Math.max(W-w,x));y=Math.min(0,Math.max(H-h,y));}
-  ctx.drawImage(P,x,y,w,h);
+  let x=tx-m.ball[0]*s,y=ty-m.ball[1]*s;const w=P.sw*s,h=P.sh*s;
+  if(w>=W)x=Math.min(0,Math.max(W-w,x));if(!portrait)y=Math.min(0,Math.max(H-h,y)); // l'immagine copre sempre i lati
+  put(ctx,'clay_plate',x,y,s);
   const landed=ease(span(p,.8,.83)),S=img.clay_plate_shadow;
-  if(S&&landed>0){ctx.globalAlpha=landed;ctx.drawImage(S,x,y,w,h);ctx.globalAlpha=1;}
+  if(S&&landed>0){ctx.globalAlpha=landed;put(ctx,'clay_plate_shadow',x,y,s);ctx.globalAlpha=1;}
   if(portrait)fadeEdges(x,y,w,h);
   const bx=x+m.ball[0]*s,by=y+m.ball[1]*s,gy=y+m.ground[1]*s,gx=x+m.ground[0]*s,r=R*s;
   const [cx0,cy0,cw,ch]=m.crop;
@@ -320,9 +377,9 @@ function clay(p){
     const k=ease(u),sr=r*lerp(2.1,.95,k);ctx.save();ctx.translate(gx,gy);ctx.scale(1,.28);
     const q=ctx.createRadialGradient(0,0,0,0,0,sr);q.addColorStop(0,`rgba(20,6,2,${.72*k*(1-landed)})`);q.addColorStop(1,'rgba(20,6,2,0)');
     ctx.fillStyle=q;ctx.beginPath();ctx.arc(0,0,sr,0,7);ctx.fill();ctx.restore();}
-  const place=(im,offx,offy,sx,sy,rot)=>{if(!im)return;ctx.save();
+  const place=(r,offx,offy,sx,sy,rot)=>{if(!r)return;ctx.save();
     ctx.translate(bx+offx,gy+offy);ctx.scale(sx,sy);ctx.translate(0,by-gy);ctx.rotate(rot);ctx.translate(-bx,-by);
-    ctx.drawImage(im,x+cx0*s,y+cy0*s,cw*s,ch*s);ctx.restore();};
+    ctx.drawImage(r.bmp||r.im,x+(cx0+r.box[0])*s,y+(cy0+r.box[1])*s,r.box[2]*s,r.box[3]*s);ctx.restore();};
   const sx=1+.13*squash,sy=1-.19*squash,rot=-.55*(1-ease(u));
   if(after>0){const t=Math.min(1,after*2.6),grow=1-Math.exp(-3*t),show=Math.min(1,after*14);
     puffs.forEach(c=>{const pr=c.r*r*(.35+grow),px=gx+c.x*r*grow*1.25,py=gy-c.y*r*grow;
@@ -342,10 +399,7 @@ function draw(p,idx){
 
   const a1=1-ease(span(p,.2,.245)),a2=win(p,.195,.245,.415,.455),a3=win(p,.43,.465,.63,.665),a4=ease(span(p,.64,.675));
   if(a1>0)scene(1,()=>hero(p,idx));
-  if(a2>0)scene(a2,()=>{
-    const cross=ease(span(p,.31,.345));
-    if(cross<1)macro(img.macroA,lerp(1,1.2,span(p,.2,.345)),portrait?0:.1);
-    if(cross>0){const A=ctx;scene2(cross,()=>macro(img.macroB,lerp(1.02,1.2,span(p,.31,.45)),portrait?0:.06));ctx=A;}});
+  if(a2>0)scene(a2,()=>details(p));
   if(a3>0)scene(a3,()=>strings(p));
   if(a4>0)scene(a4,()=>clay(p));
   ctx=g;
@@ -355,13 +409,6 @@ function draw(p,idx){
     if(!portrait){g.globalAlpha=win(p,.22,.26,.4,.43);g.fillStyle=q;g.fillRect(0,0,W,H*.52);g.globalAlpha=1;}
     else shade(win(p,.22,.26,.4,.43));}
 }
-// seconda dissolvenza interna (tra i due dettagli)
-const layer2=document.createElement('canvas'),lg2=layer2.getContext('2d');
-function scene2(alpha,paint){
-  if(layer2.width!==cv.width||layer2.height!==cv.height){layer2.width=cv.width;layer2.height=cv.height;}
-  const under=ctx;ctx=lg2;lg2.setTransform(dpr,0,0,dpr,0,0);lg2.clearRect(0,0,W,H);paint();
-  under.save();under.globalAlpha=alpha;under.drawImage(layer2,0,0,W,H);under.restore();ctx=under;}
-
 // ---------- scorrimento ----------
 const story=document.getElementById('story');
 // lo scorrimento non è uniforme: la scena delle corde richiede meno strada delle altre
@@ -374,11 +421,11 @@ function tick(now){
   const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
   const tg=target();
   cur=still?tg:cur+(tg-cur)*(1-Math.exp(-dt*11));if(Math.abs(tg-cur)<.00004)cur=tg;
-  if((cur!==drawn||dirty)&&story.getBoundingClientRect().bottom>0){hold(cur);draw(cur,heroIdx(cur));captions(cur);drawn=cur;dirty=false;}
+  if((cur!==drawn||dirty)&&story.getBoundingClientRect().bottom>0){where=cur;pump();hold();draw(cur,heroIdx(cur));captions(cur);drawn=cur;dirty=false;}
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
-window.__film={set(p){scrollTo({top:along(p,1,0)/SEG[3][0]*(story.offsetHeight-cv.clientHeight),behavior:'instant'});cur=p;dirty=true;},loaded:()=>loaded+'/'+names.length,gl:()=>!!ball.get(10.5,64)};
+window.__film={set(p){scrollTo({top:along(p,1,0)/SEG[3][0]*(story.offsetHeight-cv.clientHeight),behavior:'instant'});cur=p;dirty=true;},loaded:()=>[...asked].filter(k=>img[k]).length+'/'+asked.size,tier:()=>tier,gl:()=>!!ball.get(10.5,64)};
 })();
 </script>
 </body>
