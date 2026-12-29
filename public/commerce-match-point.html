@@ -13,7 +13,6 @@
 @font-face{font-family:MR;font-weight:500;font-display:swap;src:url(/match-point/fonts/manrope-latin-500-normal.woff2) format('woff2')}
 :root{--bg:#030605;--ivory:#f3efe4;--soft:#d9d6cc;--gold:#c2a566;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ivory);font:300 clamp(1rem,1.25vw,1.2rem)/1.7 MR,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:CG,Georgia,serif;font-weight:300;line-height:1.02;letter-spacing:-.008em;text-wrap:balance}
 h1{font-size:clamp(3.2rem,7vw,7.4rem)}
@@ -25,13 +24,25 @@ nav a:hover{color:var(--gold)}
 #story{position:relative;height:900vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 canvas{display:block;width:100%;height:100%}
-.cap{position:absolute;opacity:0;visibility:hidden;text-shadow:0 2px 24px #000c}
+.cap{position:absolute;z-index:1;opacity:0;visibility:hidden;text-shadow:0 2px 24px #000c}
 .side{left:clamp(18px,8vw,128px);top:50%;width:min(34rem,44vw)}
 .top{left:0;right:0;top:12vh;text-align:center;padding:0 18px}
 .top p{margin:14px auto 0;color:var(--ivory)}
 .kicker{font-size:.72rem;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:24px}
 .rule{width:56px;height:1px;background:var(--gold);margin:28px 0}
-.w{opacity:.16}
+.w{opacity:.16;transition:opacity .45s}
+.cap.on .w{opacity:1}
+#veil{position:fixed;inset:0;z-index:4;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .22s}
+#veil.on{opacity:1}
+section:focus{outline:none}
+#steps{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:clamp(14px,2.6vw,38px);padding:52px 16px 10px;background:linear-gradient(transparent,#030605b8 48%,#030605f2);opacity:0;visibility:hidden;pointer-events:none}
+#steps button{pointer-events:auto;flex:0 1 auto;min-width:4.5rem;background:none;border:0;padding:7px 0 6px;cursor:pointer;font:500 .66rem MR,sans-serif;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:#e2ded0;text-shadow:0 1px 8px #000;transition:color .3s}
+#steps i{display:block;position:relative;height:1px;margin-top:8px;background:#f3efe466}
+#steps i::after{content:'';position:absolute;inset:0;background:var(--gold);transform-origin:0 50%;transform:scaleX(var(--k,0))}
+#steps button[aria-current]{color:#fff}
+@media (hover:hover){#steps button:hover{color:var(--gold)}}
+#steps button:focus-visible{outline:2px solid var(--ivory);outline-offset:4px}
+@media (max-width:379px){#steps{gap:10px}#steps button{letter-spacing:.1em}}
 .btn{display:inline-block;margin-top:34px;border:1px solid var(--gold);padding:17px 36px;font:400 .72rem MR,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--ivory);background:#03060566;cursor:pointer;transition:background .35s,color .35s}
 .btn:hover{background:var(--gold);color:#14110a}
 .btn:focus-visible,nav a:focus-visible{outline:2px solid var(--ivory);outline-offset:4px}
@@ -49,7 +60,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
 .reveal{opacity:0;translate:0 28px;transition:opacity .9s,translate .9s}
 .reveal.in{opacity:1;translate:0 0}
 @media (max-aspect-ratio:1/1){
-  .side,.top{left:0;right:0;width:auto;top:auto;bottom:7svh;padding:0 24px;text-align:center}
+  .side,.top{left:0;right:0;width:auto;top:auto;bottom:max(7svh,58px);padding:0 24px;text-align:center}
   .side p,.top p{margin-left:auto;margin-right:auto}
   .side .rule{margin:18px auto}
   .side .btn,.side .kicker{margin-top:0}
@@ -67,13 +78,15 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
   .kicker{margin-bottom:8px}
   .rule{margin:12px 0}
   .btn{margin-top:14px;padding:11px 22px}
+  #steps{padding:26px 16px 4px}
   #hint{display:none}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;translate:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;translate:none;transition:none}.w{opacity:1;transition:none}#veil{transition:none}}
 </style>
 </head>
 <body>
 <div id="load"></div>
+<div id="veil" aria-hidden="true"></div>
 <nav><span>Gesca</span><span class="mid">Commerce Match Point</span><a href="#iscrizione">Iscrizione</a></nav>
 
 <main>
@@ -99,6 +112,11 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
       <a class="btn" href="#iscrizione">Richiedi il tuo posto</a>
     </div>
     <div id="hint" aria-hidden="true">Scorri</div>
+    <div id="steps" role="group" aria-label="Vai a un tema">
+      <button type="button" data-a=".2" data-b=".44" data-p=".33"><span>Strategia</span><i></i></button>
+      <button type="button" data-a=".44" data-b=".655" data-p=".515"><span>Velocità</span><i></i></button>
+      <button type="button" data-a=".655" data-b=".84" data-p=".75"><span>Prossimo colpo</span><i></i></button>
+    </div>
   </div>
 </section>
 
@@ -128,10 +146,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 
 // posizioni misurate nei rendering
-const META={"strings": {"ball": [800.0, 324.35996532440186], "unit": 271.82498574256897}, "clay": {"ball": [1295.7941436767578, 512.5481915473938], "radius": 413.13262939453125, "ground": [1286.3420104980469, 903.3279347419739], "crop": [345, 0, 1575, 1080]}, "set": {"l": {"hero": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47], "str": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]}, "s": {"hero": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47], "str": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30]}, "p": {"hero": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47], "str": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30]}}, "box": {"l": {"strings_ball": [480, 2, 650, 645], "clay_ball_only": [465, 24, 982, 971]}, "s": {"strings_ball": [480, 2, 650, 645], "clay_ball_only": [465, 24, 982, 971]}, "p": {"macroA": [605, 0, 1120, 1260], "macroB": [605, 0, 1120, 1260], "strings_plate": [372, 0, 856, 900], "strings_ball": [480, 2, 650, 645], "sm_02": [372, 0, 856, 900], "sm_04": [372, 0, 856, 900], "strings_02": [372, 0, 856, 900], "sm_08": [372, 0, 856, 900], "sm_10": [372, 0, 856, 900], "strings_04": [372, 0, 856, 900], "sm_14": [372, 0, 856, 900], "sm_16": [372, 0, 856, 900], "strings_06": [372, 0, 856, 900], "sm_20": [372, 0, 856, 900], "sm_22": [372, 0, 856, 900], "strings_08": [372, 0, 856, 900], "sm_26": [372, 0, 856, 900], "sm_28": [372, 0, 856, 900], "strings_10": [372, 0, 856, 900], "clay_plate": [520, 0, 1400, 1080], "clay_plate_shadow": [520, 0, 1400, 1080], "clay_ball_only": [465, 24, 982, 971]}}, "dim": {"hero": [800, 800], "macroA": [2240, 1260], "macroB": [2240, 1260], "strings_plate": [1600, 900], "strings_ball": [1600, 900], "sm_01": [1600, 900], "sm_02": [1600, 900], "strings_01": [1600, 900], "sm_04": [1600, 900], "sm_05": [1600, 900], "strings_02": [1600, 900], "sm_07": [1600, 900], "sm_08": [1600, 900], "strings_03": [1600, 900], "sm_10": [1600, 900], "sm_11": [1600, 900], "strings_04": [1600, 900], "sm_13": [1600, 900], "sm_14": [1600, 900], "strings_05": [1600, 900], "sm_16": [1600, 900], "sm_17": [1600, 900], "strings_06": [1600, 900], "sm_19": [1600, 900], "sm_20": [1600, 900], "strings_07": [1600, 900], "sm_22": [1600, 900], "sm_23": [1600, 900], "strings_08": [1600, 900], "sm_25": [1600, 900], "sm_26": [1600, 900], "strings_09": [1600, 900], "sm_28": [1600, 900], "sm_29": [1600, 900], "strings_10": [1600, 900], "clay_plate": [1920, 1080], "clay_plate_shadow": [1920, 1080], "clay_ball_only": [1575, 1080]}};
-const HERO=48,COMP=30;
-// fotogramma k (1..30) di compressione delle corde: uno ogni tre è un rendering principale
-const fn=k=>k%3?'sm_'+String(k).padStart(2,'0'):'strings_'+String(k/3).padStart(2,'0');
+const META={"strings": {"ball": [800.0, 324.35996532440186], "unit": 271.82498574256897}, "clay": {"ball": [1295.7941436767578, 512.5481915473938], "radius": 413.13262939453125, "ground": [1286.3420104980469, 903.3279347419739], "crop": [345, 0, 1575, 1080]}, "zoom": {"u": 0.4125, "v": 0.2975, "hero": 2.5326143606549745, "w": [2.2, 1.35, 0.85, 0.55]}, "set": {"l": {"hero": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]}, "s": {"hero": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47]}, "p": {"hero": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47]}}, "box": {"l": {"strings_ball": [480, 2, 650, 645], "clay_ball_only": [465, 24, 982, 971]}, "s": {"strings_ball": [480, 2, 650, 645], "clay_ball_only": [465, 24, 982, 971]}, "p": {"zoom_1": [306, 0, 1188, 1800], "zoom_2": [306, 0, 1188, 1800], "zoom_3": [306, 0, 1188, 1800], "zoom_4": [306, 0, 1188, 1800], "strings_plate": [372, 0, 856, 900], "strings_ball": [480, 2, 650, 645], "clay_plate": [520, 0, 1400, 1080], "clay_plate_shadow": [520, 0, 1400, 1080], "clay_ball_only": [465, 24, 982, 971]}}, "dim": {"hero": [800, 800], "zoom_1": [1800, 1800], "zoom_2": [1800, 1800], "zoom_3": [1800, 1800], "zoom_4": [1800, 1800], "strings_plate": [1600, 900], "strings_ball": [1600, 900], "clay_plate": [1920, 1080], "clay_plate_shadow": [1920, 1080], "clay_ball_only": [1575, 1080]}};
+const HERO=48;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=x=>x<0?0:x>1?1:x,ease=x=>{x=clamp(x);return x*x*(3-2*x)},lerp=(a,b,t)=>a+(b-a)*t;
 const span=(p,a,b)=>clamp((p-a)/(b-a));
@@ -148,9 +164,9 @@ function pickTier(w,h){
   return h<=500||saver?'s':'l';}
 // prima gli estremi e pochi fotogrammi distanziati, poi quelli in mezzo
 const spread=a=>{const o=new Set([a[0],a[a.length-1]]);for(const k of [8,4,2,1])for(let i=0;i<a.length;i+=k)o.add(a[i]);return [...o];};
-const REACH={hero:[0,.245],macro:[.195,.455],strings:[.43,.665],clay:[.64,1]};
-function makeLists(){const S=META.set[tier];return {hero:spread(S.hero).map(hn),macro:['macroA','macroB'],
-  strings:['strings_plate','strings_ball',...spread(S.str).map(fn)],clay:['clay_plate','clay_ball_only','clay_plate_shadow']};}
+const REACH={hero:[0,.2],zoom:[.17,.455],strings:[.43,.665],clay:[.64,1]};
+function makeLists(){const S=META.set[tier];return {hero:spread(S.hero).map(hn),zoom:META.zoom.w.map((w,i)=>'zoom_'+(i+1)),
+  strings:['strings_plate','strings_ball'],clay:['clay_plate','clay_ball_only','clay_plate_shadow']};}
 // la prossima immagine: prima la sezione in cui ci si trova, poi quella che sta per arrivare
 function wanted(){let best=null,bd=9;
   for(const g in REACH){const [a,b]=REACH[g];if(a>where+.3||b<where-.15)continue;
@@ -177,6 +193,7 @@ function store(n,im,t){
   // box = porzione dell'originale contenuta nel file (le versioni ridotte sono ritagliate)
   img[n]={im,box:(t&&META.box[t][n])||[0,0,dim[0],dim[1]],sw:dim[0],sh:dim[1]};
   if(n.startsWith('hero_'))ball.add(+n.slice(5),im);
+  if(n==='strings_plate')setTimeout(()=>bend(img[n],800,615,0),0); // prepara le corde prima che servano
   dirty=true;progress();hold();}
 function put(c,n,X,Y,z){const r=img[n];if(r)c.drawImage(r.bmp||r.im,X+r.box[0]*z,Y+r.box[1]*z,r.box[2]*z,r.box[3]*z);}
 // le immagini grandi vengono decodificate prima di arrivare alla loro sezione, e liberate quando è lontana.
@@ -185,7 +202,7 @@ let busy=false;
 function hold(){
   if(!window.createImageBitmap)return;
   let next=null;
-  for(const [g,a,b] of [['macro',.08,.52],['strings',.2,.75],['clay',.48,2]]){
+  for(const [g,a,b] of [['zoom',.05,.52],['strings',.2,.75],['clay',.48,2]]){
     const near=where>a&&where<b,far=where<a-.12||where>b+.12; // il margine evita di rifare il lavoro andando avanti e indietro
     for(const n of lists[g]){const r=img[n];if(!r)continue;
       if(near){if(!next&&!r.bmp&&!r.bad)next=r;}
@@ -238,7 +255,7 @@ const ball=(function(){
 })();
 
 // ---------- testi ----------
-document.querySelectorAll('[data-words]').forEach(p=>{p.innerHTML=p.textContent.split(' ').map(w=>'<span class="w">'+w+'</span>').join(' ');});
+document.querySelectorAll('[data-words]').forEach(p=>{p.innerHTML=p.textContent.split(' ').map((w,j)=>'<span class="w" style="transition-delay:'+(j*60)+'ms">'+w+'</span>').join(' ');});
 const caps=[1,2,3,4,5].map(i=>document.getElementById('c'+i));
 const WIN=[[-1,0,.055,.105],[.235,.265,.39,.425],[.455,.495,.615,.65],[.665,.695,.775,.805],[.84,.885,2,3]];
 let portrait=false;
@@ -246,11 +263,47 @@ function captions(p){
   caps.forEach((el,i)=>{const w=WIN[i],o=win(p,...w);
     el.style.opacity=o;el.style.visibility=o>.01?'visible':'hidden';
     el.style.translate=(el.classList.contains('side')&&!portrait?'0 calc(-50% + ':'0 calc(0px + ')+((1-o)*(p>w[2]?-26:26))+'px)';
-    const words=el.querySelectorAll('.w');
-    if(words.length){const k=span(p,w[0]+.01,lerp(w[1],w[2],.6))*words.length;words.forEach((s,j)=>s.style.opacity=still?1:.16+.84*clamp(k-j));}
+    // le parole si accendono a tempo appena il titolo compare: anche fermandosi, la frase si completa
+    if(o>.3)el.classList.add('on');else if(o<=.01)el.classList.remove('on');
   });
   document.getElementById('hint').style.opacity=1-ease(span(p,.01,.05));
+  stepper(p);
 }
+
+// ---------- salti: una breve dissolvenza invece di scorrere attraverso tutta l'animazione ----------
+const steps=document.getElementById('steps'),stepButtons=[...steps.children],veil=document.getElementById('veil');
+let jumps=0,stepSeen='';
+function stepper(p){ // si ridisegna solo quando cambia qualcosa di visibile
+  const so=Math.round(win(p,.1,.14,.825,.86)*20)/20;
+  const state=stepButtons.map(b=>{const a=+b.dataset.a,z=+b.dataset.b;return [p>=a&&p<z,Math.round(span(p,a,z)*40)/40];});
+  const key=so+'|'+state.join('|');if(key===stepSeen)return;stepSeen=key;
+  steps.style.opacity=so;steps.style.visibility=so>.01?'visible':'hidden';
+  stepButtons.forEach((b,i)=>{const [on,k]=state[i];
+    if(on)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+    b.lastElementChild.style.setProperty('--k',k);});
+}
+function jump(place,ready){
+  const id=++jumps;veil.classList.add('on');
+  setTimeout(()=>{if(id!==jumps)return;
+    scrollTo({top:place(),behavior:'instant'});
+    cur=where=target();dirty=true;pump();hold();
+    const t0=performance.now(),open=()=>{if(id!==jumps)return;
+      if(!ready()&&performance.now()-t0<1500){setTimeout(open,60);return;} // si scopre a immagini pronte
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{if(id===jumps)veil.classList.remove('on');}));};
+    open();},still?0:230);
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const t=document.querySelector(a.getAttribute('href'));
+  if(!t||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  e.preventDefault();
+  jump(()=>t.getBoundingClientRect().top+scrollY,()=>true);
+  try{history.replaceState(null,'',a.hash);}catch(_){}
+  t.tabIndex=-1;t.focus({preventScroll:true});
+}));
+stepButtons.forEach(b=>b.addEventListener('click',()=>{const p=+b.dataset.p;
+  const need=()=>(p<.43?[...lists.zoom,hn(HERO-1)]:p<.65?['strings_plate','strings_ball']:lists.clay).every(n=>img[n]);
+  jump(()=>story.offsetTop+along(p,1,0)/SEG[3][0]*(story.offsetHeight-cv.clientHeight),need);
+}));
 
 // ---------- tela ----------
 const cv=document.getElementById('c'),g=cv.getContext('2d');
@@ -272,16 +325,11 @@ function scene(alpha,paint){if(alpha<=.004)return;
   const main=ctx;ctx=lg;lg.setTransform(dpr,0,0,dpr,0,0);lg.clearRect(0,0,W,H);paint();ctx=main;
   g.globalAlpha=alpha;g.drawImage(layer,0,0,W,H);g.globalAlpha=1;}
 let ctx=g;
-// ---------- 1. apertura ----------
+// ---------- 1 e 2. apertura e zoomata nel feltro: un'unica ripresa ----------
 const mix=document.createElement('canvas');mix.width=mix.height=800;const mg=mix.getContext('2d');
-function hero(p,idx){
-  const u=span(p,0,.2),push=ease(span(p,.165,.245));
-  const move=ease(span(u,.2,.75));
-  let D=portrait?Math.min(W*.82,H*.44):Math.min(H*.76,W*.48);
-  D*=lerp(1,1.1,move)*(1+push*push*2.2);
-  const cx=portrait?W*.5:lerp(W*.69,W*.5,move),cy=portrait?lerp(H*.36,H*.45,move):H*.53;
-  bg(cx,cy,D*1.15,1);
-  const size=D/.74,x=cx-size/2,y=cy-size/2,GLB=ball.get(idx,size*dpr);
+// la pallina all'angolo richiesto, in un quadrato di lato size
+function ballAt(idx,x,y,size){
+  const GLB=ball.get(idx,size*dpr);
   if(GLB){ctx.drawImage(GLB,x,y,size,size);return;}
   let a=Math.floor(idx);while(a>=0&&!img[hn(a)])a--;let b=Math.floor(idx)+1;while(b<HERO&&!img[hn(b)])b++;
   if(a<0&&b>=HERO)return;if(a<0)a=b;if(b>=HERO)b=a;
@@ -293,6 +341,48 @@ function hero(p,idx){
     mg.globalCompositeOperation='lighter';mg.globalAlpha=f;mg.drawImage(B,0,0,n,n);out=mix;}
   ctx.drawImage(out,x,y,size,size);
 }
+// i livelli di zoom hanno i bordi sfumati; questa è la stessa sfumatura, per "fare posto" a ciascuno
+const FEATHER=.08,mask=document.createElement('canvas');
+(function(){const n=256;mask.width=mask.height=n;const q=mask.getContext('2d'),d=q.createImageData(n,n);
+  const m=i=>ease(Math.min(i,n-1-i)/(n-1)/FEATHER);
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++)d.data[(y*n+x)*4+3]=Math.round(255*m(x)*m(y));
+  q.putImageData(d,0,0);})();
+const layer2=document.createElement('canvas'),lg2=layer2.getContext('2d');
+function opening(p,idx){
+  const u=span(p,0,.2),move=ease(span(u,.2,.75));
+  const D=(portrait?Math.min(W*.82,H*.44):Math.min(H*.76,W*.48))*lerp(1,1.1,move);
+  const cx=portrait?W*.5:lerp(W*.69,W*.5,move),cy=portrait?lerp(H*.36,H*.45,move):H*.53;
+  const size=D/.74,Z=META.zoom,unit=size/Z.hero,M=Math.max(W,H); // unit: pixel per unità di scena
+  // zoom: parte dolce e poi procede a velocità costante (esponenziale, come un vero obiettivo)
+  const end=M*1.2/(unit*Z.w[Z.w.length-1]),t=span(p,.17,.455),a=.22;
+  const k=(t<a?t*t/(2*a):t-a/2)/(1-a/2),z=Math.pow(end,k);
+  // il punto della cucitura verso cui si zooma scivola al centro dello schermo
+  const slide=ease(span(k,0,.65)),du=(Z.u-.5)*size,dv=(Z.v-.5)*size;
+  const tx=lerp(cx+du,W*.5,slide),ty=lerp(cy+dv,portrait?H*.42:H*.56,slide);
+  const hx=tx-du*z,hy=ty-dv*z,hs=size*z; // centro e lato del fotogramma dell'apertura
+  bg(hx,hy,D*1.15*Math.sqrt(z),1);
+  const gate=ease(span(z,1.1,1.6));
+  const levels=Z.w.map((w,i)=>{const n='zoom_'+(i+1),r=img[n],side=unit*z*w;
+    return {n,r,side,x:tx-side/2,y:ty-side/2,a:r?gate*ease(span(side/M,.5,.9)):0};});
+  if(levels.every(l=>l.a<=.002)){ballAt(idx,hx-hs/2,hy-hs/2,hs);return;}
+  // il livello più dettagliato che copre già tutto lo schermo rende inutili quelli sotto
+  let base=-1;
+  levels.forEach((l,i)=>{if(l.a>=1){const r=l.r,z0=l.side/r.sw,e=FEATHER;
+    const x0=l.x+(r.box[0]+r.box[2]*e)*z0,x1=l.x+(r.box[0]+r.box[2]*(1-e))*z0;
+    const y0=l.y+(r.box[1]+r.box[3]*e)*z0,y1=l.y+(r.box[1]+r.box[3]*(1-e))*z0;
+    if(x0<=0&&y0<=0&&x1>=W&&y1>=H)base=i;}});
+  if(layer2.width!==cv.width||layer2.height!==cv.height){layer2.width=cv.width;layer2.height=cv.height;}
+  lg2.setTransform(dpr,0,0,dpr,0,0);lg2.globalCompositeOperation='source-over';lg2.globalAlpha=1;lg2.clearRect(0,0,W,H);
+  if(base<0)put(lg2,hn(HERO-1),hx-hs/2,hy-hs/2,hs/800);
+  for(let i=Math.max(0,base);i<levels.length;i++){const l=levels[i];if(l.a<=.002)continue;
+    const r=l.r,z0=l.side/r.sw;
+    if(i!==base){ // sostituzione esatta: si toglie quanto c'è sotto e si aggiunge il livello nuovo
+      lg2.globalAlpha=l.a;lg2.globalCompositeOperation='destination-out';
+      lg2.drawImage(mask,l.x+r.box[0]*z0,l.y+r.box[1]*z0,r.box[2]*z0,r.box[3]*z0);
+      lg2.globalCompositeOperation='lighter';}
+    put(lg2,l.n,l.x,l.y,z0);lg2.globalAlpha=1;lg2.globalCompositeOperation='source-over';}
+  ctx.drawImage(layer2,0,0,W,H);
+}
 function bg(cx,cy,r,a){ctx.fillStyle='#030605';ctx.fillRect(0,0,W,H);const q=ctx.createRadialGradient(cx,cy,0,cx,cy,r);
   q.addColorStop(0,`rgba(10,52,36,${.85*a})`);q.addColorStop(1,'rgba(3,6,5,0)');ctx.fillStyle=q;ctx.fillRect(0,0,W,H);}
 function fadeEdges(x,y,w,h){const f=Math.min(w,h)*.24;
@@ -302,27 +392,37 @@ function fadeEdges(x,y,w,h){const f=Math.min(w,h)*.24;
   if(x>0)edge(x,0,x+f,0,x-1,y-1,f+1,h+2);
   if(x+w<W)edge(x+w,0,x+w-f,0,x+w-f,y-1,f+1,h+2);}
 
-// ---------- 2. strategia: dettaglio ----------
-const layer2=document.createElement('canvas'),lg2=layer2.getContext('2d');
-function details(p){
-  bg(W*.5,portrait?H*.34:H*.4,portrait?W*.7:W*.6,1);
-  const zoom=lerp(1,1.24,span(p,.2,.455)),cross=ease(span(p,.28,.39));
-  const place=(n,drop)=>{const r=img[n];if(!r)return null;
-    const z=(portrait?W*2.05/r.sw:Math.max(W/r.sw,H/r.sh))*zoom,w=r.sw*z,h=r.sh*z;
-    return {n,z,w,h,x:W*.5-w*.52,y:portrait?H*.42-h*.5:H-h+h*drop};};
-  const A=place('macroA',portrait?0:.1),B=place('macroB',portrait?0:.06),show=m=>put(ctx,m.n,m.x,m.y,m.z);
-  const only=cross<=0||!B?A:cross>=1||!A?B:null;
-  if(only)show(only);
-  else if(A&&B){ // somma esatta delle due foto su un livello a parte
-    if(layer2.width!==cv.width||layer2.height!==cv.height){layer2.width=cv.width;layer2.height=cv.height;}
-    lg2.setTransform(dpr,0,0,dpr,0,0);lg2.globalCompositeOperation='source-over';lg2.clearRect(0,0,W,H);
-    lg2.globalAlpha=1-cross;put(lg2,A.n,A.x,A.y,A.z);
-    lg2.globalCompositeOperation='lighter';lg2.globalAlpha=cross;put(lg2,B.n,B.x,B.y,B.z);lg2.globalAlpha=1;
-    ctx.drawImage(layer2,0,0,W,H);}
-  const m=only||A;if(portrait&&m)fadeEdges(m.x,m.y,m.w,m.h);
-}
-
 // ---------- 3. velocità: corde ----------
+// Il rimbalzo è calcolato a ogni posizione da due sole foto nitide (corde e pallina): nessun fotogramma
+// intermedio da sovrapporre, quindi niente sfocature; la pallina sta sempre sopra le corde, che cedono sotto di lei.
+const bend=(function(){
+  const c=document.createElement('canvas'),gl=c.getContext('webgl',{premultipliedAlpha:true,antialias:false});
+  let off=!gl,src=null,tex=null,U={};
+  if(!off){
+    const sh=(t,code)=>{const o=gl.createShader(t);gl.shaderSource(o,code);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))off=true;return o;};
+    const pr=gl.createProgram();
+    gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+    gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D T;uniform vec2 at,reach;uniform float dip;
+      void main(){vec2 d=(v-at)/reach;gl_FragColor=texture2D(T,vec2(v.x,v.y-dip*exp(-dot(d,d))));}`));
+    gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))off=true;
+    if(!off){gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+      const a=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+      ['at','reach','dip'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));}
+    c.addEventListener('webglcontextlost',e=>{e.preventDefault();off=true;dirty=true;});
+  }
+  // r = foto delle corde; cx,cy = punto di contatto, dip = cedimento, in pixel del rendering originale
+  return function(r,cx,cy,dip){
+    if(off)return null;
+    const im=r.im,[bx,by,bw,bh]=r.box;
+    if(src!==im){try{c.width=im.naturalWidth;c.height=im.naturalHeight;gl.viewport(0,0,c.width,c.height);
+        if(tex)gl.deleteTexture(tex);tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+        [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v));
+        src=im;}catch(e){off=true;return null;}} // da file locale il browser lo vieta: le corde restano ferme
+    gl.uniform2f(U.at,(cx-bx)/bw,(cy-by)/bh);gl.uniform2f(U.reach,370/bw,215/bh);gl.uniform1f(U.dip,dip/bh);
+    gl.drawArrays(gl.TRIANGLES,0,3);return c;
+  };
+})();
 function strings(p){
   const P=img.strings_plate,B=img.strings_ball,m=META&&META.strings;bg(0,0,1,0);
   if(!P||!B||!m)return;
@@ -332,18 +432,26 @@ function strings(p){
   const tx=portrait?W*.5:W*.66,ty=portrait?H*.38:H*.42;
   const x=tx-m.ball[0]*s,y=ty-m.ball[1]*s;
   const w=P.sw*s,h=P.sh*s;
-  // quota (in raggi) e schiacciamento: caduta, un solo affondo continuo nelle corde, ripartenza
+  // quota (in raggi) e schiacciamento: caduta che accelera, contatto breve, ripartenza speculare
+  const HIT=.43,OFF=.58,TOP=3.4;
   let height=0,q=0;
-  if(u<.34){const k=u/.34;height=4.2*(1-k);}
-  else if(u<.74)q=Math.sin(Math.PI*span(u,.34,.74));
-  else{const k=span(u,.74,1);height=4.2*k*(.7+.3*k);}
-  // i due fotogrammi disponibili attorno alla posizione (sul telefono ne bastano metà)
-  const f=q*COMP;let lo=0,hi=0;
-  for(let k=1;k<=COMP;k++)if(img[fn(k)]){if(k<=f)lo=k;else{hi=k;break;}}
-  if(q<=0){put(ctx,'strings_plate',x,y,s);fadeEdges(x,y,w,h);put(ctx,'strings_ball',x,y-height*m.unit*s,s);return;}
-  if(lo)put(ctx,fn(lo),x,y,s);else{put(ctx,'strings_plate',x,y,s);put(ctx,'strings_ball',x,y,s);}
-  if(hi){const t=(f-lo)/(hi-lo);if(t>.02){ctx.globalAlpha=t;put(ctx,fn(hi),x,y,s);ctx.globalAlpha=1;}}
+  if(u<HIT){const k=u/HIT;height=TOP*(1-.7*k-.3*k*k);}
+  else if(u<OFF)q=Math.sin(Math.PI*span(u,HIT,OFF));
+  else{const k=span(u,OFF,1);height=TOP*(1.3*k-.3*k*k);}
+  const foot=m.ball[1]+1.07*m.unit,dip=88*q; // base della pallina e cedimento delle corde
+  const bent=dip>.3&&bend(P,m.ball[0],foot,dip);
+  if(bent)ctx.drawImage(bent,x+P.box[0]*s,y+P.box[1]*s,P.box[2]*s,P.box[3]*s);
+  else put(ctx,'strings_plate',x,y,s);
   fadeEdges(x,y,w,h);
+  // ombra di contatto: si raccoglie mentre la pallina si avvicina
+  const ax=x+m.ball[0]*s,ay=y+foot*s,near=ease(1-height/2.4);
+  if(near>0){ctx.save();ctx.translate(ax,ay+(dip-14)*s);ctx.scale(1,.26);
+    const R=m.unit*s*(1.45-.3*near+.12*q),o=ctx.createRadialGradient(0,0,0,0,0,R);
+    o.addColorStop(0,`rgba(0,10,6,${.78*near})`);o.addColorStop(.6,`rgba(0,10,6,${.45*near})`);o.addColorStop(1,'rgba(0,10,6,0)');
+    ctx.fillStyle=o;ctx.beginPath();ctx.arc(0,0,R,0,7);ctx.fill();ctx.restore();}
+  // la pallina si schiaccia appoggiata sulla sua base
+  ctx.save();ctx.translate(ax,ay+(dip-height*m.unit)*s);ctx.scale(1+.09*q,1-.17*q);ctx.translate(-ax,-ay);
+  put(ctx,'strings_ball',x,y,s);ctx.restore();
 }
 
 // ---------- 4 e 5. terra rossa ----------
@@ -397,9 +505,8 @@ function clay(p){
 function draw(p,idx){
   g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;g.fillStyle='#030605';g.fillRect(0,0,W,H);ctx=g;
 
-  const a1=1-ease(span(p,.2,.245)),a2=win(p,.195,.245,.415,.455),a3=win(p,.43,.465,.63,.665),a4=ease(span(p,.64,.675));
-  if(a1>0)scene(1,()=>hero(p,idx));
-  if(a2>0)scene(a2,()=>details(p));
+  const a1=1-ease(span(p,.415,.455)),a3=win(p,.43,.465,.63,.665),a4=ease(span(p,.64,.675));
+  if(a1>0)scene(a1,()=>opening(p,idx));
   if(a3>0)scene(a3,()=>strings(p));
   if(a4>0)scene(a4,()=>clay(p));
   ctx=g;
@@ -415,7 +522,7 @@ const story=document.getElementById('story');
 const SEG=[[0,0],[.445,.445],[.575,.645],[.93,1]];
 const along=(v,i,o)=>{let k=1;while(k<SEG.length-1&&v>SEG[k][i])k++;const A=SEG[k-1],B=SEG[k];return A[o]+(v-A[i])/(B[i]-A[i])*(B[o]-A[o]);};
 const target=()=>{const r=story.getBoundingClientRect();return clamp(along(clamp(-r.top/Math.max(1,r.height-cv.clientHeight))*SEG[3][0],0,1));};
-const heroIdx=p=>{const u=span(p,0,.215);return (u*.7+ease(u)*.3)*(HERO-1);};
+const heroIdx=p=>{const u=span(p,0,.19);return (u*.7+ease(u)*.3)*(HERO-1);};
 let cur=target(),drawn=-1,last=0;
 function tick(now){
   const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
