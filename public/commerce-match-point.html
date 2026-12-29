@@ -146,7 +146,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 
 // posizioni misurate nei rendering
-const META={"strings": {"ball": [800.0, 324.35996532440186], "unit": 271.82498574256897}, "clay": {"ball": [1295.7941436767578, 512.5481915473938], "radius": 413.13262939453125, "ground": [1286.3420104980469, 903.3279347419739], "crop": [345, 0, 1575, 1080]}, "zoom": {"u": 0.4125, "v": 0.2975, "hero": 2.5326143606549745, "w": [2.2, 1.35, 0.85, 0.55]}, "set": {"l": {"hero": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]}, "s": {"hero": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47]}, "p": {"hero": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47]}}, "box": {"l": {"strings_ball": [480, 2, 650, 645], "clay_ball_only": [465, 24, 982, 971]}, "s": {"strings_ball": [480, 2, 650, 645], "clay_ball_only": [465, 24, 982, 971]}, "p": {"zoom_1": [306, 0, 1188, 1800], "zoom_2": [306, 0, 1188, 1800], "zoom_3": [306, 0, 1188, 1800], "zoom_4": [306, 0, 1188, 1800], "strings_plate": [372, 0, 856, 900], "strings_ball": [480, 2, 650, 645], "clay_plate": [520, 0, 1400, 1080], "clay_plate_shadow": [520, 0, 1400, 1080], "clay_ball_only": [465, 24, 982, 971]}}, "dim": {"hero": [800, 800], "zoom_1": [1800, 1800], "zoom_2": [1800, 1800], "zoom_3": [1800, 1800], "zoom_4": [1800, 1800], "strings_plate": [1600, 900], "strings_ball": [1600, 900], "clay_plate": [1920, 1080], "clay_plate_shadow": [1920, 1080], "clay_ball_only": [1575, 1080]}};
+const META={"strings": {"ball": [800.0, 324.35996532440186], "unit": 271.82498574256897}, "clay": {"ball": [1295.7941436767578, 512.5481915473938], "radius": 413.13262939453125, "ground": [1286.3420104980469, 903.3279347419738], "crop": [345.4285714285714, 0.0, 1574.5714285714284, 1080.0], "k": 1.1666666666666667, "sun": [-458.7243461608886, -23.07000160217285]}, "zoom": {"u": 0.4125, "v": 0.2975, "hero": 2.5326143606549745, "w": [2.2, 1.35, 0.85, 0.55]}, "set": {"l": {"hero": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]}, "s": {"hero": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47]}, "p": {"hero": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47]}}, "box": {"l": {"strings_ball": [480, 2, 650, 645], "clay_ball_only": [461.14, 22.29, 984.0, 980.57]}, "s": {"strings_ball": [480, 2, 650, 645], "clay_ball_only": [461.14, 22.29, 984.0, 980.57]}, "p": {"zoom_1": [306, 0, 1188, 1800], "zoom_2": [306, 0, 1188, 1800], "zoom_3": [306, 0, 1188, 1800], "zoom_4": [306, 0, 1188, 1800], "strings_plate": [372, 0, 856, 900], "strings_ball": [480, 2, 650, 645], "clay_plate": [520.29, 0.0, 1399.71, 1080.0], "clay_full": [520.29, 0.0, 1399.71, 1080.0], "clay_ball_only": [461.14, 22.29, 984.0, 980.57]}}, "dim": {"hero": [800, 800], "zoom_1": [1800, 1800], "zoom_2": [1800, 1800], "zoom_3": [1800, 1800], "zoom_4": [1800, 1800], "strings_plate": [1600, 900], "strings_ball": [1600, 900], "clay_plate": [1920.0, 1080.0], "clay_full": [1920.0, 1080.0], "clay_ball_only": [1574.57, 1080.0], "clay_shadow": [1920, 1080], "clay_shadow_soft": [1920, 1080]}};
 const HERO=48;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=x=>x<0?0:x>1?1:x,ease=x=>{x=clamp(x);return x*x*(3-2*x)},lerp=(a,b,t)=>a+(b-a)*t;
@@ -166,7 +166,7 @@ function pickTier(w,h){
 const spread=a=>{const o=new Set([a[0],a[a.length-1]]);for(const k of [8,4,2,1])for(let i=0;i<a.length;i+=k)o.add(a[i]);return [...o];};
 const REACH={hero:[0,.2],zoom:[.17,.455],strings:[.43,.665],clay:[.64,1]};
 function makeLists(){const S=META.set[tier];return {hero:spread(S.hero).map(hn),zoom:META.zoom.w.map((w,i)=>'zoom_'+(i+1)),
-  strings:['strings_plate','strings_ball'],clay:['clay_plate','clay_ball_only','clay_plate_shadow']};}
+  strings:['strings_plate','strings_ball'],clay:['clay_plate','clay_shadow_soft','clay_ball_only','clay_shadow','clay_full']};}
 // la prossima immagine: prima la sezione in cui ci si trova, poi quella che sta per arrivare
 function wanted(){let best=null,bd=9;
   for(const g in REACH){const [a,b]=REACH[g];if(a>where+.3||b<where-.15)continue;
@@ -385,10 +385,10 @@ function opening(p,idx){
 }
 function bg(cx,cy,r,a){ctx.fillStyle='#030605';ctx.fillRect(0,0,W,H);const q=ctx.createRadialGradient(cx,cy,0,cx,cy,r);
   q.addColorStop(0,`rgba(10,52,36,${.85*a})`);q.addColorStop(1,'rgba(3,6,5,0)');ctx.fillStyle=q;ctx.fillRect(0,0,W,H);}
-function fadeEdges(x,y,w,h){const f=Math.min(w,h)*.24;
+function fadeEdges(x,y,w,h,low){const f=Math.min(w,h)*.24,b=low||f;
   const edge=(x0,y0,x1,y1,rx,ry,rw,rh)=>{const q=ctx.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,'rgba(3,6,5,1)');q.addColorStop(1,'rgba(3,6,5,0)');ctx.fillStyle=q;ctx.fillRect(rx,ry,rw,rh);};
   if(y>0)edge(0,y,0,y+f,x-1,y-1,w+2,f+1);
-  if(y+h<H)edge(0,y+h,0,y+h-f,x-1,y+h-f,w+2,f+1);
+  if(y+h<H)edge(0,y+h,0,y+h-b,x-1,y+h-b,w+2,b+1);
   if(x>0)edge(x,0,x+f,0,x-1,y-1,f+1,h+2);
   if(x+w<W)edge(x+w,0,x+w-f,0,x+w-f,y-1,f+1,h+2);}
 
@@ -456,45 +456,55 @@ function strings(p){
 
 // ---------- 4 e 5. terra rossa ----------
 let seed=5;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const dust=Array.from({length:650},()=>{const a=rnd()*6.283,k=Math.pow(rnd(),.7);return {vx:Math.cos(a)*k*1.5-.55,vy:.1+Math.pow(rnd(),1.7)*1.35,dz:Math.sin(a),r:.0045+Math.pow(rnd(),4)*.02,s:rnd()*6|0,x0:(rnd()-.5)*.8,a:rnd()};});
+const dust=Array.from({length:380},()=>{const a=rnd()*6.283,k=Math.pow(rnd(),.7);return {vx:Math.cos(a)*k*1.5-.55,vy:.1+Math.pow(rnd(),1.7)*1.35,dz:Math.sin(a),r:.0032+Math.pow(rnd(),4)*.015,s:rnd()*6|0,x0:(rnd()-.5)*.8,a:rnd()};});
 // granelli irregolari, illuminati da destra come nella fotografia
 const grains=['#a8441d','#bd562a','#7c2f14','#c96f45','#93391a','#b14c22'].map(c=>{const k=document.createElement('canvas');k.width=k.height=32;const q=k.getContext('2d');
   q.beginPath();for(let i=0;i<7;i++){const an=i/7*6.283,rr=9+rnd()*6;q[i?'lineTo':'moveTo'](16+Math.cos(an)*rr,16+Math.sin(an)*rr);}q.closePath();q.fillStyle=c;q.fill();
   const l=q.createLinearGradient(28,6,4,26);l.addColorStop(0,'rgba(255,205,160,.45)');l.addColorStop(.5,'rgba(0,0,0,0)');l.addColorStop(1,'rgba(20,4,0,.6)');q.globalCompositeOperation='source-atop';q.fillStyle=l;q.fillRect(0,0,32,32);return k;});
 const puffs=Array.from({length:16},()=>({x:(rnd()-.72)*2.6,y:rnd()*.45,r:.25+rnd()*.5}));
 function clay(p){
-  const P=img.clay_plate,m=META&&META.clay;bg(0,0,1,0);
+  const P=img.clay_plate,F=img.clay_full,m=META&&META.clay;bg(0,0,1,0);
   if(!P||!m)return;
+  // atterrata, la scena diventa la fotografia vera: ombra, granelli e riflessi calcolati insieme alla pallina
+  const real=F?ease(span(p,.848,.872)):0;
   const u=span(p,.66,.815),after=span(p,.815,1),push=ease(span(p,.815,.99));
   const zoom=lerp(1.12,1,ease(span(p,.64,.815)))*(1+.05*push);
   const R=m.radius;
-  const s=(portrait?Math.min(W*.74,H*.4)/(2*R):Math.max(W/P.sw,H/P.sh))*zoom;
-  const tx=portrait?W*.52:W*.675,ty=portrait?H*.38:H*.55;
+  const s=(portrait?Math.min(W*.72,H*.37)/(2*R):Math.max(W/P.sw,H/P.sh))*zoom;
+  const tx=portrait?W*.52:W*.675,ty=portrait?H*.355:H*.55;
   let x=tx-m.ball[0]*s,y=ty-m.ball[1]*s;const w=P.sw*s,h=P.sh*s;
   if(w>=W)x=Math.min(0,Math.max(W-w,x));if(!portrait)y=Math.min(0,Math.max(H-h,y)); // l'immagine copre sempre i lati
-  put(ctx,'clay_plate',x,y,s);
-  const landed=ease(span(p,.8,.83)),S=img.clay_plate_shadow;
-  if(S&&landed>0){ctx.globalAlpha=landed;put(ctx,'clay_plate_shadow',x,y,s);ctx.globalAlpha=1;}
-  if(portrait)fadeEdges(x,y,w,h);
+  if(real<1)put(ctx,'clay_plate',x,y,s);
   const bx=x+m.ball[0]*s,by=y+m.ball[1]*s,gy=y+m.ground[1]*s,gx=x+m.ground[0]*s,r=R*s;
   const [cx0,cy0,cw,ch]=m.crop;
   // caduta: parte in alto e accelera
-  const fall=1-u,dx=-2.1*r*(1-u),dy=-(by+r*.9)*fall;
-  const hit=span(p,.815,.85),squash=p<.815?0:Math.sin(hit*Math.PI)*(1-hit*.35);
-  if(landed<1){ // ombra che si stringe mentre la pallina si avvicina
-    const k=ease(u),sr=r*lerp(2.1,.95,k);ctx.save();ctx.translate(gx,gy);ctx.scale(1,.28);
-    const q=ctx.createRadialGradient(0,0,0,0,0,sr);q.addColorStop(0,`rgba(20,6,2,${.72*k*(1-landed)})`);q.addColorStop(1,'rgba(20,6,2,0)');
-    ctx.fillStyle=q;ctx.beginPath();ctx.arc(0,0,sr,0,7);ctx.fill();ctx.restore();}
+  const fall=1-u,dx=(portrait?2.4:1.5)*r*fall,dy=-(by+r*.9)*fall;   // entra in alto da destra, verso il sole
+  const hit=span(p,.815,.847),squash=p<.815?0:Math.sin(hit*Math.PI)*(1-hit*.35);
   const place=(r,offx,offy,sx,sy,rot)=>{if(!r)return;ctx.save();
     ctx.translate(bx+offx,gy+offy);ctx.scale(sx,sy);ctx.translate(0,by-gy);ctx.rotate(rot);ctx.translate(-bx,-by);
     ctx.drawImage(r.bmp||r.im,x+(cx0+r.box[0])*s,y+(cy0+r.box[1])*s,r.box[2]*s,r.box[3]*s);ctx.restore();};
-  const sx=1+.13*squash,sy=1-.19*squash,rot=-.55*(1-ease(u));
-  if(after>0){const t=Math.min(1,after*2.6),grow=1-Math.exp(-3*t),show=Math.min(1,after*14);
+  const sx=1+.06*squash,sy=1-.1*squash,rot=.3*(1-ease(u));
+  // la polvere si alza, ricade e sparisce: l'ultima immagine resta pulita
+  const settle=1-ease(span(p,.872,.935));
+  if(after>0&&settle>0){const t=Math.min(1,after*2.6),grow=1-Math.exp(-3*t),show=Math.min(1,after*14)*settle;
     puffs.forEach(c=>{const pr=c.r*r*(.35+grow),px=gx+c.x*r*grow*1.25,py=gy-c.y*r*grow;
       const q=ctx.createRadialGradient(px,py,0,px,py,pr);q.addColorStop(0,`rgba(214,112,62,${.3*show*(1-t*.75)})`);q.addColorStop(1,'rgba(214,112,62,0)');ctx.fillStyle=q;ctx.beginPath();ctx.arc(px,py,pr,0,7);ctx.fill();});}
-  if(u>0)place(img.clay_ball_only,dx,dy,sx,sy,rot);
+  // l'ombra è quella vera, calcolata col sole della foto: c'è fin dall'inizio, dove cade per la pallina a quell'altezza,
+  // le va incontro mentre scende e si fa netta al contatto
+  if(real<1){const near=ease(span(u,.6,1)),sx0=x+dx-m.sun[0]*dy/R,sy0=y-m.sun[1]*dy/R;
+    ctx.save();ctx.globalCompositeOperation='multiply';
+    if(near<1){ctx.globalAlpha=(1-near)*.95;put(ctx,'clay_shadow_soft',sx0,sy0,s);}
+    if(near>0){ctx.globalAlpha=near;put(ctx,'clay_shadow',sx0,sy0,s);}
+    ctx.restore();}
+  if(real>0){ctx.globalAlpha=real;put(ctx,'clay_full',x,y,s);ctx.globalAlpha=1;}
+  if(portrait)fadeEdges(x,y,w,h,y+h-(by+r)+8);
+  // la pallina è disegnata sopra la sfumatura: arriva intera dal buio, senza tagli
+  if(u>0){
+    if(real<1)place(img.clay_ball_only,dx,dy,sx,sy,rot);
+    else if(portrait){ctx.save();ctx.beginPath();ctx.rect(0,0,W,by);ctx.clip();place(img.clay_ball_only,0,0,1,1,0);ctx.restore();}
+  }
   // polvere: funzione dello scorrimento, quindi torna indietro se si risale
-  if(after>0){const t=Math.min(1,after*2.6),grow=1-Math.exp(-3*t),show=Math.min(1,after*14);
+  if(after>0&&settle>0){const t=Math.min(1,after*2.6),grow=1-Math.exp(-3*t),show=Math.min(1,after*14)*settle;
     dust.forEach(d=>{const air=Math.max(0,d.vy*t-1.35*t*t*d.vy),drift=grow;
       const px=gx+(d.x0+d.vx*drift)*r*1.45,py=gy+d.dz*r*.2*drift-air*r*1.45,rr=Math.max(.6,d.r*r);
       ctx.globalAlpha=show*(d.a*.5+.5)*(1-.25*t);ctx.drawImage(grains[d.s],px-rr,py-rr,rr*2,rr*2*(air>.02?1:.65));});
