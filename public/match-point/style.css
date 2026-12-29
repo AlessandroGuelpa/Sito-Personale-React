@@ -28,6 +28,11 @@ p {
 body {
   overflow-x: hidden;
 }
+body:not(.ready) {
+  background:
+    linear-gradient(#060d18b3, #060d18ab),
+    url("/match-point/court.webp") center center / cover fixed;
+}
 button {
   font: inherit;
   border: 0;
@@ -50,7 +55,8 @@ button svg {
   stroke: currentColor;
   stroke-width: 1.7;
 }
-#scene {
+#scene,
+.court-layer {
   position: fixed;
   inset: 0;
   width: 100%;

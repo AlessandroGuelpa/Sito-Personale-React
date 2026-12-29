@@ -1,131 +1,19 @@
 import { clamp, ease, mix, contacts, position, R } from "./flight.js";
-import { TAU, random, surface, gradient, spot, line } from "./paint.js";
+import { surface, gradient, spot, line } from "./paint.js";
 
-// Panorama dei posti a sedere. La parallasse segue l'azimut della camera.
-function stands() {
-  const rand = random(734);
-  return surface(2304, 810, (g, w, h) => {
-    g.fillStyle = gradient(g.createLinearGradient(0, 0, 0, h), [
-      [0, "#050b12"],
-      [0.68, "#101b25"],
-      [1, "#172126"],
-    ]);
+// Percorso Canvas 2D per dispositivi senza WebGL 2.
+function backdrop(photo) {
+  return surface(1400, 490, (g, w, h) => {
+    if (!photo) {
+      g.fillStyle = "#101b29";
+      g.fillRect(0, 0, w, h);
+      return;
+    }
+    g.filter = "blur(3px)";
+    g.drawImage(photo, 0, 0, photo.width, photo.height * 0.826, 0, 0, w, h);
+    g.filter = "none";
+    g.fillStyle = "#00070e55";
     g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 6; i++) {
-      const x = ((i + 0.4) * w) / 6;
-      spot(g, x, 500, 300, 240, [
-        [0, "#50718935"],
-        [1, "#13233700"],
-      ]);
-    }
-    for (let band = 0; band < 3; band++) {
-      const top = 508 + band * 96;
-      g.fillStyle = "#080d13";
-      g.fillRect(0, top, w, 98);
-      for (let i = 0; i < 9; i++) {
-        const y = top + 14 + i * 8;
-        g.fillStyle = "#18252c";
-        g.fillRect(0, y, w, 1);
-        for (let x = 0; x < w; x += 7) {
-          if ((x + band * 70) % 161 < 13) continue;
-          g.fillStyle = ["#354752", "#253440", "#59443b", "#44505a", "#10171d", "#8c938f", "#9d7e5d"][
-            Math.floor(rand() ** 2.3 * 7)
-          ];
-          g.fillRect(x, y + rand() * 3, 5, rand() * 6 + 2);
-        }
-      }
-      g.fillStyle = "#697f8844";
-      g.fillRect(0, top + 3, w, 2);
-      for (let i = 0; i < 48; i++) {
-        g.fillStyle = rand() < 0.6 ? "#d2eaff" : "#ffdbaa";
-        g.globalAlpha = rand() * 0.74;
-        g.fillRect(i * 48 + 1, top, 35, 2);
-      }
-      g.globalAlpha = 1;
-    }
-    for (let i = 0; i < 1050; i++) {
-      const x = rand() * w,
-        y = 503 + rand() * 286,
-        r = 1 + rand() ** 4 * 4.5;
-      g.fillStyle = rand() < 0.43 ? "#ffcc94" : "#daeefe";
-      g.globalAlpha = 0.045 + rand() ** 4 * 0.8;
-      g.beginPath();
-      g.arc(x, y, r, 0, TAU);
-      g.fill();
-    }
-    g.globalAlpha = 1;
-    g.fillStyle = "#0e1b21";
-    g.fillRect(0, 760, w, 52);
-    g.fillStyle = "#778998";
-    g.fillRect(0, 760, w, 1);
-    g.font = "bold 18px Arial, sans-serif";
-    g.fillStyle = "#94a4ac";
-    for (let i = 0; i < 8; i++) g.fillText("G E S C A", i * 288 + 100, 790);
-  });
-}
-
-function lights() {
-  const rand = random(643);
-  return surface(800, 680, (g) => {
-    g.translate(400, 310);
-    spot(g, 0, 0, 395, 310, [
-      [0, "#e5f7ffde"],
-      [0.28, "#97cbff4d"],
-      [0.6, "#619bc623"],
-      [1, "#387eab00"],
-    ]);
-    g.rotate(0.2);
-    for (let row = 0; row < 3; row++) {
-      for (let col = -6; col <= 6; col++) {
-        const x = col * 17,
-          y = (row - 1) * 17;
-        g.globalAlpha = 0.59 + rand() * 0.4;
-        spot(g, x, y, 14, 14, [
-          [0, "#ffffff"],
-          [0.35, "#f6ffff"],
-          [0.61, "#e0f9ff8a"],
-          [1, "#accfff00"],
-        ]);
-      }
-    }
-    g.globalAlpha = 1;
-    spot(g, 4, 0, 180, 52, [
-      [0, "#f4fcffda"],
-      [1, "#dffaff00"],
-    ]);
-    spot(g, 0, 3, 396, 4, [
-      [0, "#f8ffffc4"],
-      [1, "#f8ffff00"],
-    ]);
-  });
-}
-
-// Grana fine, righe lasciate dalla spazzola e terra smossa.
-function clay() {
-  const rand = random(57);
-  return surface(1024, 512, (g, w, h) => {
-    const data = g.createImageData(w, h);
-    for (let i = 0; i < data.data.length; i += 4) {
-      const n = Math.round(120 + (rand() + rand() - 1) * 108);
-      data.data[i] = data.data[i + 1] = data.data[i + 2] = n;
-      data.data[i + 3] = 255;
-    }
-    g.putImageData(data, 0, 0);
-    for (let i = 0; i < 1200; i++) {
-      const x = rand() * w,
-        y = rand() * h;
-      g.fillStyle = rand() < 0.5 ? "#13131326" : "#ffffff20";
-      g.fillRect(x, y, rand() * 55, rand() * 1.6);
-    }
-    for (let i = 0; i < 13000; i++) {
-      const x = rand() * w,
-        y = rand() * h,
-        r = rand() ** 3 * 2.6;
-      g.fillStyle = "#0006";
-      g.fillRect(x, y, r * 2, r);
-      g.fillStyle = "#fffc";
-      g.fillRect(x, y, r, r * 0.55);
-    }
   });
 }
 
@@ -239,18 +127,11 @@ function shadows(g, c) {
   }
 }
 
-export function makeArena() {
-  const seats = stands(),
-    lamp = lights(),
-    dirt = clay();
-  // La sfocatura viene applicata solo al fondale. Campo e pallina hanno fuochi diversi.
-  const blur = surface(seats.width, seats.height, (g) => {
-    g.filter = "blur(3px)";
-    for (const i of [-1, 0, 1]) g.drawImage(seats, i * seats.width, 0);
-  });
+export function makeArena(photo, dirt) {
+  const bgImage = backdrop(photo);
   const scene = surface(1, 1);
   const bg = scene.getContext("2d");
-  const pattern = bg.createPattern(dirt, "repeat");
+  const pattern = dirt ? bg.createPattern(dirt, "repeat") : null;
   return function draw(g, c, w, h) {
     const { horizon, eye, focal, p, a } = c;
     // Le riprese macro usano un fondale a risoluzione ridotta per la profondità di campo.
@@ -262,27 +143,23 @@ export function makeArena() {
     }
     bg.setTransform(scene.width / w, 0, 0, scene.height / h, 0, 0);
     const base = horizon + Math.min(h * 0.18, (focal * eye.y) / 14);
-    const skyHeight = Math.max(0.94 * h, base + 0.02 * h);
-    const tile = (skyHeight * blur.width) / blur.height;
-    const shift = (c.x + focal * a) % tile;
-    bg.fillStyle = "#081017";
+    const skyHeight = h * (c.portrait ? 0.35 : Math.max(0.51, base / h - 0.014));
+    const offset = c.x - w * 0.5 + (a + 0.13) * 0.65 * w;
+    bg.fillStyle = "#060e18";
     bg.fillRect(0, 0, w, h);
-    for (let i = shift - tile; i < w; i += tile)
-      bg.drawImage(blur, i, base - skyHeight, tile + 1, skyHeight + 1);
-    const spread = Math.min(0.414 * w, 0.93 * h),
-      size = Math.min(w * 0.68, h * 0.88);
-    const period = spread * 2;
-    const parallax = (a + 0.13) * focal * 0.68;
-    const y = base - skyHeight * (c.portrait ? 0.188 : 0.4);
-    for (let i = -Math.ceil((parallax + w) / period); i < 1 + Math.ceil(w / period); i++) {
-      const x = w / 2 + (2 * i + 1) * spread + parallax;
-      if (x < -size || x > w + size) continue;
+    bg.save();
+    bg.translate(offset, base - skyHeight);
+    for (let i = -Math.floor(offset / w) - 1; i <= 1 - Math.floor(offset / w); i++) {
       bg.save();
-      bg.translate(x, y);
-      bg.scale(i % 2 === 0 ? -1 : 1, 1);
-      bg.drawImage(lamp, -size * 0.5, -size * 0.39, size, size * 0.85);
+      bg.translate(i * w, 0);
+      if (i % 2 !== 0) {
+        bg.translate(w, 0);
+        bg.scale(-1, 1);
+      }
+      bg.drawImage(bgImage, 0, 0, w + 1, skyHeight + 1);
       bg.restore();
     }
+    bg.restore();
     const floor = Math.max(h * 0.15, h - base);
     bg.save();
     bg.beginPath();
@@ -307,16 +184,17 @@ export function makeArena() {
       stripe(bg, c, 0, side * 11.885, 0, side * 11.74, 0.05);
     }
     stripe(bg, c, 0, -6.4, 0, 6.4, 0.05);
-    const scale = 0.94 + 0.38 * clamp(0.14 / eye.y);
-    bg.save();
-    pattern.setTransform(
-      new DOMMatrix([scale, 0, 0, scale * 0.62, c.x - eye.x * 64 - a * focal, base - eye.z * 112]),
-    );
-    bg.fillStyle = pattern;
-    bg.globalCompositeOperation = "overlay";
-    bg.globalAlpha = 0.39 + 0.12 * clamp(0.14 / eye.y);
-    bg.fillRect(0, base, w, floor + 1);
-    bg.restore();
+    if (pattern) {
+      const scale = 0.8 + 0.44 * clamp(0.14 / eye.y);
+      bg.save();
+      pattern.setTransform(
+        new DOMMatrix([scale, 0, 0, scale * 0.42, c.x - eye.x * 75 - a * focal, base - eye.z * 114]),
+      );
+      bg.fillStyle = pattern;
+      bg.globalAlpha = 0.48;
+      bg.fillRect(0, base, w, floor + 1);
+      bg.restore();
+    }
     shadows(bg, c);
     bg.restore();
     net(bg, c, w, h);

@@ -15,7 +15,7 @@ document.getElementById("reserve").addEventListener("click", () => {
   document.getElementById("message").textContent = "Bozza · Il modulo di iscrizione sarà disponibile qui.";
 });
 
-const scene = createScene(canvas);
+const scene = await createScene(canvas);
 document.body.classList.add("ready");
 document.querySelector("footer").hidden = false;
 
@@ -45,8 +45,8 @@ function render() {
   }
   sections.forEach((section, i) => {
     const delta = i - progress;
-    const span = i === 0 ? 0.345 : i === 1 && delta > 0 ? 0.37 : 0.5;
-    const alpha = clamp((span - Math.abs(delta)) * 5.2);
+    const span = i === 0 ? 0.225 : i === 1 && delta > 0 ? 0.37 : i === 3 && delta > 0 ? 0.352 : 0.5;
+    const alpha = clamp((span - Math.abs(delta)) * (i === 0 ? 7.5 : 5.2));
     section.style.opacity = reduced ? Number(active === i) : alpha * alpha * (3 - 2 * alpha);
     section.style.transform = reduced ? "" : "translate3d(0," + delta * 21 + "svh,0)";
   });

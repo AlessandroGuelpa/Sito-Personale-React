@@ -48,31 +48,6 @@ function stitch(g, spin, c) {
   }
 }
 
-function fuzz() {
-  const rand = random(83);
-  return surface(S * 2, S * 2, (g, w, h) => {
-    const data = g.createImageData(w, h);
-    for (let i = 0; i < data.data.length; i += 4) {
-      const n = 30 + rand() * 190;
-      data.data[i] = data.data[i + 1] = data.data[i + 2] = n;
-      data.data[i + 3] = 170;
-    }
-    g.putImageData(data, 0, 0);
-    for (let i = 0; i < 75000; i++) {
-      const x = rand() * w,
-        y = rand() * h;
-      const a = rand() * TAU + Math.sin(y * 0.08);
-      const len = 2 + rand() ** 3 * 12;
-      g.strokeStyle = i % 2 ? "#38401169" : "#fcffdc9e";
-      g.lineWidth = 0.4 + rand() * 1.45;
-      g.beginPath();
-      g.moveTo(x, y);
-      g.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len);
-      g.stroke();
-    }
-  });
-}
-
 function rim() {
   const rand = random(361);
   return surface(2 * S + 48, 2 * S + 48, (g) => {
@@ -93,9 +68,8 @@ function rim() {
   });
 }
 
-export function makeBall() {
-  const texture = fuzz(),
-    halo = rim();
+export function makeBall(texture) {
+  const halo = rim();
   return function draw(g, c) {
     const { x, y, r, t } = c;
     const spin =
@@ -120,14 +94,17 @@ export function makeBall() {
     g.fillRect(-S, -S, 2 * S, 2 * S);
     stitch(g, spin, c);
     // Le fibre seguono la rotazione, le luci restano orientate verso i riflettori.
-    g.save();
-    g.rotate(Math.sin(spin) * 0.47 + c.a * 0.26);
-    g.globalCompositeOperation = "hard-light";
-    g.globalAlpha = 0.34;
-    g.drawImage(texture, -S, -S, 2 * S, 2 * S);
-    g.globalAlpha = 0.19;
-    g.drawImage(texture, -S * 2 + Math.sin(spin) * S * 0.78, -S * 2 + Math.cos(spin) * S * 0.8, S * 4, S * 4);
-    g.restore();
+    if (texture) {
+      g.save();
+      g.rotate(Math.sin(spin) * 0.47 + c.a * 0.26);
+      g.globalCompositeOperation = "soft-light";
+      g.globalAlpha = 0.5;
+      g.drawImage(texture, -S, -S, 2 * S, 2 * S);
+      g.globalCompositeOperation = "luminosity";
+      g.globalAlpha = 0.39;
+      g.drawImage(texture, -S, -S, 2 * S, 2 * S);
+      g.restore();
+    }
     g.fillStyle = gradient(
       g.createRadialGradient(-S * 0.41, -S * 0.72, S * 0.17, -S * 0.44, -S * 0.69, S * 1.68),
       [

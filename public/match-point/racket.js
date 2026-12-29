@@ -8,11 +8,11 @@ export function racket(g, c) {
   if (t > 0.036) return;
   const swing = 15 * t;
   const wrist = -0.64 + swing * 0.75;
-  const side = Math.sin(swing),
-    front = Math.cos(swing);
-  const x = -1.09 * side,
-    y = 1.28 + 4.7 * t + Math.max(0, t) * 2.8;
-  const z = startZ - R + 0.79 * side;
+  const side = Math.sin(-1.33 * swing),
+    front = Math.cos(-1.33 * swing);
+  const x = -1.05 * Math.sin(swing),
+    y = 1.28 + 8.45 * t;
+  const z = startZ - R + 0.79 * Math.sin(swing);
   const compression = Math.exp(-((t / 0.0026) ** 2));
   function point(u, v, depth = 0) {
     const right = Math.cos(wrist) * u + Math.sin(wrist) * v;

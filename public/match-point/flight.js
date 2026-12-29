@@ -36,7 +36,7 @@ const up = (g * travel - vy) * 0.58;
 const second = travel + (2 * up) / g;
 export const contacts = [travel, second];
 const clock = track([
-  [0, -0.024],
+  [0, -0.0129],
   [0.31, -0.003],
   [0.4, 0],
   [0.51, 0.004],
@@ -77,7 +77,7 @@ const angle = track([
   [4, 0.28],
 ]);
 const tilt = track([
-  [0, 0.16],
+  [0, 0.136],
   [0.6, 0.13],
   [1, 0.18],
   [1.8, 0.29],
@@ -88,7 +88,7 @@ const tilt = track([
   [4, 0.19],
 ]);
 const lens = track([
-  [0, 0.335],
+  [0, 0.357],
   [0.42, 0.394],
   [1, 0.436],
   [1.85, 0.13],
@@ -110,7 +110,7 @@ const horizontal = track([
   [4, 0.5],
 ]);
 const height = track([
-  [0, 0.68],
+  [0, 0.692],
   [0.43, 0.57],
   [1, 0.49],
   [1.64, 0.372],
@@ -124,7 +124,7 @@ const height = track([
   [4, 0.646],
 ]);
 const mobile = track([
-  [0, 0.588],
+  [0, 0.598],
   [0.48, 0.472],
   [1, 0.331],
   [1.7, 0.26],
