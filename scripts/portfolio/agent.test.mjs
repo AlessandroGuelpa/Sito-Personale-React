@@ -21,7 +21,11 @@ test("budget, duplicate and concurrent PR guards", () => {
     assert.equal(typeof select(report, [p], 1, day), "string");
 });
 const mock = (data) => async (_, opts) => {
-  assert.equal(JSON.parse(opts.body).store, false);
+  const payload = JSON.parse(opts.body);
+  assert.equal(payload.store, false);
+  assert.equal(payload.model, "gpt-6.1-terra");
+  assert.equal(payload.reasoning.effort, "low");
+  assert.equal(payload.text.format.strict, true);
   return Response.json({
     status: "completed",
     output: [
@@ -183,4 +187,12 @@ test("SEO validation agrees with audit and rejects invalid descriptions before w
   assert.equal(proposal.description, valid);
   assert.equal(proposal.route, item.route);
   assert.equal(proposal.key, item.key);
+});
+
+import { estimateTerraCost } from "./agent.mjs";
+test("Terra cost estimate uses uncached and cached standard rates and long context", () => {
+  assert.equal(estimateTerraCost({input_tokens: 15000, output_tokens: 3000}), .03);
+  assert.equal(estimateTerraCost({input_tokens: 300000, output_tokens: 1000, input_tokens_details: {cached_tokens: 100000}}), .4175);
+  assert.equal(estimateTerraCost({input_tokens: 100, output_tokens: 20, input_tokens_details: {cached_tokens: 101}}), null);
+  assert.equal(estimateTerraCost(undefined), null);
 });

@@ -16,6 +16,8 @@ import {
   budgetedRequest,
   assertResponse,
   InvalidSeoProposal,
+  PORTFOLIO_MODEL,
+  estimateTerraCost,
 } from "./agent.mjs";
 import { readModernWeb, readGuidance } from "./modern-web.mjs";
 
@@ -66,9 +68,9 @@ export async function ask(
   retry = false,
 ) {
   const payload = JSON.stringify({
-    model: retry ? "gpt-5.4-mini" : "gpt-6-luna",
+    model: retry ? "gpt-5.4-mini" : PORTFOLIO_MODEL,
     store: false,
-    reasoning: { effort: "none" },
+    reasoning: { effort: retry ? "none" : "low" },
     max_output_tokens: 3200,
     instructions: rules + " " + instructions,
     input: JSON.stringify(data),
@@ -96,6 +98,8 @@ export async function ask(
   await assertResponse(response);
   const result = await response.json();
   console.log("Token usati", result.usage?.total_tokens);
+  const usd = retry ? null : estimateTerraCost(result.usage);
+  if (usd !== null) console.log("Costo stimato Terra (USD)", usd.toFixed(6));
   return decode(result, schema);
 }
 

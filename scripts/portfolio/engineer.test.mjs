@@ -112,3 +112,18 @@ test("fallback selects a second model and reports only API error codes", async (
     message: "OpenAI HTTP 400 invalid_request input",
   });
 });
+
+test("primary engineering request uses Terra with low reasoning and strict JSON output", async () => {
+  const schema = {type: "object", properties: {focus: {type: "string"}}, required: ["focus"], additionalProperties: false};
+  const request = async (url, opts) => {
+    assert.equal(url, "https://api.openai.com/v1/responses");
+    const body = JSON.parse(opts.body);
+    assert.equal(body.model, "gpt-6.1-terra");
+    assert.equal(body.reasoning.effort, "low");
+    assert.deepEqual(body.text.format.schema, schema);
+    assert.equal(body.text.format.strict, true);
+    assert.equal(body.store, false);
+    return Response.json({status: "completed", output: [{type: "reasoning"}, {type: "message", phase: "final_answer", content: [{type: "output_text", text: JSON.stringify({focus: "UI"})}]}]});
+  };
+  assert.deepEqual(await ask(schema, "plan", {}, request), {focus: "UI"});
+});
