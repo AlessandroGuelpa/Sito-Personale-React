@@ -3891,6 +3891,7 @@ Invia lo stesso webhook due volte, avvia due richieste contemporanee con la stes
   },
   {
     id: "verifica-validazione-requisiti",
+    seoDescription: "L'articolo distingue verifica e validazione con l'esempio di un esportatore CSV conforme alla specifica ma inadatto al flusso di lavoro.",
     title: "Passa tutti i test. Ma risolve il problema giusto?",
     date: "2026-07-22",
     firstPublishedAt: "2026-11-03",
