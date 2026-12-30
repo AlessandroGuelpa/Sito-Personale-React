@@ -15,7 +15,7 @@ Per la procedura completa leggere [docs/blog-publishing.md](docs/blog-publishing
 
 ## Stato
 
-Prossimo tema: 2
+Prossimo tema: 3
 
 ## Storico
 
@@ -97,6 +97,7 @@ La rotazione parte dal tema 1 già indicato nel registro precedente.
 | 2026-12-23 | 2026-12-23 | 3 — Spazio e Artemis | tempo-lunare-orologi-navigazione | Perché sulla Luna serve un tempo di riferimento comune | programmata |
 | 2026-12-25 | 2026-12-25 | 4 — Salvaguardia del pianeta | isola-calore-urbana-landsat-temperatura | Isola di calore urbana: cosa misura una mappa Landsat | programmata |
 | 2026-12-28 | 2026-12-28 | 1 — Ingegneria generale | i2c-resistenze-pull-up-tempo-salita | I²C: come scegliere le resistenze di pull-up | programmata |
+| 2026-12-30 | 2026-12-30 | 2 — Coding | rails-stimulus-target-lista-dinamica | Stimulus Target in Rails: contare le righe di una lista dinamica | programmata |
 
 Le nuove esecuzioni aggiungono una riga con origine `programmata` e uscita
 odierna. Una riga programmata già presente per la data locale impedisce un

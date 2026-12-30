@@ -21,6 +21,77 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "rails-stimulus-target-lista-dinamica",
+    title: "Stimulus Target in Rails: contare le righe di una lista dinamica",
+    date: "2026-12-30",
+    category: "sviluppo-software",
+    hub: "rails-backend",
+    icon: "🛤️",
+    excerpt: "Aggiorna il contatore di una lista Rails quando Turbo aggiunge o rimuove righe, usando i callback dei target Stimulus.",
+    tags: ["Rails", "Stimulus", "Hotwire", "JavaScript"],
+    content: `
+Usa **rowTargetConnected** e **rowTargetDisconnected** se un controller Stimulus deve reagire quando entrano o escono singole righe dal suo contenitore. Il metodo **connect** riguarda invece il contenitore del controller. Se Turbo sostituisce soltanto il contenuto della lista, quel contenitore può rimanere al suo posto e il metodo connect non viene richiamato. Un contatore aggiornato solo lì rischia quindi di mostrare ancora il valore iniziale.
+
+## Contare le righe mostrate
+
+Immagina una vista Rails con le righe di un ordine. La pagina parte con due codici, A-101 e B-205. In seguito il server può inserire una riga o aggiornare la lista. Il requisito è mostrare il numero delle righe presenti nella vista, indipendentemente da come sono arrivate. Prima di aggiungere i callback, puoi ripassare come si dichiarano i [controller e i target nella guida introduttiva a Stimulus in Rails](/blog/rails-stimulus-js-leggero).
+
+In un’app Rails già configurata con Stimulus e con la registrazione standard dei controller, salva il file indicato nel commento e inserisci il markup nella vista. Il totale fa parte del contenitore stabile, fuori dalla lista che si aggiorna. Rails può renderizzare il numero iniziale, come il 2 dell’esempio, così il valore è disponibile al primo caricamento.
+
+~~~html
+<section data-controller="line-count">
+  <p>Righe / Rows: <output data-line-count-target="total">2</output></p>
+  <ul id="order-lines">
+    <li data-line-count-target="row">A-101</li>
+    <li data-line-count-target="row">B-205</li>
+  </ul>
+</section>
+~~~
+
+~~~javascript
+// app/javascript/controllers/line_count_controller.js
+import { Controller } from "@hotwired/stimulus"
+
+export default class extends Controller {
+  static targets = ["row", "total"]
+
+  connect() {
+    this.renderCount()
+  }
+
+  rowTargetConnected() {
+    this.renderCount()
+  }
+
+  rowTargetDisconnected() {
+    this.renderCount()
+  }
+
+  renderCount() {
+    this.totalTarget.textContent = String(this.rowTargets.length)
+  }
+}
+~~~
+
+Ogni callback rilegge l’elenco attuale dei target. Questa scelta evita di dover mantenere una variabile da incrementare o decrementare a ogni notifica. Se arrivano tre righe insieme, il conteggio deriva sempre dal DOM. Può essere ricalcolato più volte, ma lo stesso insieme di righe produce lo stesso risultato. Per una lista piccola il costo è contenuto. Se la pagina mostra migliaia di righe o riceve aggiornamenti molto frequenti, misura il costo prima di riutilizzare questo schema.
+
+Stimulus notifica i target iniziali prima di chiamare connect. Qui i callback possono aggiornare il totale già in quel momento, perché l’elemento total fa parte del markup iniziale. Connect copre anche il caso in cui la lista parte vuota e quindi non c’è nessun callback row iniziale da eseguire. Se il totale fosse facoltativo, servirebbe verificare hasTotalTarget prima di accedervi. L’esempio lo tratta come parte obbligatoria della vista.
+
+## Prova una sostituzione senza ricaricare la pagina
+
+Apri la pagina e verifica che il numero sia **2**. Dagli strumenti di sviluppo aggiungi a order-lines un elemento li con codice C-309 e con lo stesso attributo data-line-count-target delle altre righe. Alla fine dell’aggiornamento il totale deve essere **3**. Rimuovi A-101 e verifica che torni a **2**. Svuota la lista e controlla che mostri **0**. Puoi poi ripetere la prova con lo Stream realmente usato dall’applicazione, mantenendo stabile il contenitore.
+
+I callback partono in modo asincrono in risposta alle mutazioni del DOM. Se automatizzi la prova, attendi il valore atteso nell’output. Una lettura immediata, nella stessa chiamata JavaScript che inserisce la riga, potrebbe trovare ancora il valore precedente. Prova anche a inserire un li privo dell’attributo target. Il numero deve restare invariato, perché stai contando le righe marcate come dati. È utile, per esempio, per visualizzare una riga «Nessun risultato» senza contarla come un prodotto.
+
+Durante un callback di target, Stimulus sospende l’osservatore dei target interessato. Se il callback aggiunge un altro target con lo stesso nome, evita di fare affidamento su una seconda notifica. Qui il callback aggiorna soltanto il testo del totale, lasciando intatte le righe. Se devi invece gestire risorse che vivono quanto il controller, come un timer, usa la coppia connect e disconnect descritta nelle [buone pratiche Stimulus per timer ed eventi](/blog/rails-stimulus-buone-pratiche). Per il contatore, la prova decisiva è vedere il totale cambiare mentre il contenitore resta collegato.
+
+**Fonti**
+
+- [Hotwire Stimulus — Targets](https://stimulus.hotwired.dev/reference/targets)
+- [Hotwire Stimulus — Callback del ciclo di vita](https://stimulus.hotwired.dev/reference/lifecycle-callbacks)
+`,
+  },
+  {
     id: "i2c-resistenze-pull-up-tempo-salita",
     title: "I²C: come scegliere le resistenze di pull-up",
     date: "2026-12-28",

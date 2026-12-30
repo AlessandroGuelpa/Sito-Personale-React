@@ -13,6 +13,12 @@ export const englishBlogMetadata: Record<
   keyof typeof translatedArticleSlugs,
   EnglishArticleMetadata
 > = {
+  "rails-stimulus-target-lista-dinamica": {
+    title: "Stimulus Targets in Rails: Counting Rows in a Dynamic List",
+    date: "2026-12-30",
+    excerpt: "Keep a Rails list counter accurate when Turbo adds or removes rows using Stimulus target callbacks.",
+    tags: ["Rails", "Stimulus", "Hotwire", "JavaScript"],
+  },
   "i2c-resistenze-pull-up-tempo-salita": {
     title: "How to Choose I²C Pull-Up Resistors",
     date: "2026-12-28",
