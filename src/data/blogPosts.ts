@@ -21,6 +21,46 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "pendenze-polo-sud-lunare-mappe-lola",
+    title: "Pendenze al polo sud lunare: come leggere le mappe di LOLA",
+    date: "2027-01-01",
+    category: "spazio",
+    hub: "scienza-passioni",
+    icon: "🗺️",
+    excerpt: "Come leggere le pendenze nelle mappe del polo sud lunare e riconoscere un ostacolo che sfugge quando i punti sono troppo distanti.",
+    tags: ["Luna", "Artemis", "LOLA", "Topografia", "Rover"],
+    content: `
+Una mappa delle pendenze aiuta a individuare i tratti più ripidi di un percorso lunare. Per usarla bisogna sapere su quale distanza è stata stimata ogni pendenza. Due punti alla stessa quota possono delimitare un tratto con un dosso in mezzo. Se il rilievo è più piccolo dei dettagli che la mappa riesce a distinguere, il percorso può apparire più regolare di quanto sia.
+
+## Dal laser alla pendenza
+
+L’altimetro laser LOLA del Lunar Reconnaissance Orbiter misura le distanze fra la sonda e la superficie. Combinando queste misure con la posizione della sonda si ricavano quote del terreno. Un modello digitale di elevazione raccoglie le quote su una griglia. Confrontando i valori di celle vicine si può stimare quanto rapidamente cambia la quota e in quale direzione.
+
+La distanza fra le celle indica il passo della griglia. La capacità di distinguere due dettagli vicini dipende anche dalle osservazioni usate per costruirla. Fra due tracce dell’altimetro, il modello può dover interpolare. NASA Goddard ha pubblicato per alcune regioni del polo sud modelli che combinano la topografia di LOLA con informazioni ricavate dalle immagini della camera LROC. Le immagini aggiungono dettaglio nelle aree illuminate. Anche in una griglia con passo nominale di cinque metri, quindi, la quantità di dettaglio effettivo può variare da un punto all’altro.
+
+## Quaranta metri con un dosso in mezzo
+
+Immagina un profilo ipotetico di **40 metri** in pianta. Ai due estremi la quota è **0 metri** rispetto a un riferimento locale. La quota resta zero anche a 15 e a 25 metri dalla partenza. A 20 metri, invece, raggiunge **2 metri**. Supponi che il profilo sia lineare fra questi punti.
+
+1. Con le sole quote iniziale e finale, il dislivello è zero. La pendenza netta sui 40 metri risulta **0°**.
+2. Fra 15 e 20 metri la quota sale di 2 metri su 5 metri orizzontali. La pendenza è **40%**, pari a circa **21,8°**. Per ottenere i gradi, calcola l’arcotangente di 2 diviso 5 e converti il risultato da radianti.
+3. Fra 20 e 25 metri trovi la stessa inclinazione in discesa. Se per un primo confronto assumi un limite simmetrico ipotetico di **12°**, il tratto supera il limite in entrambe le direzioni di marcia. Lo zero calcolato ai soli estremi avrebbe nascosto il problema.
+
+Puoi ripetere il conto su un foglio di calcolo. Inserisci posizione e quota in due colonne, calcola l’inclinazione fra ogni coppia di punti consecutivi e prendi il massimo dei valori assoluti. Poi rimuovi il punto a 20 metri e ricalcola. Il profilo campionato torna piatto. È una prova di sensibilità alla perdita di un dato, non una simulazione di come un prodotto NASA viene ricampionato.
+
+## Che cosa controllare prima di scegliere un percorso
+
+Annota l’origine delle quote, il passo della griglia e la distanza su cui stai calcolando la pendenza. Confronta più tracce vicine se il veicolo potrebbe scostarsi dal centro del percorso. Un profilo longitudinale indica quanto si sale e si scende, mentre una sezione trasversale aiuta a valutare l’inclinazione laterale. Controlla anche se mancano misure dirette proprio dove il margine è ridotto.
+
+Per un rover reale, la scelta dipende anche da ostacoli più piccoli delle celle e dalle caratteristiche del veicolo e del terreno. Inoltre, un percorso percorribile sul piano geometrico può attraversare zone che restano al buio durante le operazioni, come mostra il confronto tra [ombre e autonomia delle batterie al polo sud lunare](/blog/polo-sud-lunare-ombre-energia-solare). Usa la mappa per restringere le alternative. Dove una singola cella o una zona interpolata determina il risultato, cerca osservazioni più dettagliate prima di scartare o confermare quel tratto.
+
+**Fonti**
+
+- [NASA Science — altimetro laser LOLA e prodotti topografici](https://science.nasa.gov/mission/lro/lola/)
+- [NASA Goddard — modelli topografici di regioni del polo sud lunare da LOLA e immagini LROC](https://pgda.gsfc.nasa.gov/products/104)
+`,
+  },
+  {
     id: "rails-stimulus-target-lista-dinamica",
     title: "Stimulus Target in Rails: contare le righe di una lista dinamica",
     date: "2026-12-30",

@@ -36,6 +36,7 @@ export const notFoundRoutes = { it: "/404", en: "/en/404" } as const;
 const inventoryArticleId = "shopify-inventario-scritture-concorrenti";
 
 export const translatedArticleSlugs = {
+  "pendenze-polo-sud-lunare-mappe-lola": "lunar-south-pole-slope-maps-lola",
   "rails-stimulus-target-lista-dinamica": "rails-stimulus-target-callbacks-dynamic-list",
   "i2c-resistenze-pull-up-tempo-salita": "i2c-pull-up-resistor-rise-time",
   "isola-calore-urbana-landsat-temperatura": "urban-heat-island-landsat-surface-temperature",

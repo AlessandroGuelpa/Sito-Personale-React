@@ -13,6 +13,12 @@ export const englishBlogMetadata: Record<
   keyof typeof translatedArticleSlugs,
   EnglishArticleMetadata
 > = {
+  "pendenze-polo-sud-lunare-mappe-lola": {
+    title: "Lunar South Pole Slopes: How to Read LOLA Maps",
+    date: "2027-01-01",
+    excerpt: "How to read slope maps of the lunar south pole and spot terrain features that can disappear when elevation samples are too far apart.",
+    tags: ["Moon", "Artemis", "LOLA", "Topography", "Rovers"],
+  },
   "rails-stimulus-target-lista-dinamica": {
     title: "Stimulus Targets in Rails: Counting Rows in a Dynamic List",
     date: "2026-12-30",
