@@ -2759,6 +2759,7 @@ Quando vedo un disegno con un satellite appoggiato su un puntino, lo leggo quind
   },
   {
     id: "http-etag-cache-rivalidazione",
+    seoDescription: "ETag permette al client di rivalidare una risorsa e ricevere una risposta 304 senza scaricarne di nuovo il corpo invariato.",
     title: "ETag: chiedere se è cambiato prima di scaricarlo di nuovo",
     date: "2026-09-09",
     firstPublishedAt: "2026-11-03",
